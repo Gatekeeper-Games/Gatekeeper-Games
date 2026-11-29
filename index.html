@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('gk-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 /* Gatekeeper Games: one page, two views (Games + Eagler Hub). Dark terminal-green look. */
 
@@ -19,6 +20,7 @@
   --line: #155c2b;
   --line-strong: #1fbf4f;
   --neon: #2CFF6B;
+  --neon-rgb: 44, 255, 107;
   --neon-ink: #03110a;
   --text: #9df2b5;
   --dim: #5fb47a;
@@ -62,7 +64,7 @@ body.playing { overflow: hidden; }
   width: 36px; height: 36px; flex: none;
   display: grid; place-items: center;
   background: var(--neon); border-radius: 10px;
-  box-shadow: 0 0 16px rgba(44, 255, 107, .35);
+  box-shadow: 0 0 16px rgba(var(--neon-rgb), .35);
 }
 .nav { display: flex; gap: 26px; }
 .nav a { color: var(--dim); font-weight: 600; text-decoration: none; padding: 6px 2px; }
@@ -80,7 +82,7 @@ body.playing { overflow: hidden; }
   display: flex; flex-direction: column;
   background: var(--panel);
   border: 2px solid var(--line-strong); border-radius: 18px;
-  box-shadow: 0 0 28px rgba(44, 255, 107, .12);
+  box-shadow: 0 0 28px rgba(var(--neon-rgb), .12);
   overflow: hidden;
 }
 
@@ -122,7 +124,7 @@ body.playing { overflow: hidden; }
   border: 2px solid var(--line-strong); border-radius: 999px;
   cursor: text;
 }
-.addr:focus-within { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(44, 255, 107, .2); }
+.addr:focus-within { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(var(--neon-rgb), .2); }
 .addr > svg { flex: none; color: var(--dim); }
 .addr input {
   -webkit-appearance: none; appearance: none;
@@ -177,7 +179,7 @@ body.playing { overflow: hidden; }
   cursor: pointer;
   transition: border-color .15s, box-shadow .15s;
 }
-.card:hover { border-color: var(--neon); box-shadow: 0 0 20px rgba(44, 255, 107, .18); }
+.card:hover { border-color: var(--neon); box-shadow: 0 0 20px rgba(var(--neon-rgb), .18); }
 .card:focus-visible { outline-offset: 2px; }
 
 .art {
@@ -233,7 +235,7 @@ a.card { text-decoration: none; }
   display: flex; align-items: center; justify-content: center; gap: 10px;
   color: var(--dim); font-size: 13px; font-weight: 600; letter-spacing: .02em;
 }
-.credit .mark { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 12px rgba(44, 255, 107, .35); }
+.credit .mark { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 12px rgba(var(--neon-rgb), .35); }
 .credit strong { color: var(--neon); font-weight: 800; }
 .foot {
   flex-direction: column; gap: 6px; text-align: center;
@@ -241,10 +243,45 @@ a.card { text-decoration: none; }
 }
 .foot .big { font-size: 18px; font-weight: 800; color: var(--neon); display: flex; align-items: center; gap: 10px; }
 .foot .big .mark { width: 30px; height: 30px; }
-.chatbar { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--neon); }
-#chat-frame { display: block; width: 100%; height: calc(100vh - 190px); min-height: 480px; border: 0; background: #000; }
+body.chat-mode { height: 100vh; overflow: hidden; }
+body.chat-mode .stage { max-width: none; padding: 0; }
+body.chat-mode #chat-view { border: 0; border-radius: 0; box-shadow: none; }
+#chat-frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: #000; }
 .pcredit { padding: 7px 14px; background: var(--panel); border-top: 1px solid var(--line); }
 body.playing .foot { display: none; }
+
+/* ---------- Themes ---------- */
+html[data-theme="amber"] { --bg:#0a0703; --panel:#130d05; --panel-2:#1c1308; --line:#6b4a14; --line-strong:#d9962a; --neon:#FFB02E; --neon-rgb:255, 176, 46; --neon-ink:#140b02; --text:#f5d29a; --dim:#b8914f; }
+html[data-theme="arctic"] { --bg:#030a0f; --panel:#07131b; --panel-2:#0a1c28; --line:#14566b; --line-strong:#1fb4d6; --neon:#38D6FF; --neon-rgb:56, 214, 255; --neon-ink:#03121a; --text:#a6e8f7; --dim:#5fa8bd; }
+html[data-theme="violet"] { --bg:#07030f; --panel:#0e0719; --panel-2:#150b24; --line:#4a2a7a; --line-strong:#8f4fe0; --neon:#B66BFF; --neon-rgb:182, 107, 255; --neon-ink:#0f0518; --text:#d9c0f7; --dim:#9a7bbf; }
+.mark svg { stroke: var(--neon-ink); }
+.top-in .tools { justify-self: end; position: relative; }
+.theme-btn {
+  font: inherit; font-size: 13px; font-weight: 700; color: var(--neon);
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 7px 14px; cursor: pointer;
+}
+.theme-btn:hover { background: var(--panel-2); box-shadow: 0 0 14px rgba(var(--neon-rgb), .2); }
+.theme-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 230px;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.6), 0 0 24px rgba(var(--neon-rgb), .12);
+}
+.theme-menu h3 { margin: 6px 10px 8px; font-size: 10px; letter-spacing: .14em; font-weight: 600; color: var(--dim); text-transform: uppercase; }
+.theme-opt {
+  width: 100%; font: inherit; text-align: left; color: var(--text);
+  display: flex; align-items: center; gap: 12px;
+  background: transparent; border: 0; border-radius: 10px; padding: 9px 10px; cursor: pointer;
+}
+.theme-opt:hover, .theme-opt[aria-checked="true"] { background: var(--panel-2); }
+.theme-opt .sw { width: 26px; height: 26px; flex: none; border-radius: 7px; border: 2px solid var(--c); display: grid; place-items: center; background: var(--bg-s); }
+.theme-opt .sw i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.theme-opt b { display: block; font-size: 13px; }
+.theme-opt small { display: block; font-size: 10px; color: var(--dim); }
+.theme-opt .ck { margin-left: auto; color: var(--neon); visibility: hidden; }
+.theme-opt[aria-checked="true"] .ck { visibility: visible; }
+@media (max-width: 640px) { .theme-btn span { display: none; } }
 </style>
 </head>
 <body>
@@ -260,7 +297,10 @@ body.playing .foot { display: none; }
       <a href="#/eagler" id="nav-eagler">Eagler Hub</a>
       <a href="#/chat" id="nav-chat">Chat</a>
     </nav>
-    <span aria-hidden="true"></span>
+    <div class="tools">
+      <button class="theme-btn" id="theme-btn" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Theme</span></button>
+      <div class="theme-menu" id="theme-menu" role="menu" hidden><h3>Display profile</h3><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="terminal" style="--c:#2CFF6B;--bg-s:#030a05"><span class="sw"><i></i></span><span><b>Terminal</b><small>Green phosphor</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="amber" style="--c:#FFB02E;--bg-s:#0a0703"><span class="sw"><i></i></span><span><b>Amber CRT</b><small>Warm monochrome</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="arctic" style="--c:#38D6FF;--bg-s:#030a0f"><span class="sw"><i></i></span><span><b>Arctic Cyan</b><small>Cold signal</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="violet" style="--c:#B66BFF;--bg-s:#07030f"><span class="sw"><i></i></span><span><b>Violet Signal</b><small>Neon night</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+    </div>
   </div>
 </header>
 
@@ -310,10 +350,6 @@ body.playing .foot { display: none; }
   </section>
 
   <section class="window" id="chat-view" aria-label="Chat" hidden>
-    <div class="chatbar">
-      <span>Chat</span>
-      <a class="pill" href="https://gatechat-ftfgwsxh.manus.space" target="_blank" rel="noopener">New tab</a>
-    </div>
     <iframe id="chat-frame" title="Chat" allow="fullscreen; clipboard-read; clipboard-write; microphone; camera" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"></iframe>
   </section>
 
@@ -567,6 +603,7 @@ window.EAGLER = [
     games.view.hidden = sec !== games;
     eagler.view.hidden = sec !== eagler;
     chat.view.hidden = sec !== chat;
+    document.body.classList.toggle("chat-mode", sec === chat);
     $("nav-chat").setAttribute("aria-current", sec === chat ? "page" : "false");
     if (sec === chat && !chatFrame.getAttribute("src")) chatFrame.src = "https://gatechat-ftfgwsxh.manus.space";
     $("foot-credit").hidden = sec !== eagler;
@@ -642,6 +679,29 @@ window.EAGLER = [
 
   window.addEventListener("hashchange", route);
   route();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn'),menu=document.getElementById('theme-menu');
+  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF'};
+  function apply(t){
+    if(!meta[t]) t='terminal';
+    document.documentElement.setAttribute('data-theme',t);
+    opts.forEach(function(o){o.setAttribute('aria-checked',o.dataset.theme===t?'true':'false')});
+    var c=meta[t];
+    var ic=document.querySelector('link[rel=icon]');
+    if(ic) ic.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='"+encodeURIComponent(c)+"'/%3E%3C/svg%3E";
+  }
+  function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
+  var cur='terminal';try{cur=localStorage.getItem('gk-theme')||'terminal'}catch(e){}
+  apply(cur);
+  btn.addEventListener('click',function(e){e.stopPropagation();open(menu.hidden)});
+  opts.forEach(function(o){o.addEventListener('click',function(){
+    apply(o.dataset.theme);try{localStorage.setItem('gk-theme',o.dataset.theme)}catch(e){}open(false);
+  })});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target))open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);btn.focus()}});
 })();
 </script>
 </body>
