@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Time Games</title>
-<meta name="description" content="Free browser games. Pick one and play.">
+<title>Gatekeeper Games</title>
+<meta name="description" content="Free browser games and Eagler clients. Pick one and play.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232CFF6B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('gk-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-/* Free Time Games: shared styles. Matches the dark terminal-green look of Free Time Browse. */
+/* Gatekeeper Games: one page, two views (Games + Eagler Hub). Dark terminal-green look. */
 
 :root {
   --bg: #030a05;
@@ -19,6 +20,7 @@
   --line: #155c2b;
   --line-strong: #1fbf4f;
   --neon: #2CFF6B;
+  --neon-rgb: 44, 255, 107;
   --neon-ink: #03110a;
   --text: #9df2b5;
   --dim: #5fb47a;
@@ -62,7 +64,7 @@ body.playing { overflow: hidden; }
   width: 36px; height: 36px; flex: none;
   display: grid; place-items: center;
   background: var(--neon); border-radius: 10px;
-  box-shadow: 0 0 16px rgba(44, 255, 107, .35);
+  box-shadow: 0 0 16px rgba(var(--neon-rgb), .35);
 }
 .nav { display: flex; gap: 26px; }
 .nav a { color: var(--dim); font-weight: 600; text-decoration: none; padding: 6px 2px; }
@@ -80,7 +82,7 @@ body.playing { overflow: hidden; }
   display: flex; flex-direction: column;
   background: var(--panel);
   border: 2px solid var(--line-strong); border-radius: 18px;
-  box-shadow: 0 0 28px rgba(44, 255, 107, .12);
+  box-shadow: 0 0 28px rgba(var(--neon-rgb), .12);
   overflow: hidden;
 }
 
@@ -122,7 +124,7 @@ body.playing { overflow: hidden; }
   border: 2px solid var(--line-strong); border-radius: 999px;
   cursor: text;
 }
-.addr:focus-within { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(44, 255, 107, .2); }
+.addr:focus-within { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(var(--neon-rgb), .2); }
 .addr > svg { flex: none; color: var(--dim); }
 .addr input {
   -webkit-appearance: none; appearance: none;
@@ -177,7 +179,7 @@ body.playing { overflow: hidden; }
   cursor: pointer;
   transition: border-color .15s, box-shadow .15s;
 }
-.card:hover { border-color: var(--neon); box-shadow: 0 0 20px rgba(44, 255, 107, .18); }
+.card:hover { border-color: var(--neon); box-shadow: 0 0 20px rgba(var(--neon-rgb), .18); }
 .card:focus-visible { outline-offset: 2px; }
 
 .art {
@@ -213,36 +215,6 @@ body.playing { overflow: hidden; }
 }
 #frame { flex: 1; width: 100%; border: 0; background: #000; }
 
-/* ---------- Browser page ---------- */
-.urlpill {
-  flex: 1; min-width: 0;
-  padding: 8px 16px;
-  font-size: 14px; color: var(--text);
-  background: var(--panel);
-  border: 2px solid var(--line); border-radius: 999px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.viewport { flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
-.bframe { flex: 1; width: 100%; min-height: 520px; border: 0; background: #000; }
-.note { margin: 12px 4px 0; font-size: 13px; color: var(--dim); }
-
-.setup {
-  width: min(640px, 100%); margin: auto;
-  padding: 22px;
-  background: var(--panel);
-  border: 2px solid var(--line-strong); border-radius: 22px;
-  box-shadow: 0 0 28px rgba(44, 255, 107, .12);
-}
-.setup p { margin: 0 0 14px; }
-.setup pre {
-  margin: 0; padding: 14px; overflow-x: auto;
-  font: inherit; font-size: 13px; color: var(--neon);
-  background: var(--bg);
-  border: 1px solid var(--line); border-radius: 12px;
-}
-.setup code { font: inherit; }
-.viewport-pad { padding: 18px; display: flex; flex: 1; }
-
 /* ---------- Small screens ---------- */
 @media (max-width: 600px) {
   .top-in { grid-template-columns: 1fr auto; }
@@ -255,6 +227,61 @@ body.playing { overflow: hidden; }
 }
   .tabs { overflow-y: hidden; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line); }
 .tab[aria-pressed="true"] { position: static; }
+
+/* ---------- Added for the combined page ---------- */
+a.card { text-decoration: none; }
+.pbar { flex-wrap: wrap; }
+.credit {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  color: var(--dim); font-size: 13px; font-weight: 600; letter-spacing: .02em;
+}
+.credit .mark { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 12px rgba(var(--neon-rgb), .35); }
+.credit strong { color: var(--neon); font-weight: 800; }
+.foot {
+  flex-direction: column; gap: 6px; text-align: center;
+  padding: 0 16px 28px; font-size: 14px; line-height: 1.6;
+}
+.foot .big { font-size: 18px; font-weight: 800; color: var(--neon); display: flex; align-items: center; gap: 10px; }
+.foot .big .mark { width: 30px; height: 30px; }
+body.chat-mode { height: 100vh; overflow: hidden; }
+body.chat-mode .stage { max-width: none; padding: 0; }
+body.chat-mode #chat-view { border: 0; border-radius: 0; box-shadow: none; }
+#chat-frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: #000; }
+.pcredit { padding: 7px 14px; background: var(--panel); border-top: 1px solid var(--line); }
+body.playing .foot { display: none; }
+
+/* ---------- Themes ---------- */
+html[data-theme="amber"] { --bg:#0a0703; --panel:#130d05; --panel-2:#1c1308; --line:#6b4a14; --line-strong:#d9962a; --neon:#FFB02E; --neon-rgb:255, 176, 46; --neon-ink:#140b02; --text:#f5d29a; --dim:#b8914f; }
+html[data-theme="arctic"] { --bg:#030a0f; --panel:#07131b; --panel-2:#0a1c28; --line:#14566b; --line-strong:#1fb4d6; --neon:#38D6FF; --neon-rgb:56, 214, 255; --neon-ink:#03121a; --text:#a6e8f7; --dim:#5fa8bd; }
+html[data-theme="violet"] { --bg:#07030f; --panel:#0e0719; --panel-2:#150b24; --line:#4a2a7a; --line-strong:#8f4fe0; --neon:#B66BFF; --neon-rgb:182, 107, 255; --neon-ink:#0f0518; --text:#d9c0f7; --dim:#9a7bbf; }
+.mark svg { stroke: var(--neon-ink); }
+.top-in .tools { justify-self: end; position: relative; }
+.theme-btn {
+  font: inherit; font-size: 13px; font-weight: 700; color: var(--neon);
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 7px 14px; cursor: pointer;
+}
+.theme-btn:hover { background: var(--panel-2); box-shadow: 0 0 14px rgba(var(--neon-rgb), .2); }
+.theme-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 230px;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.6), 0 0 24px rgba(var(--neon-rgb), .12);
+}
+.theme-menu h3 { margin: 6px 10px 8px; font-size: 10px; letter-spacing: .14em; font-weight: 600; color: var(--dim); text-transform: uppercase; }
+.theme-opt {
+  width: 100%; font: inherit; text-align: left; color: var(--text);
+  display: flex; align-items: center; gap: 12px;
+  background: transparent; border: 0; border-radius: 10px; padding: 9px 10px; cursor: pointer;
+}
+.theme-opt:hover, .theme-opt[aria-checked="true"] { background: var(--panel-2); }
+.theme-opt .sw { width: 26px; height: 26px; flex: none; border-radius: 7px; border: 2px solid var(--c); display: grid; place-items: center; background: var(--bg-s); }
+.theme-opt .sw i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.theme-opt b { display: block; font-size: 13px; }
+.theme-opt small { display: block; font-size: 10px; color: var(--dim); }
+.theme-opt .ck { margin-left: auto; color: var(--neon); visibility: hidden; }
+.theme-opt[aria-checked="true"] .ck { visibility: visible; }
+@media (max-width: 640px) { .theme-btn span { display: none; } }
 </style>
 </head>
 <body>
@@ -262,107 +289,116 @@ body.playing { overflow: hidden; }
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#/">
-      <span class="mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
-      </span>
-      <span id="brand-name">Free Time Games</span>
+      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9a8 8 0 0 1 16 0v12"/><path d="M9 21V11a3 3 0 0 1 6 0v10"/><line x1="2" x2="22" y1="21" y2="21"/></svg></span>
+      <span id="brand-name">Gatekeeper Games</span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#/" id="nav-games" aria-current="page">Games</a>
-      <a href="#/browser" id="nav-browser">Browser</a>
-      <a href="eagler-hub.html">Eagler Hub</a>
+      <a href="#/eagler" id="nav-eagler">Eagler Hub</a>
+      <a href="#/chat" id="nav-chat">Chat</a>
     </nav>
-    <span aria-hidden="true"></span>
+    <div class="tools">
+      <button class="theme-btn" id="theme-btn" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Theme</span></button>
+      <div class="theme-menu" id="theme-menu" role="menu" hidden><h3>Display profile</h3><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="terminal" style="--c:#2CFF6B;--bg-s:#030a05"><span class="sw"><i></i></span><span><b>Terminal</b><small>Green phosphor</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="amber" style="--c:#FFB02E;--bg-s:#0a0703"><span class="sw"><i></i></span><span><b>Amber CRT</b><small>Warm monochrome</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="arctic" style="--c:#38D6FF;--bg-s:#030a0f"><span class="sw"><i></i></span><span><b>Arctic Cyan</b><small>Cold signal</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="violet" style="--c:#B66BFF;--bg-s:#07030f"><span class="sw"><i></i></span><span><b>Violet Signal</b><small>Neon night</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+    </div>
   </div>
 </header>
 
 <main class="stage">
   <section class="window" id="games-view" aria-label="Games">
-    <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+    <div class="tabs" id="g-tabs" role="group" aria-label="Filter by category"></div>
 
     <div class="toolbar">
       <label class="addr">
         <span class="sr">Search games</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="q" placeholder="Search games" autocomplete="off">
-        <span class="go" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </span>
+        <input type="search" id="g-q" placeholder="Search games" autocomplete="off">
+        <span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
       </label>
     </div>
 
     <div class="content">
       <div class="label">
-        <span id="label" aria-live="polite">Games</span>
+        <span id="g-label" aria-live="polite">Games</span>
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
-      <ul class="grid" id="grid"></ul>
-      <p class="empty" id="empty" hidden></p>
+      <ul class="grid" id="g-grid"></ul>
+      <p class="empty" id="g-empty" hidden></p>
     </div>
   </section>
 
-  <section class="window" id="browser-view" aria-label="Browser" hidden>
-    <div class="viewport">
-      <iframe class="bframe" id="bframe" title="Free Time Browse" hidden
-              allow="fullscreen; clipboard-read; clipboard-write; autoplay"
-              allowfullscreen></iframe>
+  <section class="window" id="eagler-view" aria-label="Eagler Hub" hidden>
+    <div class="tabs" id="e-tabs" role="group" aria-label="Filter by category"></div>
 
-      <div class="viewport-pad" id="bsetup" hidden>
-        <div class="setup">
-          <div class="label">
-            <span>Browser // not linked</span>
-            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          </div>
-          <p>Add the link to your Replit browser at the top of index.html, then reload this page.</p>
-<pre><code>window.SITE = {
-  name: "Free Time Games",
-  browserUrl: "https://your-app.replit.app"
-};</code></pre>
-        </div>
+    <div class="toolbar">
+      <label class="addr">
+        <span class="sr">Search Eagler Hub</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="e-q" placeholder="Search Eagler Hub" autocomplete="off">
+        <span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+      </label>
+    </div>
+
+    <div class="content">
+      <div class="label">
+        <span id="e-label" aria-live="polite">Eagler Hub</span>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
+      <ul class="grid" id="e-grid"></ul>
+      <p class="empty" id="e-empty" hidden></p>
     </div>
   </section>
+
+  <section class="window" id="chat-view" aria-label="Chat" hidden>
+    <iframe id="chat-frame" title="Chat" allow="fullscreen; clipboard-read; clipboard-write; microphone; camera" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"></iframe>
+  </section>
+
 </main>
 
-<section class="player" id="player" hidden aria-label="Game player">
+<footer class="credit foot" id="foot-credit" hidden>
+  <div class="big"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span><span>Made by Levi Silverman</span></div>
+  <div>Created, designed &amp; built by Levi Silverman<br>Hub curation &amp; game selection by Levi Silverman<br>Huge thanks and full credit to Levi Silverman</div>
+</footer>
+
+<section class="player" id="player" hidden aria-label="Player">
   <div class="pbar">
-    <button type="button" class="pill" id="back">Back to games</button>
+    <button type="button" class="pill" id="back">Back</button>
     <h2 class="ptitle" id="ptitle"></h2>
     <button type="button" class="pill" id="reload">Restart</button>
+    <a class="pill" id="newtab" target="_blank" rel="noopener" hidden>New tab</a>
     <button type="button" class="pill" id="fs">Fullscreen</button>
   </div>
-  <iframe id="frame" title="Game"
-          sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms"
-          allow="fullscreen; gamepad" allowfullscreen></iframe>
+  <iframe id="frame" title="Player" allowfullscreen></iframe>
+  <div class="credit pcredit" id="player-credit" hidden><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span><span>Gatekeeper Games &middot; Made by <strong>Levi Silverman</strong></span></div>
 </section>
 
 <script>
 /*
-  EDIT HERE: site name, browser link, and the list of games.
+  EDIT HERE: site name and the two lists. Games and Eagler stuff are kept apart.
 
-  browserUrl   The link to your Replit browser (starts with https://).
-               Leave it empty and the Browser page shows setup instructions.
+  To add an item:
+    1. Put its file in the games/ folder (or use a full https:// link in url).
+    2. Add a line to GAMES (regular games) or EAGLER (Eagler clients) below.
 
-  To add a game:
-    1. Put its files in a folder under games/ (for example games/my-game/index.html).
-    2. Add an entry to the list below. There is an example you can copy.
-
-  Fields:
-    id        Unique, lowercase, no spaces. Used in the page link (yoursite/#/my-game).
-              Do not use "browser" as an id.
+  Fields (same for both lists):
+    id        Unique, lowercase, no spaces. Used in the page link.
     title     Name shown on the card.
-    category  Groups games under a tab. Keep the spelling identical between games.
-    url       Path to the game inside this repo, or a full https:// link.
+    category  Groups items under a tab. Keep the spelling identical between items.
+    url       Path to the file inside this repo, or a full https:// link.
     icon      Optional. An emoji shown on the card.
     tags      Optional. Extra words that search will match.
     thumb     Optional. Path to an image to show instead of the icon.
+    newtab    Optional (works in either list). true = open in its own tab instead of
+              the player. Use it if a card says "This content is blocked".
+
+  Page links:  #/  = Games,   #/eagler  = Eagler Hub,
+               #/<id> = a game,   #/eagler/<id> = an Eagler client.
 
   Only add games you made, or games whose license lets you host or embed them.
   Some sites block embedding, so a link to another site may show a blank frame.
 */
 window.SITE = {
-  name: "Free Time Games",
-  browserUrl: "https://free-time-games--bobbywiederman.replit.app/"
+  name: "Gatekeeper Games"
 };
 
 window.GAMES = [
@@ -379,25 +415,38 @@ window.GAMES = [
   { id: "stickman-hook", title: "Stickman Hook", category: "Arcade", url: "games/stickman-hook.html", icon: "🪝" },
   { id: "subway-surfers-san-francisco", title: "Subway Surfers San Francisco", category: "Arcade", url: "games/subway-surfers-san-francisco.html", icon: "🚇" },
   { id: "superhot", title: "Superhot", category: "Action", url: "games/superhot.html", icon: "🔫" },
+  { id: "krillion", title: "Krillion", category: "Arcade", url: "games/Deep-Dive.html", icon: "🦐" },
+];
+
+window.EAGLER = [
+  { id: "astra-1", title: "Astra 1", category: "Astra", url: "games/Astra-1.html", icon: "⛏️" },
+  { id: "astra-2", title: "Astra 2", category: "Astra", url: "games/Astra-2.html", icon: "⛏️" },
+  { id: "tuff-client", title: "Tuff Client", category: "Clients", url: "games/Tuff-Client.html", icon: "⛏️" },
+  { id: "resent-client", title: "Resent Client", category: "Clients", url: "games/Resent-Client.html", icon: "⛏️" },
+  { id: "eclipse-client", title: "Eclipse Client", category: "Clients", url: "games/Eclipse-Client.html", icon: "⛏️" },
+  { id: "larp-client", title: "Larp Client", category: "Clients", url: "games/Larp-Client.html", icon: "⛏️" },
+  { id: "pixel-1-12", title: "Pixel 1.12", category: "Clients", url: "games/Pixel-1.12.html", icon: "⛏️" },
+  { id: "aero-client", title: "Aero Client", category: "Clients", url: "games/Aero-Client.html", icon: "⛏️" },
+  { id: "shadow-client", title: "Shadow Client", category: "Clients", url: "games/Shadow-Client.html", icon: "⛏️" },
+  { id: "eb-client", title: "EB Client", category: "Clients", url: "games/EB-Client.html", icon: "⛏️" },
+  { id: "myven-client", title: "Myven Client", category: "Clients", url: "games/Myven-Client.html", icon: "⛏️" },
+  { id: "precision-client", title: "Precision Client", category: "Clients", url: "games/Precision-Client.html", icon: "⛏️" },
+  { id: "eaglercraft-26-1-2", title: "Eaglercraft 26.1.2", category: "Minecraft HTMLs", url: "games/eagler-26.1.2.html", icon: "⛏️", newtab: true, tags: ["minecraft", "webgpu", "wasm", "html"] },
+  { id: "eaglercraft-26-2", title: "Eaglercraft 26.2", category: "Minecraft HTMLs", url: "games/eagler-26.2.html", icon: "⛏️", newtab: true, tags: ["minecraft", "webgpu", "wasm", "html"] },
+  { id: "eaglercraft-1-8", title: "Eaglercraft 1.8", category: "Minecraft HTMLs", url: "games/eaglercraft1-8.html", icon: "⛏️", newtab: true, tags: ["minecraft", "html", "1.8", "1.8.8"] },
 ];
 </script>
 <script>
 (function () {
   "use strict";
 
-  var SITE = window.SITE || { name: "Free Time Games" };
-  var GAMES = window.GAMES || [];
-
+  var SITE = window.SITE || { name: "Gatekeeper Games" };
   var $ = function (id) { return document.getElementById(id); };
-  var grid = $("grid"), tabs = $("tabs"), label = $("label"), empty = $("empty");
-  var q = $("q"), player = $("player"), frame = $("frame"), ptitle = $("ptitle");
 
-  var state = { cat: "All", query: "" };
+  var player = $("player"), frame = $("frame"), ptitle = $("ptitle");
+  var newtab = $("newtab"), backBtn = $("back");
   var cameFromGrid = false;
-  var lastCard = null;
-
-  document.title = SITE.name;
-  $("brand-name").textContent = SITE.name;
+  var active = null;   // the section whose item is open in the player
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -406,47 +455,70 @@ window.GAMES = [
     return n;
   }
 
-  /* ---------- Category tabs ---------- */
-  function buildTabs() {
-    var cats = ["All"];
-    GAMES.forEach(function (g) {
+  /* One Section = one view (tabs + search + grid). Games and Eagler Hub each get their own. */
+  function Section(cfg) {
+    var s = this;
+    s.cfg = cfg;
+    s.items = cfg.items || [];
+    s.state = { cat: "All", query: "" };
+    s.lastCard = null;
+    s.view = $(cfg.view);
+    s.tabs = $(cfg.p + "-tabs");
+    s.grid = $(cfg.p + "-grid");
+    s.label = $(cfg.p + "-label");
+    s.empty = $(cfg.p + "-empty");
+    s.q = $(cfg.p + "-q");
+
+    s.q.addEventListener("input", function () {
+      s.state.query = s.q.value.trim().toLowerCase();
+      s.renderGrid();
+    });
+    s.buildTabs();
+    s.renderGrid();
+  }
+
+  Section.prototype.find = function (id) {
+    return this.items.filter(function (g) { return g.id === id; })[0] || null;
+  };
+
+  Section.prototype.buildTabs = function () {
+    var s = this, cats = ["All"];
+    s.items.forEach(function (g) {
       if (g.category && cats.indexOf(g.category) < 0) cats.push(g.category);
     });
     cats.forEach(function (c) {
-      var b = el("button", "tab", c === "All" ? "All games" : c);
+      var b = el("button", "tab", c === "All" ? s.cfg.allLabel : c);
       b.type = "button";
       b.dataset.cat = c;
-      b.setAttribute("aria-pressed", String(c === state.cat));
+      b.setAttribute("aria-pressed", String(c === s.state.cat));
       b.addEventListener("click", function () {
-        state.cat = c;
-        syncTabs();
-        renderGrid();
+        s.state.cat = c;
+        Array.prototype.forEach.call(s.tabs.children, function (t) {
+          t.setAttribute("aria-pressed", String(t.dataset.cat === s.state.cat));
+        });
+        s.renderGrid();
       });
-      tabs.appendChild(b);
+      s.tabs.appendChild(b);
     });
-  }
-  function syncTabs() {
-    Array.prototype.forEach.call(tabs.children, function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat));
-    });
-  }
+  };
 
-  /* ---------- Game grid ---------- */
-  function matches(g) {
-    if (state.cat !== "All" && g.category !== state.cat) return false;
-    if (!state.query) return true;
+  Section.prototype.matches = function (g) {
+    if (this.state.cat !== "All" && g.category !== this.state.cat) return false;
+    if (!this.state.query) return true;
     var hay = (g.title + " " + (g.category || "") + " " + (g.tags || []).join(" ")).toLowerCase();
-    return hay.indexOf(state.query) > -1;
-  }
+    return hay.indexOf(this.state.query) > -1;
+  };
 
-  function renderGrid() {
-    var list = GAMES.filter(matches);
-    grid.textContent = "";
+  Section.prototype.renderGrid = function () {
+    var s = this, c = s.cfg;
+    var list = s.items.filter(function (g) { return s.matches(g); });
+    s.grid.textContent = "";
 
     list.forEach(function (g) {
       var li = document.createElement("li");
-      var b = el("button", "card");
-      b.type = "button";
+      var b = g.newtab ? el("a", "card") : el("button", "card");
+      if (g.newtab) { b.href = g.url; b.target = "_blank"; b.rel = "noopener"; }
+      else b.type = "button";
 
       var art = el("span", "art");
       art.setAttribute("aria-hidden", "true");
@@ -462,112 +534,136 @@ window.GAMES = [
       b.appendChild(el("span", "name", g.title));
       if (g.category) b.appendChild(el("span", "cat", g.category));
 
-      b.addEventListener("click", function () {
-        lastCard = b;
+      if (!g.newtab) b.addEventListener("click", function () {
+        s.lastCard = b;
         cameFromGrid = true;
-        location.hash = "#/" + encodeURIComponent(g.id);
+        location.hash = c.itemHash + encodeURIComponent(g.id);
       });
 
       li.appendChild(b);
-      grid.appendChild(li);
+      s.grid.appendChild(li);
     });
 
-    var total = GAMES.length;
+    var total = s.items.length;
     if (!total) {
-      label.textContent = "Games // none yet";
-      empty.textContent = "No games yet. Add one in the games list at the top of index.html.";
+      s.label.textContent = c.name + " // none yet";
+      s.empty.textContent = c.emptyNone;
     } else if (list.length === total) {
-      label.textContent = "Games // " + total + " loaded";
+      s.label.textContent = c.name + " // " + total + " loaded";
     } else {
-      label.textContent = "Games // " + list.length + " of " + total + " match";
+      s.label.textContent = c.name + " // " + list.length + " of " + total + " match";
     }
-    if (total) empty.textContent = "No games match. Clear the search or pick All games.";
-    empty.hidden = list.length > 0;
+    if (total) s.empty.textContent = c.emptyNoMatch;
+    s.empty.hidden = list.length > 0;
+  };
+
+  var games = new Section({
+    p: "g", view: "games-view", name: "Games", allLabel: "All games",
+    items: window.GAMES, itemHash: "#/", home: "#/", backText: "Back to games",
+    emptyNone: "No games yet. Add one in the GAMES list at the top of index.html.",
+    emptyNoMatch: "No games match. Clear the search or pick All games.",
+    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms",
+    allow: "fullscreen; gamepad"
+  });
+
+  var eagler = new Section({
+    p: "e", view: "eagler-view", name: "Eagler Hub", allLabel: "All",
+    items: window.EAGLER, itemHash: "#/eagler/", home: "#/eagler", backText: "Back to Eagler Hub",
+    emptyNone: "Nothing here yet. Add one in the EAGLER list at the top of index.html.",
+    emptyNoMatch: "No matches. Clear the search or pick All.",
+    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-downloads allow-modals",
+    allow: "fullscreen; autoplay; clipboard-read; clipboard-write",
+    showNewtab: true
+  });
+
+  var chat = { view: $("chat-view") };
+  var chatFrame = $("chat-frame");
+
+  /* ---------- Routing ----------
+     #/            Games            #/<id>          a game
+     #/eagler      Eagler Hub       #/eagler/<id>   an Eagler client   */
+  function decode(s) { try { return decodeURIComponent(s); } catch (e) { return null; } }
+
+  function parse() {
+    var h = location.hash, m;
+    if (/^#\/chat\/?$/.test(h)) return { sec: chat, item: null };
+    if ((m = h.match(/^#\/eagler\/(.+)$/))) {
+      var id = decode(m[1]);
+      return { sec: eagler, item: id === null ? null : eagler.find(id) };
+    }
+    if (/^#\/eagler\/?$/.test(h)) return { sec: eagler, item: null };
+    if ((m = h.match(/^#\/(.+)$/))) {
+      var gid = decode(m[1]);
+      return { sec: games, item: gid === null ? null : games.find(gid) };
+    }
+    return { sec: games, item: null };
   }
 
-  /* ---------- Player ---------- */
-  function currentGame() {
-    var m = location.hash.match(/^#\/(.+)$/);
-    if (!m) return null;
-    var id;
-    try { id = decodeURIComponent(m[1]); } catch (e) { return null; }
-    return GAMES.filter(function (g) { return g.id === id; })[0] || null;
+  function showView(sec) {
+    games.view.hidden = sec !== games;
+    eagler.view.hidden = sec !== eagler;
+    chat.view.hidden = sec !== chat;
+    document.body.classList.toggle("chat-mode", sec === chat);
+    $("nav-chat").setAttribute("aria-current", sec === chat ? "page" : "false");
+    if (sec === chat && !chatFrame.getAttribute("src")) chatFrame.src = "https://gatechat-ftfgwsxh.manus.space";
+    $("foot-credit").hidden = sec !== eagler;
+    $("nav-games").setAttribute("aria-current", sec === games ? "page" : "false");
+    $("nav-eagler").setAttribute("aria-current", sec === eagler ? "page" : "false");
+    if (player.hidden) document.title = sec === eagler ? "Eagler Hub | " + SITE.name : sec === chat ? "Chat | " + SITE.name : SITE.name;
   }
 
-  function openGame(g) {
-    if (frame.getAttribute("data-id") !== g.id) {
-      frame.setAttribute("data-id", g.id);
+  function openItem(sec, g) {
+    active = sec;
+    if (frame.getAttribute("data-id") !== sec.cfg.p + ":" + g.id) {
+      frame.setAttribute("data-id", sec.cfg.p + ":" + g.id);
+      frame.setAttribute("sandbox", sec.cfg.sandbox);
+      frame.setAttribute("allow", sec.cfg.allow);
       frame.title = g.title;
       frame.src = g.url;
     }
     ptitle.textContent = g.title;
+    backBtn.textContent = sec.cfg.backText;
+    newtab.hidden = !sec.cfg.showNewtab;
+    newtab.href = g.url;
+    $("player-credit").hidden = sec !== eagler;
     player.hidden = false;
     document.body.classList.add("playing");
-    document.title = g.title + " | " + SITE.name;
+    document.title = g.title + " | " + (sec === eagler ? "Eagler Hub | " : "") + SITE.name;
   }
 
-  function closeGame(keepFocus) {
+  function closeItem() {
     if (player.hidden) return;
+    var sec = active;
     player.hidden = true;
     frame.removeAttribute("data-id");
     frame.src = "about:blank";
     document.body.classList.remove("playing");
-    document.title = SITE.name;
-    if (!keepFocus && lastCard && document.body.contains(lastCard)) lastCard.focus();
-  }
-
-  /* ---------- Browser view ---------- */
-  var gamesView = $("games-view"), browserView = $("browser-view");
-  var bframe = $("bframe");
-  var browserUrl = typeof SITE.browserUrl === "string" ? SITE.browserUrl.trim() : "";
-  var browserOk = /^https?:\/\//i.test(browserUrl);
-  var browserLoaded = false;
-
-  if (browserOk) { bframe.hidden = false; } else { $("bsetup").hidden = false; }
-
-  function setCurrent(a, on) {
-    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-  }
-
-  function showView(name) {
-    var isBrowser = name === "browser";
-    gamesView.hidden = isBrowser;
-    browserView.hidden = !isBrowser;
-    setCurrent($("nav-games"), !isBrowser);
-    setCurrent($("nav-browser"), isBrowser);
-    if (isBrowser && browserOk && !browserLoaded) {
-      browserLoaded = true;
-      bframe.src = browserUrl;
-    }
-    document.title = isBrowser ? "Browser | " + SITE.name : SITE.name;
+    active = null;
+    if (sec && sec.lastCard && document.body.contains(sec.lastCard)) sec.lastCard.focus();
   }
 
   function route() {
-    if (location.hash === "#/browser") {
-      closeGame(true);
-      showView("browser");
-      return;
-    }
-    showView("games");
-    var g = currentGame();
-    if (g) openGame(g); else closeGame();
+    var r = parse();
+    showView(r.sec);
+    if (r.item) openItem(r.sec, r.item); else closeItem();
   }
 
+  /* ---------- Player controls ---------- */
   frame.addEventListener("load", function () {
     if (player.hidden) return;
     try { frame.contentWindow.focus(); } catch (e) { frame.focus(); }
   });
 
-  $("back").addEventListener("click", function () {
+  backBtn.addEventListener("click", function () {
     if (cameFromGrid) { cameFromGrid = false; history.back(); }
-    else { location.hash = "#/"; }
+    else { location.hash = active ? active.cfg.home : "#/"; }
   });
 
   $("reload").addEventListener("click", function () {
-    var g = currentGame();
-    if (!g) return;
+    var r = parse();
+    if (!r.item) return;
     frame.src = "about:blank";
-    setTimeout(function () { frame.src = g.url; }, 30);
+    setTimeout(function () { frame.src = r.item.url; }, 30);
   });
 
   var fs = $("fs");
@@ -578,20 +674,34 @@ window.GAMES = [
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !player.hidden && !document.fullscreenElement) $("back").click();
-  });
-
-  /* ---------- Search and startup ---------- */
-  q.addEventListener("input", function () {
-    state.query = q.value.trim().toLowerCase();
-    renderGrid();
+    if (e.key === "Escape" && !player.hidden && !document.fullscreenElement) backBtn.click();
   });
 
   window.addEventListener("hashchange", route);
-
-  buildTabs();
-  renderGrid();
   route();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn'),menu=document.getElementById('theme-menu');
+  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF'};
+  function apply(t){
+    if(!meta[t]) t='terminal';
+    document.documentElement.setAttribute('data-theme',t);
+    opts.forEach(function(o){o.setAttribute('aria-checked',o.dataset.theme===t?'true':'false')});
+    var c=meta[t];
+    var ic=document.querySelector('link[rel=icon]');
+    if(ic) ic.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='"+encodeURIComponent(c)+"'/%3E%3C/svg%3E";
+  }
+  function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
+  var cur='terminal';try{cur=localStorage.getItem('gk-theme')||'terminal'}catch(e){}
+  apply(cur);
+  btn.addEventListener('click',function(e){e.stopPropagation();open(menu.hidden)});
+  opts.forEach(function(o){o.addEventListener('click',function(){
+    apply(o.dataset.theme);try{localStorage.setItem('gk-theme',o.dataset.theme)}catch(e){}open(false);
+  })});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target))open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);btn.focus()}});
 })();
 </script>
 </body>
