@@ -716,725 +716,207 @@ window.EAGLER = [
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);btn.focus()}});
 })();
 </script>
-  <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gatekeeper Games</title>
-<meta name="description" content="Free browser games and Eagler clients. Pick one and play.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232CFF6B'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('gk-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
-/* Gatekeeper Games: one page, two views (Games + Eagler Hub). Dark terminal-green look. */
-
-:root {
-  --bg: #030a05;
-  --panel: #07120a;
-  --panel-2: #0a1a10;
-  --line: #155c2b;
-  --line-strong: #1fbf4f;
-  --neon: #2CFF6B;
-  --neon-rgb: 44, 255, 107;
-  --neon-ink: #03110a;
-  --text: #9df2b5;
-  --dim: #5fb47a;
-  --font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-
-html { background: var(--bg); }
-body {
-  margin: 0; min-height: 100vh;
-  display: flex; flex-direction: column;
-  background: var(--bg); color: var(--text);
-  font-family: var(--font); font-size: 15px; line-height: 1.5;
-}
-body.playing { overflow: hidden; }
-
-:focus-visible { outline: 3px solid var(--neon); outline-offset: 3px; }
-
-.sr {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
-
-/* ---------- Header ---------- */
-.top { border-bottom: 1px solid var(--line); }
-.top-in {
-  max-width: 1280px; margin: 0 auto;
-  padding: 12px clamp(14px, 3vw, 32px);
-  display: grid; grid-template-columns: 1fr auto 1fr;
-  align-items: center; gap: 12px;
-}
-.brand {
-  justify-self: start;
-  display: flex; align-items: center; gap: 12px;
-  color: var(--neon); text-decoration: none;
-  font-weight: 800; font-size: clamp(16px, 2.4vw, 20px); letter-spacing: -.01em;
-}
-.mark {
-  width: 36px; height: 36px; flex: none;
-  display: grid; place-items: center;
-  background: var(--neon); border-radius: 10px;
-  box-shadow: 0 0 16px rgba(var(--neon-rgb), .35);
-}
-.nav { display: flex; gap: 26px; }
-.nav a { color: var(--dim); font-weight: 600; text-decoration: none; padding: 6px 2px; }
-.nav a:hover { color: var(--text); }
-.nav a[aria-current="page"] { color: var(--neon); font-weight: 800; }
-
-/* ---------- Window frame ---------- */
-.stage {
-  flex: 1; width: 100%; max-width: 1280px; margin: 0 auto;
-  display: flex; flex-direction: column;
-  padding: clamp(10px, 2vw, 20px) clamp(10px, 3vw, 32px) 32px;
-}
-.window {
-  flex: 1; min-height: 0;
-  display: flex; flex-direction: column;
-  background: var(--panel);
-  border: 2px solid var(--line-strong); border-radius: 18px;
-  box-shadow: 0 0 28px rgba(var(--neon-rgb), .12);
-  overflow: hidden;
-}
-
-.tabs {
-  display: flex; align-items: flex-end; gap: 8px;
-  padding: 10px 14px 0;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-}
-.tab {
-  font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap;
-  color: var(--dim); background: transparent;
-  border: 1px solid var(--line); border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  padding: 9px 18px; cursor: pointer;
-}
-.tab:hover { color: var(--text); }
-.tab[aria-pressed="true"] {
-  position: relative; top: 1px;
-  color: var(--neon); font-weight: 800;
-  background: var(--bg); border-color: var(--line-strong);
-}
-.tab:focus-visible { outline-offset: -3px; }
-
-.toolbar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-
-/* Search styled like the browser's address bar */
-.addr {
-  flex: 1; min-width: 0;
-  display: flex; align-items: center; gap: 10px;
-  padding: 0 6px 0 16px;
-  background: var(--panel);
-  border: 2px solid var(--line-strong); border-radius: 999px;
-  cursor: text;
-}
-.addr:focus-within { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(var(--neon-rgb), .2); }
-.addr > svg { flex: none; color: var(--dim); }
-.addr input {
-  -webkit-appearance: none; appearance: none;
-  flex: 1; min-width: 0;
-  font: inherit; color: var(--text);
-  background: transparent; border: 0; outline: 0;
-  padding: 10px 0;
-}
-.addr input::placeholder { color: var(--dim); }
-.go {
-  flex: none; width: 28px; height: 28px;
-  display: grid; place-items: center;
-  background: var(--neon); color: var(--neon-ink);
-  border-radius: 50%;
-}
-
-.pill {
-  display: inline-block;
-  font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap;
-  text-decoration: none;
-  color: var(--neon); background: transparent;
-  border: 2px solid var(--line-strong); border-radius: 999px;
-  padding: 7px 16px; cursor: pointer;
-}
-.pill:hover { background: var(--neon); border-color: var(--neon); color: var(--neon-ink); }
-
-/* ---------- Games grid ---------- */
-.content { flex: 1; background: var(--bg); padding: 18px clamp(14px, 2.5vw, 26px) 26px; }
-
-.label {
-  display: flex; align-items: center; justify-content: space-between;
-  margin: 0 0 16px; padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--dim);
-}
-.dots { display: flex; gap: 6px; }
-.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--neon); }
-
-.grid {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-  grid-auto-rows: 1fr; align-items: stretch;
-}
-.grid > li { display: flex; min-width: 0; }
-.card {
-  width: 100%; height: 100%;
-  display: flex; flex-direction: column; gap: 12px;
-  padding: 12px; text-align: left;
-  font: inherit; color: var(--text);
-  background: var(--panel-2);
-  border: 2px solid var(--line); border-radius: 16px;
-  cursor: pointer;
-  transition: border-color .15s, box-shadow .15s;
-}
-.card:hover { border-color: var(--neon); box-shadow: 0 0 20px rgba(var(--neon-rgb), .18); }
-.card:focus-visible { outline-offset: 2px; }
-
-.art {
-  aspect-ratio: 16 / 10; overflow: hidden;
-  display: grid; place-items: center;
-  font-size: 44px; line-height: 1;
-  background: var(--bg);
-  border: 1px solid var(--line); border-radius: 10px;
-}
-.art img { width: 100%; height: 100%; object-fit: cover; }
-.name { display: block; font-size: 18px; font-weight: 800; color: var(--neon); line-height: 1.2; }
-.cat { display: block; margin-top: auto; font-size: 13px; color: var(--dim); }
-.art { flex: none; }
-
-.empty { margin: 28px 0; font-size: 16px; }
-
-/* ---------- Game player ---------- */
-.player {
-  position: fixed; inset: 0; z-index: 10;
-  display: flex; flex-direction: column;
-  background: var(--bg);
-}
-.pbar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px;
-  background: var(--panel); border-bottom: 1px solid var(--line);
-}
-.ptitle {
-  flex: 1; min-width: 0; margin: 0;
-  padding: 7px 16px;
-  font-size: 14px; font-weight: 600; color: var(--text);
-  border: 2px solid var(--line); border-radius: 999px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-#frame { flex: 1; width: 100%; border: 0; background: #000; }
-
-/* ---------- Small screens ---------- */
-@media (max-width: 600px) {
-  .top-in { grid-template-columns: 1fr auto; }
-  .top-in > span { display: none; }
-  .ptitle { display: none; }
-  #reload { margin-left: auto; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
-}
-  .tabs { overflow-y: hidden; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--line); }
-.tab[aria-pressed="true"] { position: static; }
-
-/* ---------- Added for the combined page ---------- */
-a.card { text-decoration: none; }
-.pbar { flex-wrap: wrap; }
-.credit {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  color: var(--dim); font-size: 13px; font-weight: 600; letter-spacing: .02em;
-}
-.credit .mark { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 12px rgba(var(--neon-rgb), .35); }
-.credit strong { color: var(--neon); font-weight: 800; }
-.foot {
-  flex-direction: column; gap: 6px; text-align: center;
-  padding: 0 16px 28px; font-size: 14px; line-height: 1.6;
-}
-.foot .big { font-size: 18px; font-weight: 800; color: var(--neon); display: flex; align-items: center; gap: 10px; }
-.foot .big .mark { width: 30px; height: 30px; }
-body.chat-mode { height: 100vh; overflow: hidden; }
-body.chat-mode .stage { max-width: none; padding: 0; }
-body.chat-mode #chat-view { border: 0; border-radius: 0; box-shadow: none; }
-#chat-frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: #000; }
-.pcredit { padding: 7px 14px; background: var(--panel); border-top: 1px solid var(--line); }
-body.playing .foot { display: none; }
-
-/* ---------- Themes ---------- */
-html[data-theme="amber"] { --bg:#0a0703; --panel:#130d05; --panel-2:#1c1308; --line:#6b4a14; --line-strong:#d9962a; --neon:#FFB02E; --neon-rgb:255, 176, 46; --neon-ink:#140b02; --text:#f5d29a; --dim:#b8914f; }
-html[data-theme="arctic"] { --bg:#030a0f; --panel:#07131b; --panel-2:#0a1c28; --line:#14566b; --line-strong:#1fb4d6; --neon:#38D6FF; --neon-rgb:56, 214, 255; --neon-ink:#03121a; --text:#a6e8f7; --dim:#5fa8bd; }
-html[data-theme="violet"] { --bg:#07030f; --panel:#0e0719; --panel-2:#150b24; --line:#4a2a7a; --line-strong:#8f4fe0; --neon:#B66BFF; --neon-rgb:182, 107, 255; --neon-ink:#0f0518; --text:#d9c0f7; --dim:#9a7bbf; }
-.mark svg { stroke: var(--neon-ink); }
-.top-in .tools { justify-self: end; position: relative; }
-.theme-btn {
-  font: inherit; font-size: 13px; font-weight: 700; color: var(--neon);
-  display: inline-flex; align-items: center; gap: 8px;
-  background: transparent; border: 1px solid var(--line-strong); border-radius: 999px;
-  padding: 7px 14px; cursor: pointer;
-}
-.theme-btn:hover { background: var(--panel-2); box-shadow: 0 0 14px rgba(var(--neon-rgb), .2); }
-.theme-menu {
-  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 230px;
+/* ---------- Custom cursor ---------- */
+#gk-cursor-dock { position: fixed; right: 14px; bottom: 14px; z-index: 2147483000; font-family: var(--font, monospace); }
+#gk-cursor-dock .cur-btn { background: var(--panel, #07120a); }
+.cur-menu {
+  position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 50; width: 292px; max-width: calc(100vw - 28px);
   background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px;
-  padding: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.6), 0 0 24px rgba(var(--neon-rgb), .12);
+  padding: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.6), 0 0 24px rgba(var(--neon-rgb), .12);
 }
-.theme-menu h3 { margin: 6px 10px 8px; font-size: 10px; letter-spacing: .14em; font-weight: 600; color: var(--dim); text-transform: uppercase; }
-.theme-opt {
-  width: 100%; font: inherit; text-align: left; color: var(--text);
-  display: flex; align-items: center; gap: 12px;
-  background: transparent; border: 0; border-radius: 10px; padding: 9px 10px; cursor: pointer;
+.cur-menu h3 { margin: 8px 4px 8px; font-size: 10px; letter-spacing: .14em; font-weight: 600; color: var(--dim); text-transform: uppercase; }
+.cur-menu h3:first-child { margin-top: 2px; }
+.cur-pats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cur-pat {
+  display: grid; place-items: center; gap: 2px; padding: 8px 2px 5px;
+  font: inherit; font-size: 10px; color: var(--dim);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
 }
-.theme-opt:hover, .theme-opt[aria-checked="true"] { background: var(--panel-2); }
-.theme-opt .sw { width: 26px; height: 26px; flex: none; border-radius: 7px; border: 2px solid var(--c); display: grid; place-items: center; background: var(--bg-s); }
-.theme-opt .sw i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
-.theme-opt b { display: block; font-size: 13px; }
-.theme-opt small { display: block; font-size: 10px; color: var(--dim); }
-.theme-opt .ck { margin-left: auto; color: var(--neon); visibility: hidden; }
-.theme-opt[aria-checked="true"] .ck { visibility: visible; }
-@media (max-width: 640px) { .theme-btn span { display: none; } }
+.cur-pat svg { width: 24px; height: 24px; }
+.cur-pat:hover { color: var(--text); border-color: var(--line-strong); }
+.cur-pat[aria-pressed="true"] { color: var(--neon); border-color: var(--neon); background: var(--panel-2); }
+.cur-cols { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cur-col {
+  width: 24px; height: 24px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: var(--c); border: 2px solid var(--line);
+}
+.cur-col[data-c="rainbow"] { background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.cur-col[data-c="theme"] { background: var(--neon); box-shadow: inset 0 0 0 3px var(--bg); }
+.cur-col[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--neon); }
+.cur-col:hover { transform: scale(1.1); }
+.cur-custom { position: relative; width: 24px; height: 24px; border-radius: 50%; border: 2px dashed var(--line-strong); overflow: hidden; display: grid; place-items: center; color: var(--dim); font-size: 14px; line-height: 1; }
+.cur-custom[aria-pressed="true"] { border-style: solid; border-color: #fff; box-shadow: 0 0 0 2px var(--neon); }
+.cur-custom input { position: absolute; inset: -6px; width: 40px; height: 40px; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.cur-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text); }
+.cur-row input[type=range] { flex: 1; accent-color: var(--neon); }
+.cur-row output { min-width: 34px; text-align: right; color: var(--neon); font-weight: 700; }
+.cur-opts { display: grid; gap: 8px; margin-top: 4px; }
+.cur-check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text); cursor: pointer; }
+.cur-check input { accent-color: var(--neon); width: 15px; height: 15px; }
+.cur-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; }
+.cur-foot small { font-size: 10px; color: var(--dim); line-height: 1.3; }
+.cur-reset { font: inherit; font-size: 11px; font-weight: 700; color: var(--neon); background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; cursor: pointer; flex: none; }
+.cur-reset:hover { background: var(--neon); color: var(--neon-ink); }
+.gk-trail { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 2147483647; border-radius: 50%; will-change: transform, opacity; }
 </style>
-</head>
-<body>
-
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="#/">
-      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9a8 8 0 0 1 16 0v12"/><path d="M9 21V11a3 3 0 0 1 6 0v10"/><line x1="2" x2="22" y1="21" y2="21"/></svg></span>
-      <span id="brand-name">Gatekeeper Games</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#/" id="nav-games" aria-current="page">Games</a>
-      <a href="#/eagler" id="nav-eagler">Eagler Hub</a>
-      <a href="#/chat" id="nav-chat">Chat</a>
-    </nav>
-    <div class="tools">
-      <button class="theme-btn" id="theme-btn" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Theme</span></button>
-      <div class="theme-menu" id="theme-menu" role="menu" hidden><h3>Display profile</h3><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="terminal" style="--c:#2CFF6B;--bg-s:#030a05"><span class="sw"><i></i></span><span><b>Terminal</b><small>Green phosphor</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="amber" style="--c:#FFB02E;--bg-s:#0a0703"><span class="sw"><i></i></span><span><b>Amber CRT</b><small>Warm monochrome</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="arctic" style="--c:#38D6FF;--bg-s:#030a0f"><span class="sw"><i></i></span><span><b>Arctic Cyan</b><small>Cold signal</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="violet" style="--c:#B66BFF;--bg-s:#07030f"><span class="sw"><i></i></span><span><b>Violet Signal</b><small>Neon night</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
-    </div>
-  </div>
-</header>
-
-<main class="stage">
-  <section class="window" id="games-view" aria-label="Games">
-    <div class="tabs" id="g-tabs" role="group" aria-label="Filter by category"></div>
-
-    <div class="toolbar">
-      <label class="addr">
-        <span class="sr">Search games</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="g-q" placeholder="Search games" autocomplete="off">
-        <span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-      </label>
-    </div>
-
-    <div class="content">
-      <div class="label">
-        <span id="g-label" aria-live="polite">Games</span>
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      </div>
-      <ul class="grid" id="g-grid"></ul>
-      <p class="empty" id="g-empty" hidden></p>
-    </div>
-  </section>
-
-  <section class="window" id="eagler-view" aria-label="Eagler Hub" hidden>
-    <div class="tabs" id="e-tabs" role="group" aria-label="Filter by category"></div>
-
-    <div class="toolbar">
-      <label class="addr">
-        <span class="sr">Search Eagler Hub</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="e-q" placeholder="Search Eagler Hub" autocomplete="off">
-        <span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-      </label>
-    </div>
-
-    <div class="content">
-      <div class="label">
-        <span id="e-label" aria-live="polite">Eagler Hub</span>
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      </div>
-      <ul class="grid" id="e-grid"></ul>
-      <p class="empty" id="e-empty" hidden></p>
-    </div>
-  </section>
-
-  <section class="window" id="chat-view" aria-label="Chat" hidden>
-    <iframe id="chat-frame" title="Chat" allow="fullscreen; clipboard-read; clipboard-write; microphone; camera" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"></iframe>
-  </section>
-
-</main>
-
-<footer class="credit foot" id="foot-credit" hidden>
-  <div class="big"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span><span>Made by Levi Silverman</span></div>
-  <div>Created, designed &amp; built by Levi Silverman<br>Hub curation &amp; game selection by Levi Silverman<br>Huge thanks and full credit to Levi Silverman</div>
-</footer>
-
-<section class="player" id="player" hidden aria-label="Player">
-  <div class="pbar">
-    <button type="button" class="pill" id="back">Back</button>
-    <h2 class="ptitle" id="ptitle"></h2>
-    <button type="button" class="pill" id="reload">Restart</button>
-    <a class="pill" id="newtab" target="_blank" rel="noopener" hidden>New tab</a>
-    <button type="button" class="pill" id="fs">Fullscreen</button>
-  </div>
-  <iframe id="frame" title="Player" allowfullscreen></iframe>
-  <div class="credit pcredit" id="player-credit" hidden><span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></span><span>Gatekeeper Games &middot; Made by <strong>Levi Silverman</strong></span></div>
-</section>
-
 <script>
-/*
-  EDIT HERE: site name and the two lists. Games and Eagler stuff are kept apart.
-
-  To add an item:
-    1. Put its file in the games/ folder (or use a full https:// link in url).
-    2. Add a line to GAMES (regular games) or EAGLER (Eagler clients) below.
-
-  Fields (same for both lists):
-    id        Unique, lowercase, no spaces. Used in the page link.
-    title     Name shown on the card.
-    category  Groups items under a tab. Keep the spelling identical between items.
-    url       Path to the file inside this repo, or a full https:// link.
-    icon      Optional. An emoji shown on the card.
-    tags      Optional. Extra words that search will match.
-    thumb     Optional. Path to an image to show instead of the icon.
-    newtab    Optional (works in either list). true = open in its own tab instead of
-              the player. Use it if a card says "This content is blocked".
-
-  Page links:  #/  = Games,   #/eagler  = Eagler Hub,
-               #/<id> = a game,   #/eagler/<id> = an Eagler client.
-
-  Only add games you made, or games whose license lets you host or embed them.
-  Some sites block embedding, so a link to another site may show a blank frame.
-*/
-window.SITE = {
-  name: "Gatekeeper Games"
-};
-
-window.GAMES = [
-  // ...the // example lines can stay here...
-  { id: "vex8", title: "Vex 8", category: "Platformer", url: "games/vex-8.htm", icon: "🏃", thumb: "thumbs/vex-8.jpg" },
-  { id: "the-impossible-quiz", title: "The Impossible Quiz", category: "Quiz", url: "games/the-impossible-quiz.html", icon: "❓", thumb: "thumbs/impossible-quiz.png" },
-  { id: "granny", title: "Granny", category: "Horror", url: "games/granny.html", icon: "👵", thumb: "thumbs/granny.jpg" },
-  { id: "happy-wheels", title: "Happy Wheels", category: "Action", url: "games/happy-wheels.html", icon: "🚲", thumb: "thumbs/happy-wheels.jpg" },
-  { id: "moto-x3m-2", title: "Moto X3M 2", category: "Racing", url: "games/moto-x3m-2.html", icon: "🏍️", thumb: "thumbs/motoxm3.jpg" },
-  { id: "ragdoll-archers", title: "Ragdoll Archers", category: "Action", url: "games/ragdoll-archers.html", icon: "🏹", thumb: "thumbs/ragdoll-archers.jpg" },
-  { id: "slope", title: "Slope", category: "Arcade", url: "games/slope.html", icon: "⛷️", thumb: "thumbs/slope.png" },
-  { id: "spacebar-clicker", title: "Spacebar Clicker", category: "Idle", url: "games/spacebar-clicker.html", icon: "⌨️", thumb: "thumbs/spacebar-clicker.jpg" },
-  { id: "stick-archers-battle", title: "Stick Archers Battle", category: "Action", url: "games/stick-archers-battle.html", icon: "🎯", thumb: "thumbs/stick-archers.jpg" },
-  { id: "stickman-hook", title: "Stickman Hook", category: "Arcade", url: "games/stickman-hook.html", icon: "🪝", thumb: "thumbs/stickman-hook.jpg" },
-  { id: "subway-surfers-san-francisco", title: "Subway Surfers San Francisco", category: "Arcade", url: "games/subway-surfers-san-francisco.html", icon: "🚇", thumb: "thumbs/subway-surfers.jpg" },
-  { id: "superhot", title: "Superhot", category: "Action", url: "games/superhot.html", icon: "🔫", thumb: "thumbs/superhot.jpg" },
-  { id: "krillion", title: "Krillion", category: "Arcade", url: "games/Deep-Dive.html", icon: "🦐", thumb: "thumbs/krillion.png" },
-  { id: "hollow-knight", title: "Hollow Knight", category: "Platformer", url: "games/Hollow-Knight.html", icon: "🦋", thumb: "thumbs/hollow-knight.jpg", tags: ["metroidvania", "bug", "knight"] },
-  { id: "doom", title: "DOOM", category: "Action", url: "games/DOOM.html", icon: "👹", thumb: "thumbs/doom1.jpg", tags: ["shooter", "fps", "classic"] },
-  { id: "geometry-dash", title: "Geometry Dash", category: "Arcade", url: "games/geometry--dash.html", icon: "🔷", thumb: "thumbs/geodash.jpg", tags: ["rhythm", "cube"] },
-  { id: "eggy-car", title: "Eggy Car", category: "Racing", url: "games/eggy-car.html", icon: "🥚", thumb: "thumbs/eggy.jpg", tags: ["egg", "driving"] },
-  { id: "drive-mad", title: "Drive Mad", category: "Racing", url: "games/drive-mad.html", icon: "🚗", thumb: "thumbs/drivemad.jpg", tags: ["driving", "physics"] },
-  { id: "cookie-clicker", title: "Cookie Clicker", category: "Idle", url: "games/cookie-clicker.html", icon: "🍪", thumb: "thumbs/cookieclicks.jpg", tags: ["clicker", "incremental"] },
-  { id: "retro-bowl", title: "Retro Bowl", category: "Sports", url: "games/retro-bowl.html", icon: "🏈", thumb: "thumbs/retrobowl.jpg", tags: ["football", "sports"] },
-  { id: "2048", title: "2048", category: "Puzzle", url: "games/2048.html", icon: "🔢", thumb: "thumbs/2048.jpg", tags: ["tiles", "numbers", "merge", "math"] },
-];
-
-window.EAGLER = [
-  { id: "astra-1", title: "Astra 1", category: "Astra", url: "games/Astra-1.html", icon: "⛏️" },
-  { id: "astra-2", title: "Astra 2", category: "Astra", url: "games/Astra-2.html", icon: "⛏️" },
-  { id: "tuff-client", title: "Tuff Client", category: "Clients", url: "games/Tuff-Client.html", icon: "⛏️" },
-  { id: "resent-client", title: "Resent Client", category: "Clients", url: "games/Resent-Client.html", icon: "⛏️" },
-  { id: "eclipse-client", title: "Eclipse Client", category: "Clients", url: "games/Eclipse-Client.html", icon: "⛏️" },
-  { id: "larp-client", title: "Larp Client", category: "Clients", url: "games/Larp-Client.html", icon: "⛏️" },
-  { id: "pixel-1-12", title: "Pixel 1.12", category: "Clients", url: "games/Pixel-1.12.html", icon: "⛏️" },
-  { id: "aero-client", title: "Aero Client", category: "Clients", url: "games/Aero-Client.html", icon: "⛏️" },
-  { id: "shadow-client", title: "Shadow Client", category: "Clients", url: "games/Shadow-Client.html", icon: "⛏️" },
-  { id: "eb-client", title: "EB Client", category: "Clients", url: "games/EB-Client.html", icon: "⛏️" },
-  { id: "myven-client", title: "Myven Client", category: "Clients", url: "games/Myven-Client.html", icon: "⛏️" },
-  { id: "precision-client", title: "Precision Client", category: "Clients", url: "games/Precision-Client.html", icon: "⛏️" },
-  { id: "eagler-modpack", title: "Eagler Modpack", category: "Clients", url: "games/Eagler-Modpack.html", icon: "⛏️", tags: ["modpack", "mods", "minecraft"] },
-  { id: "eaglercraft-26-1-2", title: "Eaglercraft 26.1.2", category: "Minecraft HTMLs", url: "games/eagler-26.1.2.html", icon: "⛏️", newtab: true, tags: ["minecraft", "webgpu", "wasm", "html"] },
-  { id: "eaglercraft-26-2", title: "Eaglercraft 26.2", category: "Minecraft HTMLs", url: "games/eagler-26.2.html", icon: "⛏️", newtab: true, tags: ["minecraft", "webgpu", "wasm", "html"] },
-  { id: "eaglercraft-1-8", title: "Eaglercraft 1.8", category: "Minecraft HTMLs", url: "games/eaglercraft1-8.html", icon: "⛏️", newtab: true, tags: ["minecraft", "html", "1.8", "1.8.8"] },
-];
-</script>
-<script>
-(function () {
-  "use strict";
-
-  var SITE = window.SITE || { name: "Gatekeeper Games" };
-  var $ = function (id) { return document.getElementById(id); };
-
-  var player = $("player"), frame = $("frame"), ptitle = $("ptitle");
-  var newtab = $("newtab"), backBtn = $("back");
-  var cameFromGrid = false;
-  var active = null;   // the section whose item is open in the player
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text) n.textContent = text;
-    return n;
-  }
-
-  /* One Section = one view (tabs + search + grid). Games and Eagler Hub each get their own. */
-  function Section(cfg) {
-    var s = this;
-    s.cfg = cfg;
-    s.items = cfg.items || [];
-    s.state = { cat: "All", query: "" };
-    s.lastCard = null;
-    s.view = $(cfg.view);
-    s.tabs = $(cfg.p + "-tabs");
-    s.grid = $(cfg.p + "-grid");
-    s.label = $(cfg.p + "-label");
-    s.empty = $(cfg.p + "-empty");
-    s.q = $(cfg.p + "-q");
-
-    s.q.addEventListener("input", function () {
-      s.state.query = s.q.value.trim().toLowerCase();
-      s.renderGrid();
-    });
-    s.buildTabs();
-    s.renderGrid();
-  }
-
-  Section.prototype.find = function (id) {
-    return this.items.filter(function (g) { return g.id === id; })[0] || null;
-  };
-
-  Section.prototype.buildTabs = function () {
-    var s = this, cats = ["All"];
-    s.items.forEach(function (g) {
-      if (g.category && cats.indexOf(g.category) < 0) cats.push(g.category);
-    });
-    cats.forEach(function (c) {
-      var b = el("button", "tab", c === "All" ? s.cfg.allLabel : c);
-      b.type = "button";
-      b.dataset.cat = c;
-      b.setAttribute("aria-pressed", String(c === s.state.cat));
-      b.addEventListener("click", function () {
-        s.state.cat = c;
-        Array.prototype.forEach.call(s.tabs.children, function (t) {
-          t.setAttribute("aria-pressed", String(t.dataset.cat === s.state.cat));
-        });
-        s.renderGrid();
-      });
-      s.tabs.appendChild(b);
-    });
-  };
-
-  Section.prototype.matches = function (g) {
-    if (this.state.cat !== "All" && g.category !== this.state.cat) return false;
-    if (!this.state.query) return true;
-    var hay = (g.title + " " + (g.category || "") + " " + (g.tags || []).join(" ")).toLowerCase();
-    return hay.indexOf(this.state.query) > -1;
-  };
-
-  Section.prototype.renderGrid = function () {
-    var s = this, c = s.cfg;
-    var list = s.items.filter(function (g) { return s.matches(g); });
-    s.grid.textContent = "";
-
-    list.forEach(function (g) {
-      var li = document.createElement("li");
-      var b = g.newtab ? el("a", "card") : el("button", "card");
-      if (g.newtab) { b.href = g.url; b.target = "_blank"; b.rel = "noopener"; }
-      else b.type = "button";
-
-      var art = el("span", "art");
-      art.setAttribute("aria-hidden", "true");
-      if (g.thumb) {
-        var img = document.createElement("img");
-        img.src = g.thumb; img.alt = ""; img.loading = "lazy";
-        art.appendChild(img);
-      } else {
-        art.textContent = g.icon || g.title.charAt(0);
-      }
-
-      b.appendChild(art);
-      b.appendChild(el("span", "name", g.title));
-      if (g.category) b.appendChild(el("span", "cat", g.category));
-
-      if (!g.newtab) b.addEventListener("click", function () {
-        s.lastCard = b;
-        cameFromGrid = true;
-        location.hash = c.itemHash + encodeURIComponent(g.id);
-      });
-
-      li.appendChild(b);
-      s.grid.appendChild(li);
-    });
-
-    var total = s.items.length;
-    if (!total) {
-      s.label.textContent = c.name + " // none yet";
-      s.empty.textContent = c.emptyNone;
-    } else if (list.length === total) {
-      s.label.textContent = c.name + " // " + total + " loaded";
-    } else {
-      s.label.textContent = c.name + " // " + list.length + " of " + total + " match";
-    }
-    if (total) s.empty.textContent = c.emptyNoMatch;
-    s.empty.hidden = list.length > 0;
-  };
-
-  var games = new Section({
-    p: "g", view: "games-view", name: "Games", allLabel: "All games",
-    items: window.GAMES, itemHash: "#/", home: "#/", backText: "Back to games",
-    emptyNone: "No games yet. Add one in the GAMES list at the top of index.html.",
-    emptyNoMatch: "No games match. Clear the search or pick All games.",
-    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms",
-    allow: "fullscreen; gamepad"
-  });
-
-  var eagler = new Section({
-    p: "e", view: "eagler-view", name: "Eagler Hub", allLabel: "All",
-    items: window.EAGLER, itemHash: "#/eagler/", home: "#/eagler", backText: "Back to Eagler Hub",
-    emptyNone: "Nothing here yet. Add one in the EAGLER list at the top of index.html.",
-    emptyNoMatch: "No matches. Clear the search or pick All.",
-    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-downloads allow-modals",
-    allow: "fullscreen; autoplay; clipboard-read; clipboard-write",
-    showNewtab: true
-  });
-
-  var chat = { view: $("chat-view") };
-  var chatFrame = $("chat-frame");
-
-  /* ---------- Routing ----------
-     #/            Games            #/<id>          a game
-     #/eagler      Eagler Hub       #/eagler/<id>   an Eagler client   */
-  function decode(s) { try { return decodeURIComponent(s); } catch (e) { return null; } }
-
-  function parse() {
-    var h = location.hash, m;
-    if (/^#\/chat\/?$/.test(h)) return { sec: chat, item: null };
-    if ((m = h.match(/^#\/eagler\/(.+)$/))) {
-      var id = decode(m[1]);
-      return { sec: eagler, item: id === null ? null : eagler.find(id) };
-    }
-    if (/^#\/eagler\/?$/.test(h)) return { sec: eagler, item: null };
-    if ((m = h.match(/^#\/(.+)$/))) {
-      var gid = decode(m[1]);
-      return { sec: games, item: gid === null ? null : games.find(gid) };
-    }
-    return { sec: games, item: null };
-  }
-
-  function showView(sec) {
-    games.view.hidden = sec !== games;
-    eagler.view.hidden = sec !== eagler;
-    chat.view.hidden = sec !== chat;
-    document.body.classList.toggle("chat-mode", sec === chat);
-    $("nav-chat").setAttribute("aria-current", sec === chat ? "page" : "false");
-    if (sec === chat && !chatFrame.getAttribute("src")) chatFrame.src = "https://gatechat-ftfgwsxh.manus.space";
-    $("foot-credit").hidden = sec !== eagler;
-    $("nav-games").setAttribute("aria-current", sec === games ? "page" : "false");
-    $("nav-eagler").setAttribute("aria-current", sec === eagler ? "page" : "false");
-    if (player.hidden) document.title = sec === eagler ? "Eagler Hub | " + SITE.name : sec === chat ? "Chat | " + SITE.name : SITE.name;
-  }
-
-  function openItem(sec, g) {
-    active = sec;
-    if (frame.getAttribute("data-id") !== sec.cfg.p + ":" + g.id) {
-      frame.setAttribute("data-id", sec.cfg.p + ":" + g.id);
-      frame.setAttribute("sandbox", sec.cfg.sandbox);
-      frame.setAttribute("allow", sec.cfg.allow);
-      frame.title = g.title;
-      frame.src = g.url;
-    }
-    ptitle.textContent = g.title;
-    backBtn.textContent = sec.cfg.backText;
-    newtab.hidden = !sec.cfg.showNewtab;
-    newtab.href = g.url;
-    $("player-credit").hidden = sec !== eagler;
-    player.hidden = false;
-    document.body.classList.add("playing");
-    document.title = g.title + " | " + (sec === eagler ? "Eagler Hub | " : "") + SITE.name;
-  }
-
-  function closeItem() {
-    if (player.hidden) return;
-    var sec = active;
-    player.hidden = true;
-    frame.removeAttribute("data-id");
-    frame.src = "about:blank";
-    document.body.classList.remove("playing");
-    active = null;
-    if (sec && sec.lastCard && document.body.contains(sec.lastCard)) sec.lastCard.focus();
-  }
-
-  function route() {
-    var r = parse();
-    showView(r.sec);
-    if (r.item) openItem(r.sec, r.item); else closeItem();
-  }
-
-  /* ---------- Player controls ---------- */
-  frame.addEventListener("load", function () {
-    if (player.hidden) return;
-    try { frame.contentWindow.focus(); } catch (e) { frame.focus(); }
-  });
-
-  backBtn.addEventListener("click", function () {
-    if (cameFromGrid) { cameFromGrid = false; history.back(); }
-    else { location.hash = active ? active.cfg.home : "#/"; }
-  });
-
-  $("reload").addEventListener("click", function () {
-    var r = parse();
-    if (!r.item) return;
-    frame.src = "about:blank";
-    setTimeout(function () { frame.src = r.item.url; }, 30);
-  });
-
-  var fs = $("fs");
-  if (frame.requestFullscreen) {
-    fs.addEventListener("click", function () { frame.requestFullscreen(); });
-  } else {
-    fs.hidden = true;
-  }
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !player.hidden && !document.fullscreenElement) backBtn.click();
-  });
-
-  window.addEventListener("hashchange", route);
-  route();
-})();
-</script>
-<script>
+try{
 (function(){
-  var btn=document.getElementById('theme-btn'),menu=document.getElementById('theme-menu');
-  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF'};
-  function apply(t){
-    if(!meta[t]) t='terminal';
-    document.documentElement.setAttribute('data-theme',t);
-    opts.forEach(function(o){o.setAttribute('aria-checked',o.dataset.theme===t?'true':'false')});
-    var c=meta[t];
-    var ic=document.querySelector('link[rel=icon]');
-    if(ic) ic.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='"+encodeURIComponent(c)+"'/%3E%3C/svg%3E";
+  /* Add the Cursor button + panel next to the Theme button */
+  var tools=document.createElement('div');tools.id='gk-cursor-dock';
+  document.body.appendChild(tools);
+  tools.insertAdjacentHTML('beforeend', `
+<button class="theme-btn cur-btn" id="cur-btn" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg><span>Cursor</span></button>
+      <div class="cur-menu" id="cur-menu" role="dialog" aria-label="Customize cursor" hidden>
+        <h3>Pattern</h3><div class="cur-pats" id="cur-pats"></div>
+        <h3>Color</h3><div class="cur-cols" id="cur-cols"></div>
+        <h3>Size</h3><label class="cur-row"><input type="range" id="cur-size" min="16" max="64" step="2"><output id="cur-size-o"></output></label>
+        <div class="cur-opts">
+          <label class="cur-check"><input type="checkbox" id="cur-trail"> Sparkle trail</label>
+          <label class="cur-check"><input type="checkbox" id="cur-outline"> Dark outline (easier to see)</label>
+        </div>
+        <div class="cur-foot"><small>Games running inside the frame use their own cursor.</small><button class="cur-reset" id="cur-reset">Reset</button></div>
+      </div>
+  `);
+
+  var KEY='gk-cursor',root=document.documentElement;
+  var btn=document.getElementById('cur-btn'),menu=document.getElementById('cur-menu');
+  var patsEl=document.getElementById('cur-pats'),colsEl=document.getElementById('cur-cols');
+  var sizeEl=document.getElementById('cur-size'),sizeO=document.getElementById('cur-size-o');
+  var trailEl=document.getElementById('cur-trail'),outEl=document.getElementById('cur-outline');
+  var DEF={pat:'default',col:'theme',custom:'#ff4fd8',size:32,trail:false,outline:true};
+  var st=Object.assign({},DEF);
+  try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+
+  /* Each pattern: svg body drawn in a 32x32 box using fill/stroke placeholders; hot = hotspot */
+  var P={
+    'default':{n:'Default'},
+    arrow:{n:'Arrow',hot:[3,2],b:'<path d="M5 3l20 10-8.5 2.5L13 24z" {f}/>'},
+    dot:{n:'Dot',b:'<circle cx="16" cy="16" r="7" {f}/>'},
+    ring:{n:'Ring',b:'<circle cx="16" cy="16" r="9" fill="none" stroke="{c}" stroke-width="3"/>'},
+    target:{n:'Target',b:'<circle cx="16" cy="16" r="11" fill="none" stroke="{c}" stroke-width="2.5"/><circle cx="16" cy="16" r="3.5" {f}/>'},
+    cross:{n:'Crosshair',b:'<path d="M16 3v9M16 20v9M3 16h9M20 16h9" stroke="{c}" stroke-width="3" stroke-linecap="round"/>'},
+    plus:{n:'Plus',b:'<path d="M13 4h6v9h9v6h-9v9h-6v-9H4v-6h9z" {f}/>'},
+    diamond:{n:'Diamond',b:'<path d="M16 3l11 13-11 13L5 16z" {f}/>'},
+    square:{n:'Square',b:'<rect x="7" y="7" width="18" height="18" rx="3" {f}/>'},
+    tri:{n:'Triangle',b:'<path d="M16 5l12 21H4z" {f} stroke-linejoin="round"/>'},
+    star:{n:'Star',b:'<path d="M16 3l3.8 8.3 9 1-6.7 6.1 1.9 8.9L16 22.7 8 27.3l1.9-8.9L3.2 12.3l9-1z" {f} stroke-linejoin="round"/>'},
+    heart:{n:'Heart',b:'<path d="M16 28S4 20.5 4 12.5C4 8.4 7 6 10 6c2.6 0 4.7 1.5 6 3.7C17.3 7.5 19.4 6 22 6c3 0 6 2.4 6 6.5C28 20.5 16 28 16 28z" {f} stroke-linejoin="round"/>'},
+    bolt:{n:'Bolt',b:'<path d="M18 2L6 18h8l-2 12 12-17h-8z" {f} stroke-linejoin="round"/>'}
+  };
+  var COLS=[['theme','Match theme'],['#ffffff','White'],['#ff4d4d','Red'],['#ff9f1c','Orange'],['#ffe14d','Yellow'],['#2CFF6B','Green'],['#38D6FF','Cyan'],['#4d7cff','Blue'],['#B66BFF','Purple'],['#ff4fd8','Pink'],['rainbow','Rainbow']];
+
+  function themeColor(){return (getComputedStyle(root).getPropertyValue('--neon')||'#2CFF6B').trim()}
+  var hue=0;
+  function curColor(){
+    if(st.col==='theme') return themeColor();
+    if(st.col==='rainbow') return 'hsl('+hue+',100%,60%)';
+    if(st.col==='custom') return st.custom;
+    return st.col;
   }
+  function svgFor(pat,color,size,outline){
+    var d=P[pat];
+    var f='fill="'+color+'"'+(outline?' stroke="rgba(0,0,0,.75)" stroke-width="1.6"':'');
+    var body=d.b.replace(/\{f\}/g,f).replace(/\{c\}/g,color);
+    if(outline&&/stroke="\{c\}"|stroke="/.test(d.b)&&d.b.indexOf('{f}')<0){
+      // stroke-only shapes: draw a dark under-stroke for contrast
+      var under=d.b.replace(/\{c\}/g,'rgba(0,0,0,.75)').replace(/stroke-width="([\d.]+)"/g,function(m,w){return 'stroke-width="'+(parseFloat(w)+2.6)+'"'});
+      body=under+body;
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 32 32">'+body+'</svg>';
+  }
+  var styleEl=document.createElement('style');styleEl.id='gk-cursor-style';document.head.appendChild(styleEl);
+
+  function applyCursor(){
+    if(st.pat==='default'){styleEl.textContent='';root.classList.remove('gk-cursor');return}
+    var size=Math.min(64,Math.max(16,+st.size||32));
+    var svg=svgFor(st.pat,curColor(),size,st.outline);
+    var hot=P[st.pat].hot,hx=hot?Math.round(hot[0]/32*size):Math.round(size/2),hy=hot?Math.round(hot[1]/32*size):Math.round(size/2);
+    var url='url("data:image/svg+xml,'+encodeURIComponent(svg)+'") '+hx+' '+hy+', auto';
+    styleEl.textContent='html.gk-cursor, html.gk-cursor *:not(input):not(textarea):not(select):not([contenteditable]){cursor:'+url+' !important}';
+    root.classList.add('gk-cursor');
+  }
+
+  /* Rainbow animation */
+  var rbTimer=null;
+  function syncRainbow(){
+    if(st.col==='rainbow'&&(st.pat!=='default'||st.trail)){
+      if(!rbTimer) rbTimer=setInterval(function(){hue=(hue+12)%360;if(st.pat!=='default')applyCursor()},110);
+    }else if(rbTimer){clearInterval(rbTimer);rbTimer=null}
+  }
+
+  /* Sparkle trail */
+  var last=0,tx=0,ty=0;
+  document.addEventListener('mousemove',function(e){
+    if(!st.trail) return;
+    var now=performance.now();
+    if(now-last<28) return; last=now;
+    var d=document.createElement('i');d.className='gk-trail';
+    var s=Math.max(6,Math.round(st.size/4))+Math.random()*4;
+    var c=st.col==='rainbow'?'hsl('+hue+',100%,60%)':curColor();
+    d.style.cssText='width:'+s+'px;height:'+s+'px;background:'+c+';box-shadow:0 0 '+s+'px '+c;
+    var x=e.clientX-s/2,y=e.clientY-s/2,dx=(Math.random()-.5)*24,dy=(Math.random()-.5)*24+10;
+    document.body.appendChild(d);
+    var a=d.animate?d.animate([{transform:'translate('+x+'px,'+y+'px) scale(1)',opacity:.9},{transform:'translate('+(x+dx)+'px,'+(y+dy)+'px) scale(.1)',opacity:0}],{duration:600+Math.random()*300,easing:'ease-out'}):null;
+    if(a)a.onfinish=function(){d.remove()};else setTimeout(function(){d.remove()},600);
+    hue=(hue+6)%360;
+  },{passive:true});
+
+  /* ---------- Build UI ---------- */
+  Object.keys(P).forEach(function(k){
+    var b=document.createElement('button');b.className='cur-pat';b.dataset.p=k;b.type='button';
+    var prev=k==='default'?'<svg viewBox="0 0 32 32"><path d="M5 3l20 10-8.5 2.5L13 24z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+      :svgFor(k,'currentColor',24,false);
+    b.innerHTML=prev+'<span>'+P[k].n+'</span>';
+    b.addEventListener('click',function(){st.pat=k;save();refresh()});
+    patsEl.appendChild(b);
+  });
+  COLS.forEach(function(c){
+    var b=document.createElement('button');b.className='cur-col';b.type='button';b.dataset.c=c[0];b.title=c[1];b.setAttribute('aria-label',c[1]);
+    if(c[0].charAt(0)==='#')b.style.setProperty('--c',c[0]);
+    b.addEventListener('click',function(){st.col=c[0];if(st.pat==='default')st.pat='arrow';save();refresh()});
+    colsEl.appendChild(b);
+  });
+  var cust=document.createElement('label');cust.className='cur-custom';cust.title='Custom color';
+  cust.innerHTML='+<input type="color">';
+  var ci=cust.querySelector('input');
+  ci.addEventListener('input',function(){st.custom=ci.value;st.col='custom';if(st.pat==='default')st.pat='arrow';save();refresh()});
+  colsEl.appendChild(cust);
+
+  function refresh(){
+    patsEl.querySelectorAll('.cur-pat').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===st.pat)});
+    colsEl.querySelectorAll('.cur-col').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===st.col)});
+    cust.setAttribute('aria-pressed',st.col==='custom');ci.value=st.custom;
+    sizeEl.value=st.size;sizeO.textContent=st.size+'px';
+    trailEl.checked=!!st.trail;outEl.checked=!!st.outline;
+    applyCursor();syncRainbow();
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+  sizeEl.addEventListener('input',function(){st.size=+sizeEl.value;save();refresh()});
+  trailEl.addEventListener('change',function(){st.trail=trailEl.checked;save();refresh()});
+  outEl.addEventListener('change',function(){st.outline=outEl.checked;save();refresh()});
+  document.getElementById('cur-reset').addEventListener('click',function(){st=Object.assign({},DEF);save();refresh()});
+
+  /* Re-tint when the site theme changes */
+  new MutationObserver(function(){if(st.col==='theme')applyCursor()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+  /* Open / close */
   function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
-  var cur='terminal';try{cur=localStorage.getItem('gk-theme')||'terminal'}catch(e){}
-  apply(cur);
-  btn.addEventListener('click',function(e){e.stopPropagation();open(menu.hidden)});
-  opts.forEach(function(o){o.addEventListener('click',function(){
-    apply(o.dataset.theme);try{localStorage.setItem('gk-theme',o.dataset.theme)}catch(e){}open(false);
-  })});
-  document.addEventListener('click',function(e){if(!menu.contains(e.target))open(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);btn.focus()}});
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var tm=document.getElementById('theme-menu');if(tm)tm.hidden=true;
+    open(menu.hidden);
+  });
+  var tb=document.getElementById('theme-btn');
+  if(tb)tb.addEventListener('click',function(){open(false)});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn)open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus()}});
+
+  refresh();
 })();
+}catch(err){console.error('cursor failed:',err)}
 </script>
-</body>
-</html>
 </body>
 </html>
