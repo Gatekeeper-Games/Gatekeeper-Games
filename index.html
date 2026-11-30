@@ -285,6 +285,50 @@ html[data-theme="violet"] { --bg:#07030f; --panel:#0e0719; --panel-2:#150b24; --
 .theme-opt .ck { margin-left: auto; color: var(--neon); visibility: hidden; }
 .theme-opt[aria-checked="true"] .ck { visibility: visible; }
 @media (max-width: 640px) { .theme-btn span { display: none; } }
+
+/* ---------- Custom cursor ---------- */
+.top-in .tools { display: flex; gap: 8px; align-items: center; }
+.cur-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 292px; max-width: calc(100vw - 28px);
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.6), 0 0 24px rgba(var(--neon-rgb), .12);
+}
+.cur-menu h3 { margin: 8px 4px 8px; font-size: 10px; letter-spacing: .14em; font-weight: 600; color: var(--dim); text-transform: uppercase; }
+.cur-menu h3:first-child { margin-top: 2px; }
+.cur-pats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cur-pat {
+  display: grid; place-items: center; gap: 2px; padding: 8px 2px 5px;
+  font: inherit; font-size: 10px; color: var(--dim);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+}
+.cur-pat svg { width: 24px; height: 24px; }
+.cur-pat:hover { color: var(--text); border-color: var(--line-strong); }
+.cur-pat[aria-pressed="true"] { color: var(--neon); border-color: var(--neon); background: var(--panel-2); }
+.cur-cols { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cur-col {
+  width: 24px; height: 24px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: var(--c); border: 2px solid var(--line);
+}
+.cur-col[data-c="rainbow"] { background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.cur-col[data-c="theme"] { background: var(--neon); box-shadow: inset 0 0 0 3px var(--bg); }
+.cur-col[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--neon); }
+.cur-col:hover { transform: scale(1.1); }
+.cur-custom { position: relative; width: 24px; height: 24px; border-radius: 50%; border: 2px dashed var(--line-strong); overflow: hidden; display: grid; place-items: center; color: var(--dim); font-size: 14px; line-height: 1; }
+.cur-custom[aria-pressed="true"] { border-style: solid; border-color: #fff; box-shadow: 0 0 0 2px var(--neon); }
+.cur-custom input { position: absolute; inset: -6px; width: 40px; height: 40px; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.cur-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text); }
+.cur-row input[type=range] { flex: 1; accent-color: var(--neon); }
+.cur-row output { min-width: 34px; text-align: right; color: var(--neon); font-weight: 700; }
+.cur-opts { display: grid; gap: 8px; margin-top: 4px; }
+.cur-check { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text); cursor: pointer; }
+.cur-check input { accent-color: var(--neon); width: 15px; height: 15px; }
+.cur-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; }
+.cur-foot small { font-size: 10px; color: var(--dim); line-height: 1.3; }
+.cur-reset { font: inherit; font-size: 11px; font-weight: 700; color: var(--neon); background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; cursor: pointer; flex: none; }
+.cur-reset:hover { background: var(--neon); color: var(--neon-ink); }
+.gk-trail { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 2147483647; border-radius: 50%; will-change: transform, opacity; }
+@media (hover: none) { #cur-btn, #cur-menu { display: none !important; } }
+@media (max-width: 640px) { .cur-btn span { display: none; } }
 </style>
 </head>
 <body>
@@ -303,6 +347,18 @@ html[data-theme="violet"] { --bg:#07030f; --panel:#0e0719; --panel-2:#150b24; --
     <div class="tools">
       <button class="theme-btn" id="theme-btn" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Theme</span></button>
       <div class="theme-menu" id="theme-menu" role="menu" hidden><h3>Display profile</h3><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="terminal" style="--c:#2CFF6B;--bg-s:#030a05"><span class="sw"><i></i></span><span><b>Terminal</b><small>Green phosphor</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="amber" style="--c:#FFB02E;--bg-s:#0a0703"><span class="sw"><i></i></span><span><b>Amber CRT</b><small>Warm monochrome</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="arctic" style="--c:#38D6FF;--bg-s:#030a0f"><span class="sw"><i></i></span><span><b>Arctic Cyan</b><small>Cold signal</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="violet" style="--c:#B66BFF;--bg-s:#07030f"><span class="sw"><i></i></span><span><b>Violet Signal</b><small>Neon night</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+
+      <button class="theme-btn cur-btn" id="cur-btn" aria-haspopup="dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg><span>Cursor</span></button>
+      <div class="cur-menu" id="cur-menu" role="dialog" aria-label="Customize cursor" hidden>
+        <h3>Pattern</h3><div class="cur-pats" id="cur-pats"></div>
+        <h3>Color</h3><div class="cur-cols" id="cur-cols"></div>
+        <h3>Size</h3><label class="cur-row"><input type="range" id="cur-size" min="16" max="64" step="2"><output id="cur-size-o"></output></label>
+        <div class="cur-opts">
+          <label class="cur-check"><input type="checkbox" id="cur-trail"> Sparkle trail</label>
+          <label class="cur-check"><input type="checkbox" id="cur-outline"> Dark outline (easier to see)</label>
+        </div>
+        <div class="cur-foot"><small>Games running inside the frame use their own cursor.</small><button class="cur-reset" id="cur-reset">Reset</button></div>
+      </div>
     </div>
   </div>
 </header>
@@ -418,303 +474,3 @@ window.GAMES = [
   { id: "stickman-hook", title: "Stickman Hook", category: "Arcade", url: "games/stickman-hook.html", icon: "🪝", thumb: "thumbs/stickman-hook.jpg" },
   { id: "subway-surfers-san-francisco", title: "Subway Surfers San Francisco", category: "Arcade", url: "games/subway-surfers-san-francisco.html", icon: "🚇", thumb: "thumbs/subway-surfers.jpg" },
   { id: "superhot", title: "Superhot", category: "Action", url: "games/superhot.html", icon: "🔫", thumb: "thumbs/superhot.jpg" },
-  { id: "krillion", title: "Krillion", category: "Arcade", url: "games/Deep-Dive.html", icon: "🦐", thumb: "thumbs/krillion.png" },
-  { id: "hollow-knight", title: "Hollow Knight", category: "Platformer", url: "games/Hollow-Knight.html", icon: "🦋", thumb: "thumbs/hollow-knight.jpg", tags: ["metroidvania", "bug", "knight"] },
-  { id: "doom", title: "DOOM", category: "Action", url: "games/DOOM.html", icon: "👹", thumb: "thumbs/doom1.jpg", tags: ["shooter", "fps", "classic"] },
-  { id: "geometry-dash", title: "Geometry Dash", category: "Arcade", url: "games/geometry--dash.html", icon: "🔷", thumb: "thumbs/geodash.jpg", tags: ["rhythm", "cube"] },
-  { id: "eggy-car", title: "Eggy Car", category: "Racing", url: "games/eggy-car.html", icon: "🥚", thumb: "thumbs/eggy.jpg", tags: ["egg", "driving"] },
-  { id: "drive-mad", title: "Drive Mad", category: "Racing", url: "games/drive-mad.html", icon: "🚗", thumb: "thumbs/drivemad.jpg", tags: ["driving", "physics"] },
-  { id: "cookie-clicker", title: "Cookie Clicker", category: "Idle", url: "games/cookie-clicker.html", icon: "🍪", thumb: "thumbs/cookieclicks.jpg", tags: ["clicker", "incremental"] },
-  { id: "retro-bowl", title: "Retro Bowl", category: "Sports", url: "games/retro-bowl.html", icon: "🏈", thumb: "thumbs/retrobowl.jpg", tags: ["football", "sports"] },
-  { id: "2048", title: "2048", category: "Puzzle", url: "games/2048.html", icon: "🔢", thumb: "thumbs/2048.jpg", tags: ["tiles", "numbers", "merge", "math"] },
-];
-
-window.EAGLER = [
-  { id: "astra-1", title: "Astra 1", category: "Astra", url: "games/Astra-1.html", icon: "⛏️" },
-  { id: "astra-2", title: "Astra 2", category: "Astra", url: "games/Astra-2.html", icon: "⛏️" },
-  { id: "tuff-client", title: "Tuff Client", category: "Clients", url: "games/Tuff-Client.html", icon: "⛏️" },
-  { id: "resent-client", title: "Resent Client", category: "Clients", url: "games/Resent-Client.html", icon: "⛏️" },
-  { id: "eclipse-client", title: "Eclipse Client", category: "Clients", url: "games/Eclipse-Client.html", icon: "⛏️" },
-  { id: "larp-client", title: "Larp Client", category: "Clients", url: "games/Larp-Client.html", icon: "⛏️" },
-  { id: "pixel-1-12", title: "Pixel 1.12", category: "Clients", url: "games/Pixel-1.12.html", icon: "⛏️" },
-  { id: "aero-client", title: "Aero Client", category: "Clients", url: "games/Aero-Client.html", icon: "⛏️" },
-  { id: "shadow-client", title: "Shadow Client", category: "Clients", url: "games/Shadow-Client.html", icon: "⛏️" },
-  { id: "eb-client", title: "EB Client", category: "Clients", url: "games/EB-Client.html", icon: "⛏️" },
-  { id: "myven-client", title: "Myven Client", category: "Clients", url: "games/Myven-Client.html", icon: "⛏️" },
-  { id: "precision-client", title: "Precision Client", category: "Clients", url: "games/Precision-Client.html", icon: "⛏️" },
-  { id: "eagler-modpack", title: "Eagler Modpack", category: "Clients", url: "games/Eagler-Modpack.html", icon: "⛏️", tags: ["modpack", "mods", "minecraft"] },
-  { id: "eaglercraft-26-1-2", title: "Eaglercraft 26.1.2", category: "Minecraft HTMLs", url: "games/eagler-26.1.2.html", icon: "⛏️", newtab: true, tags: ["minecraft", "webgpu", "wasm", "html"] },
-  { id: "eaglercraft-26-2", title: "Eaglercraft 26.2", category: "Minecraft HTMLs", url: "games/eagler-26.2.html", icon: "⛏️", newtab: true, tags: ["minecraft", "webgpu", "wasm", "html"] },
-  { id: "eaglercraft-1-8", title: "Eaglercraft 1.8", category: "Minecraft HTMLs", url: "games/eaglercraft1-8.html", icon: "⛏️", newtab: true, tags: ["minecraft", "html", "1.8", "1.8.8"] },
-];
-</script>
-<script>
-(function () {
-  "use strict";
-
-  var SITE = window.SITE || { name: "Gatekeeper Games" };
-  var $ = function (id) { return document.getElementById(id); };
-
-  var player = $("player"), frame = $("frame"), ptitle = $("ptitle");
-  var newtab = $("newtab"), backBtn = $("back");
-  var cameFromGrid = false;
-  var active = null;   // the section whose item is open in the player
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text) n.textContent = text;
-    return n;
-  }
-
-  /* One Section = one view (tabs + search + grid). Games and Eagler Hub each get their own. */
-  function Section(cfg) {
-    var s = this;
-    s.cfg = cfg;
-    s.items = cfg.items || [];
-    s.state = { cat: "All", query: "" };
-    s.lastCard = null;
-    s.view = $(cfg.view);
-    s.tabs = $(cfg.p + "-tabs");
-    s.grid = $(cfg.p + "-grid");
-    s.label = $(cfg.p + "-label");
-    s.empty = $(cfg.p + "-empty");
-    s.q = $(cfg.p + "-q");
-
-    s.q.addEventListener("input", function () {
-      s.state.query = s.q.value.trim().toLowerCase();
-      s.renderGrid();
-    });
-    s.buildTabs();
-    s.renderGrid();
-  }
-
-  Section.prototype.find = function (id) {
-    return this.items.filter(function (g) { return g.id === id; })[0] || null;
-  };
-
-  Section.prototype.buildTabs = function () {
-    var s = this, cats = ["All"];
-    s.items.forEach(function (g) {
-      if (g.category && cats.indexOf(g.category) < 0) cats.push(g.category);
-    });
-    cats.forEach(function (c) {
-      var b = el("button", "tab", c === "All" ? s.cfg.allLabel : c);
-      b.type = "button";
-      b.dataset.cat = c;
-      b.setAttribute("aria-pressed", String(c === s.state.cat));
-      b.addEventListener("click", function () {
-        s.state.cat = c;
-        Array.prototype.forEach.call(s.tabs.children, function (t) {
-          t.setAttribute("aria-pressed", String(t.dataset.cat === s.state.cat));
-        });
-        s.renderGrid();
-      });
-      s.tabs.appendChild(b);
-    });
-  };
-
-  Section.prototype.matches = function (g) {
-    if (this.state.cat !== "All" && g.category !== this.state.cat) return false;
-    if (!this.state.query) return true;
-    var hay = (g.title + " " + (g.category || "") + " " + (g.tags || []).join(" ")).toLowerCase();
-    return hay.indexOf(this.state.query) > -1;
-  };
-
-  Section.prototype.renderGrid = function () {
-    var s = this, c = s.cfg;
-    var list = s.items.filter(function (g) { return s.matches(g); });
-    s.grid.textContent = "";
-
-    list.forEach(function (g) {
-      var li = document.createElement("li");
-      var b = g.newtab ? el("a", "card") : el("button", "card");
-      if (g.newtab) { b.href = g.url; b.target = "_blank"; b.rel = "noopener"; }
-      else b.type = "button";
-
-      var art = el("span", "art");
-      art.setAttribute("aria-hidden", "true");
-      if (g.thumb) {
-        var img = document.createElement("img");
-        img.src = g.thumb; img.alt = ""; img.loading = "lazy";
-        art.appendChild(img);
-      } else {
-        art.textContent = g.icon || g.title.charAt(0);
-      }
-
-      b.appendChild(art);
-      b.appendChild(el("span", "name", g.title));
-      if (g.category) b.appendChild(el("span", "cat", g.category));
-
-      if (!g.newtab) b.addEventListener("click", function () {
-        s.lastCard = b;
-        cameFromGrid = true;
-        location.hash = c.itemHash + encodeURIComponent(g.id);
-      });
-
-      li.appendChild(b);
-      s.grid.appendChild(li);
-    });
-
-    var total = s.items.length;
-    if (!total) {
-      s.label.textContent = c.name + " // none yet";
-      s.empty.textContent = c.emptyNone;
-    } else if (list.length === total) {
-      s.label.textContent = c.name + " // " + total + " loaded";
-    } else {
-      s.label.textContent = c.name + " // " + list.length + " of " + total + " match";
-    }
-    if (total) s.empty.textContent = c.emptyNoMatch;
-    s.empty.hidden = list.length > 0;
-  };
-
-  var games = new Section({
-    p: "g", view: "games-view", name: "Games", allLabel: "All games",
-    items: window.GAMES, itemHash: "#/", home: "#/", backText: "Back to games",
-    emptyNone: "No games yet. Add one in the GAMES list at the top of index.html.",
-    emptyNoMatch: "No games match. Clear the search or pick All games.",
-    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms",
-    allow: "fullscreen; gamepad"
-  });
-
-  var eagler = new Section({
-    p: "e", view: "eagler-view", name: "Eagler Hub", allLabel: "All",
-    items: window.EAGLER, itemHash: "#/eagler/", home: "#/eagler", backText: "Back to Eagler Hub",
-    emptyNone: "Nothing here yet. Add one in the EAGLER list at the top of index.html.",
-    emptyNoMatch: "No matches. Clear the search or pick All.",
-    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-downloads allow-modals",
-    allow: "fullscreen; autoplay; clipboard-read; clipboard-write",
-    showNewtab: true
-  });
-
-  var chat = { view: $("chat-view") };
-  var chatFrame = $("chat-frame");
-
-  /* ---------- Routing ----------
-     #/            Games            #/<id>          a game
-     #/eagler      Eagler Hub       #/eagler/<id>   an Eagler client   */
-  function decode(s) { try { return decodeURIComponent(s); } catch (e) { return null; } }
-
-  function parse() {
-    var h = location.hash, m;
-    if (/^#\/chat\/?$/.test(h)) return { sec: chat, item: null };
-    if ((m = h.match(/^#\/eagler\/(.+)$/))) {
-      var id = decode(m[1]);
-      return { sec: eagler, item: id === null ? null : eagler.find(id) };
-    }
-    if (/^#\/eagler\/?$/.test(h)) return { sec: eagler, item: null };
-    if ((m = h.match(/^#\/(.+)$/))) {
-      var gid = decode(m[1]);
-      return { sec: games, item: gid === null ? null : games.find(gid) };
-    }
-    return { sec: games, item: null };
-  }
-
-  function showView(sec) {
-    games.view.hidden = sec !== games;
-    eagler.view.hidden = sec !== eagler;
-    chat.view.hidden = sec !== chat;
-    document.body.classList.toggle("chat-mode", sec === chat);
-    $("nav-chat").setAttribute("aria-current", sec === chat ? "page" : "false");
-    if (sec === chat && !chatFrame.getAttribute("src")) chatFrame.src = "https://gatechat-ftfgwsxh.manus.space";
-    $("foot-credit").hidden = sec !== eagler;
-    $("nav-games").setAttribute("aria-current", sec === games ? "page" : "false");
-    $("nav-eagler").setAttribute("aria-current", sec === eagler ? "page" : "false");
-    if (player.hidden) document.title = sec === eagler ? "Eagler Hub | " + SITE.name : sec === chat ? "Chat | " + SITE.name : SITE.name;
-  }
-
-  function openItem(sec, g) {
-    active = sec;
-    if (frame.getAttribute("data-id") !== sec.cfg.p + ":" + g.id) {
-      frame.setAttribute("data-id", sec.cfg.p + ":" + g.id);
-      frame.setAttribute("sandbox", sec.cfg.sandbox);
-      frame.setAttribute("allow", sec.cfg.allow);
-      frame.title = g.title;
-      frame.src = g.url;
-    }
-    ptitle.textContent = g.title;
-    backBtn.textContent = sec.cfg.backText;
-    newtab.hidden = !sec.cfg.showNewtab;
-    newtab.href = g.url;
-    $("player-credit").hidden = sec !== eagler;
-    player.hidden = false;
-    document.body.classList.add("playing");
-    document.title = g.title + " | " + (sec === eagler ? "Eagler Hub | " : "") + SITE.name;
-  }
-
-  function closeItem() {
-    if (player.hidden) return;
-    var sec = active;
-    player.hidden = true;
-    frame.removeAttribute("data-id");
-    frame.src = "about:blank";
-    document.body.classList.remove("playing");
-    active = null;
-    if (sec && sec.lastCard && document.body.contains(sec.lastCard)) sec.lastCard.focus();
-  }
-
-  function route() {
-    var r = parse();
-    showView(r.sec);
-    if (r.item) openItem(r.sec, r.item); else closeItem();
-  }
-
-  /* ---------- Player controls ---------- */
-  frame.addEventListener("load", function () {
-    if (player.hidden) return;
-    try { frame.contentWindow.focus(); } catch (e) { frame.focus(); }
-  });
-
-  backBtn.addEventListener("click", function () {
-    if (cameFromGrid) { cameFromGrid = false; history.back(); }
-    else { location.hash = active ? active.cfg.home : "#/"; }
-  });
-
-  $("reload").addEventListener("click", function () {
-    var r = parse();
-    if (!r.item) return;
-    frame.src = "about:blank";
-    setTimeout(function () { frame.src = r.item.url; }, 30);
-  });
-
-  var fs = $("fs");
-  if (frame.requestFullscreen) {
-    fs.addEventListener("click", function () { frame.requestFullscreen(); });
-  } else {
-    fs.hidden = true;
-  }
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !player.hidden && !document.fullscreenElement) backBtn.click();
-  });
-
-  window.addEventListener("hashchange", route);
-  route();
-})();
-</script>
-<script>
-(function(){
-  var btn=document.getElementById('theme-btn'),menu=document.getElementById('theme-menu');
-  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF'};
-  function apply(t){
-    if(!meta[t]) t='terminal';
-    document.documentElement.setAttribute('data-theme',t);
-    opts.forEach(function(o){o.setAttribute('aria-checked',o.dataset.theme===t?'true':'false')});
-    var c=meta[t];
-    var ic=document.querySelector('link[rel=icon]');
-    if(ic) ic.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='"+encodeURIComponent(c)+"'/%3E%3C/svg%3E";
-  }
-  function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
-  var cur='terminal';try{cur=localStorage.getItem('gk-theme')||'terminal'}catch(e){}
-  apply(cur);
-  btn.addEventListener('click',function(e){e.stopPropagation();open(menu.hidden)});
-  opts.forEach(function(o){o.addEventListener('click',function(){
-    apply(o.dataset.theme);try{localStorage.setItem('gk-theme',o.dataset.theme)}catch(e){}open(false);
-  })});
-  document.addEventListener('click',function(e){if(!menu.contains(e.target))open(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);btn.focus()}});
-})();
-</script>
-</body>
-</html>
