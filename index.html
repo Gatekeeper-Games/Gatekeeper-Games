@@ -239,6 +239,13 @@ body.chat-mode .stage { max-width: none; padding: 0; }
 body.chat-mode #chat-view { border: 0; border-radius: 0; box-shadow: none; }
 #chat-frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: #000; }
 
+.player { }
+.perr { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 5; display: grid; gap: 4px;
+  padding: 12px 16px; background: var(--panel); color: var(--text);
+  border: 2px solid #ff4d4d; border-radius: 12px; font-size: 13px; }
+.perr b { color: #ff4d4d; }
+body.playing #gk-cursor-dock { display: none; } /* was covering the bottom-right of games */
+
 /* ---------- Themes ---------- */
 html[data-theme="amber"] { --bg:#0a0703; --panel:#130d05; --panel-2:#1c1308; --line:#6b4a14; --line-strong:#d9962a; --neon:#FFB02E; --neon-rgb:255, 176, 46; --neon-ink:#140b02; --text:#f5d29a; --dim:#b8914f; }
 html[data-theme="arctic"] { --bg:#030a0f; --panel:#07131b; --panel-2:#0a1c28; --line:#14566b; --line-strong:#1fb4d6; --neon:#38D6FF; --neon-rgb:56, 214, 255; --neon-ink:#03121a; --text:#a6e8f7; --dim:#5fa8bd; }
@@ -358,6 +365,7 @@ html[data-theme="violet"] { --bg:#07030f; --panel:#0e0719; --panel-2:#150b24; --
   allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"
   allowfullscreen>
 </iframe>
+  <div class="perr" id="perr" hidden role="alert"><b>Game failed to load</b><span id="perr-msg"></span></div>
 </section>
 
 <script>
@@ -415,7 +423,7 @@ window.GAMES = [
   { id: "death-run-3d", title: "Death Run 3D", category: "Arcade", url: "games/death-run-3d.html", icon: "💀", thumb: "thumbs/death-run-3d.jpg", tags: ["runner", "obstacles", "3d", "parkour"] },
   { id: "drift-hunters", title: "Drift Hunters", category: "Racing", url: "games/Drift Hunters.html", icon: "🏎️", thumb: "thumbs/drift-hunters.jpg", tags: ["drifting", "cars", "3d", "driving"] },
   { id: "fnf", title: "Friday Night Funkin'", category: "Arcade", url: "games/fnf.html", icon: "🎤", thumb: "thumbs/fnf.jpg", tags: ["rhythm", "music", "rap battle", "funkin"] },
-  { id: "chess", title: "Chess.com", category: "Board", url: "https://www.chess.com", icon: "♟️", thumb: "thumbs/chess.jpeg", tags: ["chess", "board", "strategy", "chess.com"] },
+  { id: "chess", title: "Chess.com", category: "Board", url: "https://www.chess.com", newtab: true, icon: "♟️", thumb: "thumbs/chess.jpeg", tags: ["chess", "board", "strategy", "chess.com"] },
   { id: "tiny-fishing", title: "Tiny Fishing", category: "Idle", url: "games/tiny-fishing.html", icon: "🎣", thumb: "thumbs/tiny-fishing.png", tags: ["fishing", "casual", "upgrade", "idle"] },
 ];
 
@@ -450,9 +458,32 @@ window.EAGLER = [
   var cameFromGrid = false;
   var active = null;   // the section whose item is open in the player
 
+  /* Always navigate with an absolute URL. A relative path resolved against the
+     iframe's CURRENT page (e.g. games/slope.html) turned into games/games/doom.html
+     when you moved from one game straight to another (browser back/forward). */
+  function absUrl(url) {
+    try { return new URL(url, document.baseURI).href; } catch (e) { return url; }
+  }
   function setFrame(url) {
+    if (url !== "about:blank") url = absUrl(url);
     try { frame.contentWindow.location.replace(url); }
     catch (e) { frame.src = url; }
+  }
+
+  /* Show a visible message if a same-site game file is missing (404). */
+  var perr = $("perr"), perrMsg = $("perr-msg"), checkToken = 0;
+  function hideErr() { perr.hidden = true; }
+  function checkExists(url) {
+    var token = ++checkToken;
+    hideErr();
+    var u = absUrl(url);
+    if (u.indexOf(location.origin) !== 0 || location.protocol === "file:") return;
+    fetch(u, { method: "HEAD", cache: "no-store" }).then(function (r) {
+      if (token !== checkToken || r.ok) return;
+      perrMsg.textContent = "Could not load " + url + " (HTTP " + r.status + "). The file is missing or its name doesn't match. File names are case-sensitive.";
+      perr.hidden = false;
+      console.warn("[Gatekeeper] missing game file:", url, r.status);
+    }).catch(function () {});
   }
 
   function el(tag, cls, text) {
@@ -536,7 +567,10 @@ window.EAGLER = [
       art.setAttribute("aria-hidden", "true");
       if (g.thumb) {
         var img = document.createElement("img");
-        img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.width = 320; img.height = 200; img.src = g.thumb;
+        img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.width = 320; img.height = 200; img.onerror = function () {
+          art.textContent = g.icon || g.title.charAt(0);
+        };
+        img.src = g.thumb;
         art.appendChild(img);
       } else {
         art.textContent = g.icon || g.title.charAt(0);
@@ -575,8 +609,8 @@ window.EAGLER = [
     items: window.GAMES, itemHash: "#/", home: "#/", backText: "Back to games",
     emptyNone: "No games yet. Add one in the GAMES list at the top of index.html.",
     emptyNoMatch: "No games match. Clear the search or pick All games.",
-    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-modals",
-    allow: "fullscreen; gamepad; autoplay; clipboard-read; clipboard-write"
+    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads allow-presentation allow-orientation-lock",
+    allow: "fullscreen; gamepad; autoplay; clipboard-read; clipboard-write; accelerometer; gyroscope; encrypted-media; picture-in-picture; screen-wake-lock; keyboard-map; midi"
   });
 
   var eagler = new Section({
@@ -584,8 +618,8 @@ window.EAGLER = [
     items: window.EAGLER, itemHash: "#/eagler/", home: "#/eagler", backText: "Back to Eagler Hub",
     emptyNone: "Nothing here yet. Add one in the EAGLER list at the top of index.html.",
     emptyNoMatch: "No matches. Clear the search or pick All.",
-    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-downloads allow-modals",
-    allow: "fullscreen; autoplay; clipboard-read; clipboard-write",
+    sandbox: "allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-forms allow-downloads allow-modals allow-presentation allow-orientation-lock",
+    allow: "fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; keyboard-map; midi; screen-wake-lock",
     showNewtab: true
   });
 
@@ -632,6 +666,7 @@ window.EAGLER = [
       frame.setAttribute("allow", sec.cfg.allow);
       frame.title = g.title;
       setFrame(g.url);
+      checkExists(g.url);
     }
     ptitle.textContent = g.title;
     backBtn.textContent = sec.cfg.backText;
@@ -647,6 +682,7 @@ window.EAGLER = [
     var sec = active;
     player.hidden = true;
     frame.removeAttribute("data-id");
+    checkToken++; hideErr();
     setFrame("about:blank");
     document.body.classList.remove("playing");
     active = null;
@@ -674,6 +710,7 @@ window.EAGLER = [
     var r = parse();
     if (!r.item) return;
     setFrame("about:blank");
+    checkExists(r.item.url);
     setTimeout(function () { setFrame(r.item.url); }, 30);
   });
 
