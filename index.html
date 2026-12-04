@@ -410,7 +410,7 @@ window.GAMES = [
   { id: "death-run-3d", title: "Death Run 3D", category: "Arcade", url: "games/death-run-3d.html", icon: "💀", thumb: "thumbs/death-run-3d.jpg", tags: ["runner", "obstacles", "3d", "parkour"] },
   { id: "drift-hunters", title: "Drift Hunters", category: "Racing", url: "games/Drift Hunters.html", icon: "🏎️", thumb: "thumbs/drift-hunters.jpg", tags: ["drifting", "cars", "3d", "driving"] },
   { id: "fnf", title: "Friday Night Funkin'", category: "Arcade", url: "games/fnf.html", icon: "🎤", thumb: "thumbs/fnf.jpg", tags: ["rhythm", "music", "rap battle", "funkin"] },
-  { id: "chess", title: "Chess.com", category: "Board", url: "https://www.chess.com/play/online", icon: "♟️", thumb: "thumbs/chess.jpeg", tags: ["chess", "board", "strategy", "chess.com"] },
+  { id: "chess", title: "Chess.com", category: "Board", url: "https://www.chess.com", icon: "♟️", thumb: "thumbs/chess.jpeg", tags: ["chess", "board", "strategy", "chess.com"] },
   { id: "tiny-fishing", title: "Tiny Fishing", category: "Idle", url: "games/tiny-fishing.html", icon: "🎣", thumb: "thumbs/tiny-fishing.png", tags: ["fishing", "casual", "upgrade", "idle"] },
 ];
 
@@ -444,6 +444,11 @@ window.EAGLER = [
   var newtab = $("newtab"), backBtn = $("back");
   var cameFromGrid = false;
   var active = null;   // the section whose item is open in the player
+
+  function setFrame(url) {
+    try { frame.contentWindow.location.replace(url); }
+    catch (e) { frame.src = url; }
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -621,7 +626,7 @@ window.EAGLER = [
       frame.setAttribute("sandbox", sec.cfg.sandbox);
       frame.setAttribute("allow", sec.cfg.allow);
       frame.title = g.title;
-      frame.src = g.url;
+      setFrame(g.url);
     }
     ptitle.textContent = g.title;
     backBtn.textContent = sec.cfg.backText;
@@ -637,7 +642,7 @@ window.EAGLER = [
     var sec = active;
     player.hidden = true;
     frame.removeAttribute("data-id");
-    frame.src = "about:blank";
+    setFrame("about:blank");
     document.body.classList.remove("playing");
     active = null;
     if (sec && sec.lastCard && document.body.contains(sec.lastCard)) sec.lastCard.focus();
@@ -656,15 +661,15 @@ window.EAGLER = [
   });
 
   backBtn.addEventListener("click", function () {
-    if (cameFromGrid) { cameFromGrid = false; history.back(); }
-    else { location.hash = active ? active.cfg.home : "#/"; }
+    cameFromGrid = false;
+    location.replace(active ? active.cfg.home : "#/");
   });
 
   $("reload").addEventListener("click", function () {
     var r = parse();
     if (!r.item) return;
-    frame.src = "about:blank";
-    setTimeout(function () { frame.src = r.item.url; }, 30);
+    setFrame("about:blank");
+    setTimeout(function () { setFrame(r.item.url); }, 30);
   });
 
   var fs = $("fs");
