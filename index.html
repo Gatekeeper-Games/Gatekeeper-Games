@@ -352,7 +352,12 @@ html[data-theme="violet"] { --bg:#07030f; --panel:#0e0719; --panel-2:#150b24; --
     <a class="pill" id="newtab" target="_blank" rel="noopener" hidden>New tab</a>
     <button type="button" class="pill" id="fs">Fullscreen</button>
   </div>
-  <iframe id="frame" title="Player" allowfullscreen></iframe>
+  <iframe
+  id="frame"
+  title="Player"
+  allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write"
+  allowfullscreen>
+</iframe>
 </section>
 
 <script>
