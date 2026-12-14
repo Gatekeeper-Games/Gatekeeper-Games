@@ -1,4 +1,8 @@
 {
+ "announcement": {
+  "id": "2026-12-update",
+  "text": "Site update: favorites, sorting, Random, new themes (Crimson Alert and Daylight), game info, play time, save backup and a Settings page. Press P to jump to Google Classroom (change it in Settings). Chat has been removed."
+ },
  "games": [
   {
    "id": "vex8",
@@ -6,7 +10,9 @@
    "category": "Platformer",
    "url": "games/vex-8.htm",
    "icon": "🏃",
-   "thumb": "thumbs/vex-8.jpg"
+   "thumb": "thumbs/vex-8.jpg",
+   "desc": "Fast parkour platformer full of spikes, saws and tight jumps.",
+   "controls": "Arrow keys or WASD to move and jump."
   },
   {
    "id": "the-impossible-quiz",
@@ -14,7 +20,9 @@
    "category": "Quiz",
    "url": "games/the-impossible-quiz.html",
    "icon": "❓",
-   "thumb": "thumbs/impossible-quiz.png"
+   "thumb": "thumbs/impossible-quiz.png",
+   "desc": "A trick-question quiz where the obvious answer is rarely right.",
+   "controls": "Mouse to click answers; some questions use the keyboard."
   },
   {
    "id": "granny",
@@ -22,7 +30,9 @@
    "category": "Horror",
    "url": "games/granny.html",
    "icon": "👵",
-   "thumb": "thumbs/granny.jpg"
+   "thumb": "thumbs/granny.jpg",
+   "desc": "Horror escape game: find items and get out before Granny catches you.",
+   "controls": "WASD to move, mouse to look, click to interact."
   },
   {
    "id": "happy-wheels",
@@ -30,7 +40,9 @@
    "category": "Action",
    "url": "games/happy-wheels.html",
    "icon": "🚲",
-   "thumb": "thumbs/happy-wheels.jpg"
+   "thumb": "thumbs/happy-wheels.jpg",
+   "desc": "Physics-based obstacle courses with ragdoll characters and plenty of hazards.",
+   "controls": "Arrow keys or WASD to drive; Space, Shift and Ctrl for actions."
   },
   {
    "id": "moto-x3m-2",
@@ -38,7 +50,9 @@
    "category": "Racing",
    "url": "games/moto-x3m-2.html",
    "icon": "🏍️",
-   "thumb": "thumbs/motoxm3.jpg"
+   "thumb": "thumbs/motoxm3.jpg",
+   "desc": "Stunt bike racing through trap-filled levels against the clock.",
+   "controls": "Up and Down to accelerate and brake, Left and Right to lean."
   },
   {
    "id": "ragdoll-archers",
@@ -46,7 +60,9 @@
    "category": "Action",
    "url": "games/ragdoll-archers.html",
    "icon": "🏹",
-   "thumb": "thumbs/ragdoll-archers.jpg"
+   "thumb": "thumbs/ragdoll-archers.jpg",
+   "desc": "Archery duel between ragdoll fighters.",
+   "controls": "Mouse: drag to aim, release to shoot."
   },
   {
    "id": "slope",
@@ -54,7 +70,9 @@
    "category": "Arcade",
    "url": "games/slope.html",
    "icon": "⛷️",
-   "thumb": "thumbs/slope.png"
+   "thumb": "thumbs/slope.png",
+   "desc": "Guide a ball down a never-ending neon slope.",
+   "controls": "Left and Right arrows (or A and D) to steer."
   },
   {
    "id": "spacebar-clicker",
@@ -62,7 +80,9 @@
    "category": "Idle",
    "url": "games/spacebar-clicker.html",
    "icon": "⌨️",
-   "thumb": "thumbs/spacebar-clicker.jpg"
+   "thumb": "thumbs/spacebar-clicker.jpg",
+   "desc": "Tap the space bar to build a score and buy upgrades.",
+   "controls": "Space bar or click."
   },
   {
    "id": "stick-archers-battle",
@@ -70,7 +90,9 @@
    "category": "Action",
    "url": "games/stick-archers-battle.html",
    "icon": "🎯",
-   "thumb": "thumbs/stick-archers.jpg"
+   "thumb": "thumbs/stick-archers.jpg",
+   "desc": "Stickman archery battles.",
+   "controls": "Mouse to aim and shoot."
   },
   {
    "id": "stickman-hook",
@@ -78,7 +100,9 @@
    "category": "Arcade",
    "url": "games/stickman-hook.html",
    "icon": "🪝",
-   "thumb": "thumbs/stickman-hook.jpg"
+   "thumb": "thumbs/stickman-hook.jpg",
+   "desc": "Swing from hook to hook as far as you can.",
+   "controls": "Click or tap and hold to attach, release to let go."
   },
   {
    "id": "subway-surfers-san-francisco",
@@ -86,7 +110,9 @@
    "category": "Arcade",
    "url": "games/subway-surfers-san-francisco.html",
    "icon": "🚇",
-   "thumb": "thumbs/subway-surfers.jpg"
+   "thumb": "thumbs/subway-surfers.jpg",
+   "desc": "Endless runner: dodge trains and collect coins.",
+   "controls": "Arrow keys to switch lanes, jump and roll."
   },
   {
    "id": "superhot",
@@ -94,7 +120,9 @@
    "category": "Action",
    "url": "games/superhot.html",
    "icon": "🔫",
-   "thumb": "thumbs/superhot.jpg"
+   "thumb": "thumbs/superhot.jpg",
+   "desc": "Shooter where time only moves when you move.",
+   "controls": "WASD to move, mouse to aim, click to shoot."
   },
   {
    "id": "hollow-knight",
@@ -107,7 +135,9 @@
     "metroidvania",
     "bug",
     "knight"
-   ]
+   ],
+   "desc": "Atmospheric bug-themed metroidvania.",
+   "controls": "See the in-game controls menu."
   },
   {
    "id": "doom",
@@ -120,7 +150,9 @@
     "shooter",
     "fps",
     "classic"
-   ]
+   ],
+   "desc": "The classic 1993 first-person shooter.",
+   "controls": "Arrow keys to move and turn, Ctrl to fire, Space to open doors."
   },
   {
    "id": "geometry-dash",
@@ -132,7 +164,9 @@
    "tags": [
     "rhythm",
     "cube"
-   ]
+   ],
+   "desc": "One-button rhythm platformer set to music.",
+   "controls": "Click, Space or Up to jump."
   },
   {
    "id": "eggy-car",
@@ -144,7 +178,9 @@
    "tags": [
     "egg",
     "driving"
-   ]
+   ],
+   "desc": "Drive over hills without dropping the egg.",
+   "controls": "Right or D to accelerate, Left or A to brake."
   },
   {
    "id": "drive-mad",
@@ -156,7 +192,9 @@
    "tags": [
     "driving",
     "physics"
-   ]
+   ],
+   "desc": "Physics driving through obstacle-filled levels.",
+   "controls": "Arrow keys to drive and tilt the car."
   },
   {
    "id": "cookie-clicker",
@@ -168,7 +206,9 @@
    "tags": [
     "clicker",
     "incremental"
-   ]
+   ],
+   "desc": "Click the cookie, buy upgrades, and bake an empire.",
+   "controls": "Mouse."
   },
   {
    "id": "retro-bowl",
@@ -180,7 +220,9 @@
    "tags": [
     "football",
     "sports"
-   ]
+   ],
+   "desc": "Retro-style football: pass, run, and manage your team.",
+   "controls": "Mouse or touch: swipe to throw, tap to run."
   },
   {
    "id": "2048",
@@ -194,7 +236,9 @@
     "numbers",
     "merge",
     "math"
-   ]
+   ],
+   "desc": "Slide and merge number tiles to reach 2048.",
+   "controls": "Arrow keys or swipe."
   },
   {
    "id": "death-run-3d",
@@ -208,7 +252,9 @@
     "obstacles",
     "3d",
     "parkour"
-   ]
+   ],
+   "desc": "3D parkour runner with deadly obstacles.",
+   "controls": "Arrow keys or WASD to move, Space to jump."
   },
   {
    "id": "drift-hunters",
@@ -222,7 +268,9 @@
     "cars",
     "3d",
     "driving"
-   ]
+   ],
+   "desc": "3D drifting game with upgradable cars.",
+   "controls": "WASD or arrow keys to drive, Space for handbrake, C to change camera."
   },
   {
    "id": "fnf",
@@ -236,7 +284,9 @@
     "music",
     "rap battle",
     "funkin"
-   ]
+   ],
+   "desc": "Rhythm rap battles: hit the arrows in time with the music.",
+   "controls": "Arrow keys (or WASD) to match the notes."
   },
   {
    "id": "chess",
@@ -251,7 +301,9 @@
     "board",
     "strategy",
     "chess.com"
-   ]
+   ],
+   "desc": "Play chess online. Opens chess.com in a new tab.",
+   "controls": "Mouse."
   },
   {
    "id": "tiny-fishing",
@@ -265,7 +317,9 @@
     "casual",
     "upgrade",
     "idle"
-   ]
+   ],
+   "desc": "Cast a line, catch fish, and upgrade your gear.",
+   "controls": "Click or tap and hold."
   }
  ],
  "eagler": [
@@ -274,84 +328,108 @@
    "title": "Astra 1",
    "category": "Astra",
    "url": "games/Astra-1.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft: a Minecraft-style game that runs in your browser.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "astra-2",
    "title": "Astra 2",
    "category": "Astra",
    "url": "games/Astra-2.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft: a Minecraft-style game that runs in your browser.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "tuff-client",
    "title": "Tuff Client",
    "category": "Clients",
    "url": "games/Tuff-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "resent-client",
    "title": "Resent Client",
    "category": "Clients",
    "url": "games/Resent-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "eclipse-client",
    "title": "Eclipse Client",
    "category": "Clients",
    "url": "games/Eclipse-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "larp-client",
    "title": "Larp Client",
    "category": "Clients",
    "url": "games/Larp-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "pixel-1-12",
    "title": "Pixel 1.12",
    "category": "Clients",
    "url": "games/Pixel-1.12.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "aero-client",
    "title": "Aero Client",
    "category": "Clients",
    "url": "games/Aero-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "shadow-client",
    "title": "Shadow Client",
    "category": "Clients",
    "url": "games/Shadow-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "eb-client",
    "title": "EB Client",
    "category": "Clients",
    "url": "games/EB-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "myven-client",
    "title": "Myven Client",
    "category": "Clients",
    "url": "games/Myven-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "precision-client",
    "title": "Precision Client",
    "category": "Clients",
    "url": "games/Precision-Client.html",
-   "icon": "⛏️"
+   "icon": "⛏️",
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "eagler-modpack",
@@ -363,7 +441,9 @@
     "modpack",
     "mods",
     "minecraft"
-   ]
+   ],
+   "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "eaglercraft-26-1-2",
@@ -377,7 +457,9 @@
     "webgpu",
     "wasm",
     "html"
-   ]
+   ],
+   "desc": "Eaglercraft: a Minecraft-style game that runs in your browser.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "eaglercraft-26-2",
@@ -391,7 +473,9 @@
     "webgpu",
     "wasm",
     "html"
-   ]
+   ],
+   "desc": "Eaglercraft: a Minecraft-style game that runs in your browser.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   },
   {
    "id": "eaglercraft-1-8",
@@ -405,7 +489,9 @@
     "html",
     "1.8",
     "1.8.8"
-   ]
+   ],
+   "desc": "Eaglercraft: a Minecraft-style game that runs in your browser.",
+   "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
   }
  ]
 }
