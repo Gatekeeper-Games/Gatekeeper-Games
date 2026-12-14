@@ -1,0 +1,411 @@
+{
+ "games": [
+  {
+   "id": "vex8",
+   "title": "Vex 8",
+   "category": "Platformer",
+   "url": "games/vex-8.htm",
+   "icon": "🏃",
+   "thumb": "thumbs/vex-8.jpg"
+  },
+  {
+   "id": "the-impossible-quiz",
+   "title": "The Impossible Quiz",
+   "category": "Quiz",
+   "url": "games/the-impossible-quiz.html",
+   "icon": "❓",
+   "thumb": "thumbs/impossible-quiz.png"
+  },
+  {
+   "id": "granny",
+   "title": "Granny",
+   "category": "Horror",
+   "url": "games/granny.html",
+   "icon": "👵",
+   "thumb": "thumbs/granny.jpg"
+  },
+  {
+   "id": "happy-wheels",
+   "title": "Happy Wheels",
+   "category": "Action",
+   "url": "games/happy-wheels.html",
+   "icon": "🚲",
+   "thumb": "thumbs/happy-wheels.jpg"
+  },
+  {
+   "id": "moto-x3m-2",
+   "title": "Moto X3M 2",
+   "category": "Racing",
+   "url": "games/moto-x3m-2.html",
+   "icon": "🏍️",
+   "thumb": "thumbs/motoxm3.jpg"
+  },
+  {
+   "id": "ragdoll-archers",
+   "title": "Ragdoll Archers",
+   "category": "Action",
+   "url": "games/ragdoll-archers.html",
+   "icon": "🏹",
+   "thumb": "thumbs/ragdoll-archers.jpg"
+  },
+  {
+   "id": "slope",
+   "title": "Slope",
+   "category": "Arcade",
+   "url": "games/slope.html",
+   "icon": "⛷️",
+   "thumb": "thumbs/slope.png"
+  },
+  {
+   "id": "spacebar-clicker",
+   "title": "Spacebar Clicker",
+   "category": "Idle",
+   "url": "games/spacebar-clicker.html",
+   "icon": "⌨️",
+   "thumb": "thumbs/spacebar-clicker.jpg"
+  },
+  {
+   "id": "stick-archers-battle",
+   "title": "Stick Archers Battle",
+   "category": "Action",
+   "url": "games/stick-archers-battle.html",
+   "icon": "🎯",
+   "thumb": "thumbs/stick-archers.jpg"
+  },
+  {
+   "id": "stickman-hook",
+   "title": "Stickman Hook",
+   "category": "Arcade",
+   "url": "games/stickman-hook.html",
+   "icon": "🪝",
+   "thumb": "thumbs/stickman-hook.jpg"
+  },
+  {
+   "id": "subway-surfers-san-francisco",
+   "title": "Subway Surfers San Francisco",
+   "category": "Arcade",
+   "url": "games/subway-surfers-san-francisco.html",
+   "icon": "🚇",
+   "thumb": "thumbs/subway-surfers.jpg"
+  },
+  {
+   "id": "superhot",
+   "title": "Superhot",
+   "category": "Action",
+   "url": "games/superhot.html",
+   "icon": "🔫",
+   "thumb": "thumbs/superhot.jpg"
+  },
+  {
+   "id": "hollow-knight",
+   "title": "Hollow Knight",
+   "category": "Platformer",
+   "url": "games/Hollow-Knight.html",
+   "icon": "🦋",
+   "thumb": "thumbs/hollow-knight.jpg",
+   "tags": [
+    "metroidvania",
+    "bug",
+    "knight"
+   ]
+  },
+  {
+   "id": "doom",
+   "title": "DOOM",
+   "category": "Action",
+   "url": "games/DOOM.html",
+   "icon": "👹",
+   "thumb": "thumbs/doom1.jpg",
+   "tags": [
+    "shooter",
+    "fps",
+    "classic"
+   ]
+  },
+  {
+   "id": "geometry-dash",
+   "title": "Geometry Dash",
+   "category": "Arcade",
+   "url": "games/geometry--dash.html",
+   "icon": "🔷",
+   "thumb": "thumbs/geodash.jpg",
+   "tags": [
+    "rhythm",
+    "cube"
+   ]
+  },
+  {
+   "id": "eggy-car",
+   "title": "Eggy Car",
+   "category": "Racing",
+   "url": "games/eggy-car.html",
+   "icon": "🥚",
+   "thumb": "thumbs/eggy.jpg",
+   "tags": [
+    "egg",
+    "driving"
+   ]
+  },
+  {
+   "id": "drive-mad",
+   "title": "Drive Mad",
+   "category": "Racing",
+   "url": "games/drive-mad.html",
+   "icon": "🚗",
+   "thumb": "thumbs/drivemad.jpg",
+   "tags": [
+    "driving",
+    "physics"
+   ]
+  },
+  {
+   "id": "cookie-clicker",
+   "title": "Cookie Clicker",
+   "category": "Idle",
+   "url": "games/cookie-clicker.html",
+   "icon": "🍪",
+   "thumb": "thumbs/cookieclicks.jpg",
+   "tags": [
+    "clicker",
+    "incremental"
+   ]
+  },
+  {
+   "id": "retro-bowl",
+   "title": "Retro Bowl",
+   "category": "Sports",
+   "url": "games/retro-bowl.html",
+   "icon": "🏈",
+   "thumb": "thumbs/retrobowl.jpg",
+   "tags": [
+    "football",
+    "sports"
+   ]
+  },
+  {
+   "id": "2048",
+   "title": "2048",
+   "category": "Puzzle",
+   "url": "games/2048.html",
+   "icon": "🔢",
+   "thumb": "thumbs/2048.jpg",
+   "tags": [
+    "tiles",
+    "numbers",
+    "merge",
+    "math"
+   ]
+  },
+  {
+   "id": "death-run-3d",
+   "title": "Death Run 3D",
+   "category": "Arcade",
+   "url": "games/death-run-3d.html",
+   "icon": "💀",
+   "thumb": "thumbs/death-run-3d.jpg",
+   "tags": [
+    "runner",
+    "obstacles",
+    "3d",
+    "parkour"
+   ]
+  },
+  {
+   "id": "drift-hunters",
+   "title": "Drift Hunters",
+   "category": "Racing",
+   "url": "games/drift-hunters.html",
+   "icon": "🏎️",
+   "thumb": "thumbs/drift-hunters.jpg",
+   "tags": [
+    "drifting",
+    "cars",
+    "3d",
+    "driving"
+   ]
+  },
+  {
+   "id": "fnf",
+   "title": "Friday Night Funkin'",
+   "category": "Arcade",
+   "url": "games/fnf.html",
+   "icon": "🎤",
+   "thumb": "thumbs/fnf.jpg",
+   "tags": [
+    "rhythm",
+    "music",
+    "rap battle",
+    "funkin"
+   ]
+  },
+  {
+   "id": "chess",
+   "title": "Chess.com",
+   "category": "Board",
+   "url": "https://www.chess.com",
+   "newtab": true,
+   "icon": "♟️",
+   "thumb": "thumbs/chess.jpeg",
+   "tags": [
+    "chess",
+    "board",
+    "strategy",
+    "chess.com"
+   ]
+  },
+  {
+   "id": "tiny-fishing",
+   "title": "Tiny Fishing",
+   "category": "Idle",
+   "url": "games/tiny-fishing.html",
+   "icon": "🎣",
+   "thumb": "thumbs/tiny-fishing.png",
+   "tags": [
+    "fishing",
+    "casual",
+    "upgrade",
+    "idle"
+   ]
+  }
+ ],
+ "eagler": [
+  {
+   "id": "astra-1",
+   "title": "Astra 1",
+   "category": "Astra",
+   "url": "games/Astra-1.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "astra-2",
+   "title": "Astra 2",
+   "category": "Astra",
+   "url": "games/Astra-2.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "tuff-client",
+   "title": "Tuff Client",
+   "category": "Clients",
+   "url": "games/Tuff-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "resent-client",
+   "title": "Resent Client",
+   "category": "Clients",
+   "url": "games/Resent-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "eclipse-client",
+   "title": "Eclipse Client",
+   "category": "Clients",
+   "url": "games/Eclipse-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "larp-client",
+   "title": "Larp Client",
+   "category": "Clients",
+   "url": "games/Larp-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "pixel-1-12",
+   "title": "Pixel 1.12",
+   "category": "Clients",
+   "url": "games/Pixel-1.12.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "aero-client",
+   "title": "Aero Client",
+   "category": "Clients",
+   "url": "games/Aero-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "shadow-client",
+   "title": "Shadow Client",
+   "category": "Clients",
+   "url": "games/Shadow-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "eb-client",
+   "title": "EB Client",
+   "category": "Clients",
+   "url": "games/EB-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "myven-client",
+   "title": "Myven Client",
+   "category": "Clients",
+   "url": "games/Myven-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "precision-client",
+   "title": "Precision Client",
+   "category": "Clients",
+   "url": "games/Precision-Client.html",
+   "icon": "⛏️"
+  },
+  {
+   "id": "eagler-modpack",
+   "title": "Eagler Modpack",
+   "category": "Clients",
+   "url": "games/Eagler-Modpack.html",
+   "icon": "⛏️",
+   "tags": [
+    "modpack",
+    "mods",
+    "minecraft"
+   ]
+  },
+  {
+   "id": "eaglercraft-26-1-2",
+   "title": "Eaglercraft 26.1.2",
+   "category": "Minecraft HTMLs",
+   "url": "games/eagler-26.1.2.html",
+   "icon": "⛏️",
+   "newtab": true,
+   "tags": [
+    "minecraft",
+    "webgpu",
+    "wasm",
+    "html"
+   ]
+  },
+  {
+   "id": "eaglercraft-26-2",
+   "title": "Eaglercraft 26.2",
+   "category": "Minecraft HTMLs",
+   "url": "games/eagler-26.2.html",
+   "icon": "⛏️",
+   "newtab": true,
+   "tags": [
+    "minecraft",
+    "webgpu",
+    "wasm",
+    "html"
+   ]
+  },
+  {
+   "id": "eaglercraft-1-8",
+   "title": "Eaglercraft 1.8",
+   "category": "Minecraft HTMLs",
+   "url": "games/eaglercraft1-8.html",
+   "icon": "⛏️",
+   "newtab": true,
+   "tags": [
+    "minecraft",
+    "html",
+    "1.8",
+    "1.8.8"
+   ]
+  }
+ ]
+}
