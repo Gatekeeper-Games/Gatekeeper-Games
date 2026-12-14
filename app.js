@@ -1,13 +1,13 @@
 (function(){
   var btn=document.getElementById('theme-btn'),menu=document.getElementById('theme-menu');
-  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF'};
+  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF',crimson:'#FF4D63',light:'#157a37'};
   function apply(t){
     if(!meta[t]) t='terminal';
     document.documentElement.setAttribute('data-theme',t);
     opts.forEach(function(o){o.setAttribute('aria-checked',o.dataset.theme===t?'true':'false')});
     var c=meta[t];
     var ic=document.querySelector('link[rel=icon]');
-    if(ic) ic.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='"+encodeURIComponent(c)+"'/%3E%3C/svg%3E";
+    if(ic&&!window.GK_CLOAK) ic.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='"+encodeURIComponent(c)+"'/%3E%3C/svg%3E";
   }
   function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
   var cur='terminal';try{cur=localStorage.getItem('gk-theme')||'terminal'}catch(e){}
@@ -26,13 +26,13 @@
      Item fields: id, title, category, url, icon, thumb, tags[], newtab, added ("YYYY-MM-DD"), isolate. */
   var SITE = { name: "Gatekeeper Games" };
   var NEW_DAYS = 30;
-  var RESERVED = ["eagler", "chat", "play"];
+  var RESERVED = ["eagler", "play", "settings"];
   var $ = function (id) { return document.getElementById(id); };
 
   var player = $("player"), frame = $("frame"), ptitle = $("ptitle");
   var newtab = $("newtab"), backBtn = $("back"), ploading = $("ploading");
   var active = null;
-  var games, eagler, chat = { view: $("chat-view") };
+  var games, eagler, settings = { view: $("settings-view") };
 
   /* ---------- Small helpers ---------- */
   function el(tag, cls, text) {
@@ -253,14 +253,14 @@
   };
 
   /* ---------- Routing ----------
-     #/ Games   #/play/<id> a game   #/eagler Eagler Hub   #/eagler/<id> a client   #/chat
+     #/ Games   #/play/<id> a game   #/eagler Eagler Hub   #/eagler/<id> a client
      Old links of the form #/<id> still open the game. */
   function decode(s) { try { return decodeURIComponent(s); } catch (e) { return null; } }
 
   function parse() {
     var h = location.hash, m, id;
-    if (/^#\/chat\/?$/.test(h)) return { sec: chat, item: null };
     if ((m = h.match(/^#\/eagler\/(.+)$/))) { id = decode(m[1]); return { sec: eagler, item: id === null ? null : eagler.find(id) }; }
+    if (/^#\/settings\/?$/.test(h)) return { sec: settings, item: null };
     if (/^#\/eagler\/?$/.test(h)) return { sec: eagler, item: null };
     if ((m = h.match(/^#\/play\/(.+)$/))) { id = decode(m[1]); return { sec: games, item: id === null ? null : games.find(id) }; }
     if ((m = h.match(/^#\/(.+)$/)) && RESERVED.indexOf(m[1]) < 0) { id = decode(m[1]); return { sec: games, item: id === null ? null : games.find(id) }; }
@@ -270,14 +270,12 @@
   function showView(sec) {
     games.view.hidden = sec !== games;
     eagler.view.hidden = sec !== eagler;
-    chat.view.hidden = sec !== chat;
-    document.body.classList.toggle("chat-mode", sec === chat);
+    settings.view.hidden = sec !== settings;
+    $("nav-settings").setAttribute("aria-current", sec === settings ? "page" : "false");
+    if (sec === settings && window.GK && GK.renderSettings) GK.renderSettings();
     $("nav-games").setAttribute("aria-current", sec === games ? "page" : "false");
     $("nav-eagler").setAttribute("aria-current", sec === eagler ? "page" : "false");
-    $("nav-chat").setAttribute("aria-current", sec === chat ? "page" : "false");
-    var cf = $("chat-frame");
-    if (sec === chat && !cf.getAttribute("src")) cf.src = "https://gatechat-ftfgwsxh.manus.space";
-    if (player.hidden) document.title = sec === eagler ? "Eagler Hub | " + SITE.name : sec === chat ? "Chat | " + SITE.name : SITE.name;
+    if (player.hidden) document.title = sec === eagler ? "Eagler Hub | " + SITE.name : sec === settings ? "Settings | " + SITE.name : SITE.name;
   }
 
   function openItem(sec, g) {
@@ -298,6 +296,7 @@
     newtab.href = g.url;
     player.hidden = false;
     document.body.classList.add("playing");
+    document.dispatchEvent(new CustomEvent("gk:open", { detail: { p: sec.cfg.p, item: g } }));
     document.title = g.title + " | " + (sec === eagler ? "Eagler Hub | " : "") + SITE.name;
   }
 
@@ -310,6 +309,7 @@
     setFrame("about:blank");
     document.body.classList.remove("playing");
     active = null;
+    document.dispatchEvent(new CustomEvent("gk:close"));
     if (sec && sec.lastCard && document.body.contains(sec.lastCard)) sec.lastCard.focus();
   }
 
@@ -341,7 +341,7 @@
       var t = e.target && e.target.tagName;
       if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return;
       var sec = parse().sec;
-      if (sec === chat) return;
+      if (sec === settings) return;
       e.preventDefault();
       sec.q.focus();
     }
@@ -368,6 +368,7 @@
       sandbox: SANDBOX, allow: BASE_ALLOW, showNewtab: true
     });
     window.addEventListener("hashchange", route);
+    document.dispatchEvent(new CustomEvent("gk:ready", { detail: data }));
     route();
   }
 
