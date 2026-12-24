@@ -413,3 +413,8 @@ body { font-family: system-ui, "Segoe UI", sans-serif;
 .recent h2 { font-size: 14px; margin: 0 6px 0 0; color: var(--dim); }
 .recent a { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+
+/* Tabs wrap onto a second line instead of scrolling */
+.tabs { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+/* content-visibility clipped cards that lift on hover */
+.grid > li { content-visibility: visible; }
