@@ -65,15 +65,27 @@ try{
   }
   var styleEl=document.createElement('style');styleEl.id='gk-cursor-style';document.head.appendChild(styleEl);
 
+  /* The pointer is drawn on the page and follows the mouse */
+  var ptr=document.createElement('div'),hx=0,hy=0;
+  ptr.id='gk-pointer';ptr.hidden=true;
+  ptr.style.cssText='position:fixed;left:0;top:0;pointer-events:none;z-index:2147483647;line-height:0';
+  document.body.appendChild(ptr);
+  var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;
   function applyCursor(){
-    if(st.pat==='default'){styleEl.textContent='';root.classList.remove('gk-cursor');return}
+    if(st.pat==='default'||!P[st.pat]||!fine){styleEl.textContent='';ptr.hidden=true;root.classList.remove('gk-cursor');return}
     var size=Math.min(64,Math.max(16,+st.size||32));
-    var svg=svgFor(st.pat,curColor(),size,st.outline);
-    var hot=P[st.pat].hot,hx=hot?Math.round(hot[0]/32*size):Math.round(size/2),hy=hot?Math.round(hot[1]/32*size):Math.round(size/2);
-    var url='url("data:image/svg+xml,'+encodeURIComponent(svg)+'") '+hx+' '+hy+', auto';
-    styleEl.textContent='html.gk-cursor,html.gk-cursor body,html.gk-cursor :is(a,button,label,summary,[role=button],[role=menuitemradio],.card,.tab,.pill){cursor:'+url+' !important}';
+    var hot=P[st.pat].hot;
+    hx=hot?hot[0]/32*size:size/2;hy=hot?hot[1]/32*size:size/2;
+    ptr.innerHTML=svgFor(st.pat,curColor(),size,st.outline);
+    styleEl.textContent='html.gk-cursor,html.gk-cursor *{cursor:none !important}';
     root.classList.add('gk-cursor');
   }
+  document.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse'||!root.classList.contains('gk-cursor')) return;
+    ptr.hidden=e.target.tagName==='IFRAME';
+    ptr.style.transform='translate('+(e.clientX-hx)+'px,'+(e.clientY-hy)+'px)';
+  },{passive:true});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget) ptr.hidden=true});
 
   /* Rainbow animation */
   var rbTimer=null;
@@ -151,6 +163,7 @@ try{
   document.addEventListener('click',function(e){if(!menu.contains(e.target)&&e.target!==btn)open(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus()}});
 
+  window.GK_CURSOR_MENU=menu;
   refresh();
 })();
 }catch(err){console.error('cursor failed:',err)}
