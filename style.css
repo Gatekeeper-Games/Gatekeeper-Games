@@ -491,3 +491,30 @@ body.playing .glass-box, body.playing .to-top { display: none; }
 @keyframes pulse { to { opacity: .45; } }
 @keyframes slide { to { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .stage > .window:not([hidden]), .player:not([hidden]), .ploading .spin, .ploading > span, .ploading::after { animation: none; } }
+
+/* ---------- Smooth background (replaces the hard-edged blobs) ---------- */
+html { background: var(--bg); }
+body, body.playing { background: transparent; }
+body::after { inset: -30vmax; z-index: -1;
+  background:
+    radial-gradient(ellipse 45% 38% at 28% 32%, rgba(var(--neon-rgb), .16), transparent 100%),
+    radial-gradient(ellipse 42% 45% at 74% 68%, rgba(var(--neon-rgb), .11), transparent 100%);
+  animation: drift 26s ease-in-out infinite alternate; will-change: transform; }
+@keyframes drift { to { transform: translate3d(5vmax, -4vmax, 0); } }
+/* ---------- Opening a game, cards, stars and logo ---------- */
+.launch { position: fixed; z-index: 2147483000; margin: 0; overflow: hidden; pointer-events: none; background: var(--panel);
+  display: grid; place-items: center; font-size: 48px; }
+.launch img { width: 100%; height: 100%; object-fit: cover; }
+.grid > li:nth-child(5n+2) { animation-delay: .06s; }
+.grid > li:nth-child(5n+3) { animation-delay: .12s; }
+.grid > li:nth-child(5n+4) { animation-delay: .18s; }
+.grid > li:nth-child(5n) { animation-delay: .24s; }
+.card .art img { transition: transform .35s ease; }
+.card:hover .art img { transform: scale(1.09); }
+.fav[aria-pressed="true"] { animation: pop .4s ease; }
+@keyframes pop { 50% { transform: scale(1.5) rotate(20deg); } }
+.mark { animation: breathe 3s ease-in-out infinite alternate; }
+@keyframes breathe { to { box-shadow: 0 0 28px rgba(var(--neon-rgb), .8); } }
+html.no-anim *, html.no-anim *::before, html.no-anim *::after { animation: none !important; transition: none !important; }
+html.no-anim .ripple-box { display: none; }
+@media (prefers-reduced-motion: reduce) { body::after, .mark, .fav { animation: none !important; } .card .art img { transition: none; } }
