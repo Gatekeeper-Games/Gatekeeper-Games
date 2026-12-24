@@ -343,3 +343,34 @@ document.addEventListener("keydown", function (e) {
   if (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || !button || !view || view.hidden || document.body.classList.contains("playing")) return;
   button.click();
 });
+
+/* In a game, the site header and the game bar become one glass bar */
+(function () {
+  "use strict";
+  var top = document.querySelector(".top"), bar = document.querySelector(".pbar");
+  if (!top || !bar) return;
+  var parts = [".brand", ".nav", ".tools"].map(function (s) { return top.querySelector(s); });
+  if (parts.some(function (p) { return !p; })) return;
+  var brand = parts[0], nav = parts[1], tools = parts[2], home = brand.parentNode;
+  var joined = false;
+  function sync() {
+    var playing = document.body.classList.contains("playing");
+    if (playing === joined) return;
+    joined = playing;
+    if (playing) {
+      var title = document.getElementById("ptitle");
+      bar.insertBefore(brand, bar.firstChild);
+      bar.insertBefore(nav, title.nextSibling);
+      bar.appendChild(tools);
+      top.classList.remove("shrink");
+    } else {
+      home.appendChild(brand);
+      home.appendChild(nav);
+      home.appendChild(tools);
+      top.classList.add("shrink");
+    }
+    window.dispatchEvent(new Event("resize"));
+  }
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  sync();
+})();
