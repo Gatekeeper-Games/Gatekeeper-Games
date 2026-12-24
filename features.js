@@ -211,3 +211,109 @@ document.addEventListener("click", function (e) {
   }
   new ResizeObserver(draw).observe(top);
 })();
+
+/* Glass bubble that slides to the current menu item */
+(function () {
+  "use strict";
+  var nav = document.querySelector(".nav");
+  if (!nav) return;
+  var bubble = document.createElement("span");
+  bubble.className = "glider";
+  nav.appendChild(bubble);
+  function move(a) {
+    a = a || nav.querySelector('a[aria-current="page"]');
+    bubble.style.opacity = a ? 1 : 0;
+    if (!a) return;
+    bubble.style.width = a.offsetWidth + "px";
+    bubble.style.height = a.offsetHeight + "px";
+    bubble.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+  }
+  nav.addEventListener("pointerover", function (e) { if (e.target.tagName === "A") move(e.target); });
+  nav.addEventListener("pointerleave", function () { move(); });
+  new MutationObserver(function () { move(); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  window.addEventListener("load", function () { move(); });
+  window.addEventListener("resize", function () { move(); });
+})();
+
+/* Glass dock, with a droplet you can drag around */
+(function () {
+  "use strict";
+  if (!document.getElementById("g-grid")) return;
+  var dock = document.createElement("div");
+  dock.className = "dock";
+  function add(text, run) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pill"; b.textContent = text;
+    b.addEventListener("click", run);
+    dock.appendChild(b);
+    return b;
+  }
+  add("Home", function () { location.hash = "#/"; window.scrollTo({ top: 0, behavior: "smooth" }); });
+  add("Random", function () { location.hash = "#/"; document.getElementById("g-random").click(); });
+  add("Settings", function () { location.hash = "#/settings"; });
+  document.body.appendChild(dock);
+
+  var drop = document.createElement("div");
+  drop.className = "droplet";
+  drop.hidden = true;
+  document.body.appendChild(drop);
+  var toggle = add("Droplet", function () {
+    drop.hidden = !drop.hidden;
+    toggle.setAttribute("aria-pressed", String(!drop.hidden));
+  });
+
+  if (navigator.userAgentData) {
+    var size = 150, c = document.createElement("canvas");
+    c.width = c.height = size;
+    var ctx = c.getContext("2d"), data = ctx.createImageData(size, size), p = data.data;
+    for (var y = 0; y < size; y++) {
+      for (var x = 0; x < size; x++) {
+        /* pull pixels toward the centre, which magnifies what is behind */
+        var nx = (x - size / 2) / (size / 2), ny = (y - size / 2) / (size / 2), i = (y * size + x) * 4;
+        var k = nx * nx + ny * ny < 1 ? 1 : 0;
+        p[i] = 128 - nx * k * 127; p[i + 1] = 128 - ny * k * 127; p[i + 2] = 128; p[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(data, 0, 0);
+    var holder = document.createElement("div");
+    holder.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
+      '<filter id="lg-drop" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage result="map" x="0" y="0" width="150" height="150" href="' + c.toDataURL() + '"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="map" scale="55" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+    document.body.appendChild(holder);
+    drop.style.backdropFilter = "url(#lg-drop) saturate(160%)";
+  }
+
+  var grab = null;
+  drop.addEventListener("pointerdown", function (e) {
+    var r = drop.getBoundingClientRect();
+    grab = { x: e.clientX - r.left, y: e.clientY - r.top };
+    drop.setPointerCapture(e.pointerId);
+  });
+  drop.addEventListener("pointermove", function (e) {
+    if (!grab) return;
+    drop.style.left = e.clientX - grab.x + "px";
+    drop.style.top = e.clientY - grab.y + "px";
+  });
+  function release() { grab = null; }
+  drop.addEventListener("pointerup", release);
+  drop.addEventListener("pointercancel", release);
+})();
+
+/* Glass clock and greeting above the grid */
+document.addEventListener("gk:ready", function () {
+  "use strict";
+  var grid = document.getElementById("g-grid");
+  var box = document.createElement("div"), hello = document.createElement("span"), time = document.createElement("b");
+  box.className = "daily clock";
+  box.appendChild(hello);
+  box.appendChild(time);
+  grid.parentNode.insertBefore(box, grid.parentNode.firstChild);
+  function tick() {
+    var d = new Date(), h = d.getHours();
+    hello.textContent = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    time.textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+  tick();
+  setInterval(tick, 1000);
+});
