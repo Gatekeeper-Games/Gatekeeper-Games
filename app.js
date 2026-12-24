@@ -271,6 +271,8 @@
   }
 
   function showView(sec) {
+    var vr = vocalremover.view.querySelector("iframe");
+    if (sec === vocalremover && !vr.getAttribute("src")) vr.src = vr.dataset.src;
     games.view.hidden = sec !== games;
     eagler.view.hidden = sec !== eagler;
     vocalremover.view.hidden = sec !== vocalremover;
