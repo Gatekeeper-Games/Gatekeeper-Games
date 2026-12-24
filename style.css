@@ -562,4 +562,23 @@ body::after { inset: 0; animation: none; will-change: auto; background:
 .tabs .tab { animation: rise .4s ease both; }
 .tabs .tab:nth-child(2) { animation-delay: .08s; }
 .burst { position: fixed; z-index: 2147483000; pointer-events: none; color: var(--neon); font-size: 18px; }
-@media (prefers-reduced-motion: reduce) { .tabs .tab, .dock .pill[aria-pressed="true"] { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .tabs .tab { animation: none; } }
+.dock .pill[aria-pressed="true"] { color: var(--text); }
+
+/* ---------- One combined bar while playing ---------- */
+body.playing .top { display: none; }
+.player:not([hidden]) { animation: none; }
+.player .pbar { position: relative; z-index: 6; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px; padding: 8px 14px;
+  border: 0; border-radius: 40px; background: color-mix(in srgb, var(--panel) 70%, transparent);
+  box-shadow: inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.55), inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.3), 0 10px 26px rgba(0,0,0,.35);
+  animation: expand .6s cubic-bezier(.3,1.25,.4,1) both; }
+.pbar .brand .name, .pbar .brand span:not(.mark) { display: none; }
+.pbar .nav { margin: 0; }
+.pbar .ptitle { flex: 1; min-width: 80px; }
+.pbar > * { animation: appear .4s .25s ease both; }
+.player iframe { animation: appear .5s .2s ease both; }
+.top.shrink { animation: shrink .55s cubic-bezier(.3,1.25,.4,1); }
+@keyframes expand { from { margin-left: max(12px, calc(50% - 610px)); margin-right: max(12px, calc(50% - 610px)); } }
+@keyframes shrink { from { width: calc(100% - 16px); } }
+@keyframes appear { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .player .pbar, .pbar > *, .player iframe, .top.shrink { animation: none; } }
