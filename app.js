@@ -134,7 +134,6 @@
   Section.prototype.buildTabs = function () {
     var s = this, cats = ["All", "__fav"];
     s.items.forEach(function (g) {
-      if (g.category && cats.indexOf(g.category) < 0) cats.push(g.category);
     });
     cats.forEach(function (c) {
       var b = el("button", "tab", c === "All" ? s.cfg.allLabel : c === "__fav" ? "\u2605 Favorites" : c);
