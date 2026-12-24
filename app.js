@@ -353,7 +353,7 @@
       var t = e.target && e.target.tagName;
       if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return;
       var sec = parse().sec;
-      if (sec === settings) return;
+      if (!sec.q) return;
       e.preventDefault();
       sec.q.focus();
     }
