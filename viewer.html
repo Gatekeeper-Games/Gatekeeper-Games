@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Viewer | Gatekeeper Games</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap"></noscript>
+<script>try{var t=localStorage.getItem('gk-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<style>
+body{height:100vh;height:100dvh}
+.stage{min-height:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .pill:disabled{opacity:.4;pointer-events:none}
+.file:focus-within{outline:3px solid var(--neon)}
+.file input{position:absolute;opacity:0;width:1px}
+.view{flex:1;position:relative;min-height:0}
+iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+#hint{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--dim)}
+.drag .window{border-style:dashed;border-color:var(--neon)}
+.drag iframe{pointer-events:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#03110a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9a8 8 0 0 1 16 0v12"/><path d="M9 21V11a3 3 0 0 1 6 0v10"/><line x1="2" x2="22" y1="21" y2="21"/></svg></span>
+      <span id="brand-name">Gatekeeper Games</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Games</a>
+      <a href="viewer.html" aria-current="page">HTML Viewer</a>
+    </nav>
+    <div class="tools">
+      <button class="theme-btn" id="theme-btn" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Theme</span></button>
+      <div class="theme-menu" id="theme-menu" role="menu" hidden><h3>Display profile</h3><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="terminal" style="--c:#2CFF6B;--bg-s:#030a05"><span class="sw"><i></i></span><span><b>Terminal</b><small>Green phosphor</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="amber" style="--c:#FFB02E;--bg-s:#0a0703"><span class="sw"><i></i></span><span><b>Amber CRT</b><small>Warm monochrome</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="arctic" style="--c:#38D6FF;--bg-s:#030a0f"><span class="sw"><i></i></span><span><b>Arctic Cyan</b><small>Cold signal</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="violet" style="--c:#B66BFF;--bg-s:#07030f"><span class="sw"><i></i></span><span><b>Violet Signal</b><small>Neon night</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="crimson" style="--c:#FF4D63;--bg-s:#0f0305"><span class="sw"><i></i></span><span><b>Crimson Alert</b><small>Red warning</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="light" style="--c:#157a37;--bg-s:#f3f8f4"><span class="sw"><i></i></span><span><b>Daylight</b><small>Light mode</small></span><svg class="ck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button></div>
+    </div>
+  </div>
+</header>
+<main class="stage">
+  <section class="window" aria-label="HTML viewer">
+    <div class="bar">
+      <label class="pill file">Open HTML file<input id="file" type="file" accept=".html,.htm,text/html"></label>
+      <button type="button" class="pill" id="restart" disabled>Restart</button>
+      <button type="button" class="pill" id="full" disabled>Fullscreen</button>
+    </div>
+    <div class="view">
+      <!-- No allow-same-origin: visitors' code must not reach your site's saved data -->
+      <iframe id="frame" title="Preview" sandbox="allow-scripts allow-pointer-lock allow-modals" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+      <p id="hint">Open an HTML file or drop one anywhere on this page.</p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var btn=document.getElementById('theme-btn'),menu=document.getElementById('theme-menu');
+  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF',crimson:'#FF4D63',light:'#157a37'};
+  function apply(t){
+    if(!meta[t]) t='terminal';
+    document.documentElement.setAttribute('data-theme',t);
+    opts.forEach(function(o){o.setAttribute('aria-checked',o.dataset.theme===t?'true':'false')});
+    var c=meta[t];
+    var ic=document.querySelector('link[rel=icon]');
+    if(ic&&!window.GK_CLOAK) ic.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='"+encodeURIComponent(c)+"'/%3E%3C/svg%3E";
+  }
+  function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v)}
+  var cur='terminal';try{cur=localStorage.getItem('gk-theme')||'terminal'}catch(e){}
+  apply(cur);
+  btn.addEventListener('click',function(e){e.stopPropagation();open(menu.hidden)});
+  opts.forEach(function(o){o.addEventListener('click',function(){
+    apply(o.dataset.theme);try{localStorage.setItem('gk-theme',o.dataset.theme)}catch(e){}open(false);
+  })});
+  document.addEventListener('click',function(e){if(!menu.contains(e.target))open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);btn.focus()}});
+})();
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var frame=$("frame"),last="";
+  function show(html){
+    last=html;
+    frame.hidden=false;$("hint").hidden=true;
+    frame.srcdoc=html;
+    $("restart").disabled=$("full").disabled=false;
+  }
+  function open(f){ if(f) f.text().then(show); }
+  $("file").onchange=function(e){open(e.target.files[0]);e.target.value=""};
+  $("restart").onclick=function(){show(last)};
+  $("full").onclick=function(){if(frame.requestFullscreen) frame.requestFullscreen()};
+  document.addEventListener("dragover",function(e){e.preventDefault();document.body.classList.add("drag")});
+  document.addEventListener("dragleave",function(e){if(!e.relatedTarget) document.body.classList.remove("drag")});
+  document.addEventListener("drop",function(e){
+    e.preventDefault();
+    document.body.classList.remove("drag");
+    open(e.dataTransfer.files[0]);
+  });
+})();
+</script>
+<script src="cursor.js"></script>
+</body>
+</html>
