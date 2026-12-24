@@ -551,3 +551,15 @@ html.no-anim .ripple-box { display: none; }
 body.playing .dock, body.playing .droplet { display: none; }
 
 .daily.clock { justify-content: space-between; animation: none; }
+
+/* ---------- Clean tiled background, notice card, more motion ---------- */
+body::after { inset: 0; animation: none; will-change: auto; background:
+  radial-gradient(ellipse 70% 55% at 50% -10%, rgba(var(--neon-rgb), .14), transparent 100%),
+  linear-gradient(rgba(var(--neon-rgb), .07) 1px, transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(90deg, rgba(var(--neon-rgb), .07) 1px, transparent 1px) 0 0 / 48px 48px; }
+.banner { width: min(1216px, calc(100% - 24px)); margin: 10px auto 0; border: 1px solid var(--line); border-radius: 22px; }
+.banner[hidden] { display: none; }
+.tabs .tab { animation: rise .4s ease both; }
+.tabs .tab:nth-child(2) { animation-delay: .08s; }
+.burst { position: fixed; z-index: 2147483000; pointer-events: none; color: var(--neon); font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .tabs .tab, .dock .pill[aria-pressed="true"] { color: var(--text); }
