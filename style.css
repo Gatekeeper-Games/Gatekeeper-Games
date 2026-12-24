@@ -443,3 +443,51 @@ body { background:
   border: 1px solid var(--line-strong); border-radius: 18px; text-decoration: none; color: var(--text);
   background: linear-gradient(120deg, rgba(var(--neon-rgb), .22), rgba(255,255,255,.04)); }
 .daily b { color: var(--neon); font-size: 18px; }
+
+/* ---------- Glass strength (set by the slider) and animations ---------- */
+.top, .window { background: color-mix(in srgb, var(--panel) var(--glass-fill, 45%), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%); backdrop-filter: blur(var(--glass-blur, 18px)) saturate(160%); }
+body::after { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle at 30% 30%, rgba(var(--neon-rgb), .22), transparent 30%),
+    radial-gradient(circle at 70% 65%, rgba(var(--neon-rgb), .18), transparent 32%);
+  animation: drift 18s ease-in-out infinite alternate; }
+body { position: relative; z-index: 0; }
+@keyframes drift { to { transform: translate(9%, -7%) scale(1.15); } }
+.daily { background-size: 250% 100%; background-image: linear-gradient(110deg, rgba(var(--neon-rgb), .18) 35%, rgba(255,255,255,.28) 50%, rgba(var(--neon-rgb), .18) 65%);
+  animation: sheen 5s linear infinite; }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+.grid > li { animation: fadein .45s ease both; }
+@keyframes fadein { from { opacity: 0; } }
+.pill, .tab, .theme-btn { transition: transform .2s cubic-bezier(.3,1.8,.5,1); }
+.pill:hover, .tab:hover, .theme-btn:hover { transform: scale(1.06); }
+.pill:active, .tab:active, .theme-btn:active { transform: scale(.94); }
+.glass-box { position: fixed; left: 14px; bottom: 14px; z-index: 30; display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel); font-size: 12px; }
+.glass-box input { width: 110px; accent-color: var(--neon); }
+.to-top { position: fixed; right: 14px; bottom: 66px; z-index: 30; }
+body.playing .glass-box, body.playing .to-top { display: none; }
+@media (prefers-reduced-motion: reduce) { body::after, .daily, .grid > li { animation: none; } .pill, .tab, .theme-btn { transition: none; } }
+
+/* ---------- Cursor and glass controls live in Settings ---------- */
+#gk-cursor-dock { display: none; }
+.cur-menu.inline, .cur-menu.inline[hidden] { display: block !important; position: static; margin-top: 12px; box-shadow: none; }
+.glass-box { position: static; width: fit-content; margin-top: 12px; }
+/* ---------- Button, page and loading animations ---------- */
+.ripple-box { position: fixed; overflow: hidden; pointer-events: none; z-index: 2147483000; }
+.ripple { position: absolute; border-radius: 50%; background: rgba(var(--neon-rgb), .4); animation: ripple .55s ease-out forwards; }
+@keyframes ripple { from { transform: scale(0); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.stage > .window:not([hidden]) { animation: rise .4s ease both; }
+.player:not([hidden]) { animation: zoom .35s cubic-bezier(.2,1.2,.4,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes zoom { from { opacity: 0; transform: scale(.94); } }
+.ploading .spin { width: 64px; height: 64px; border-radius: 50%; border: 4px solid rgba(var(--neon-rgb), .15);
+  border-top-color: var(--neon); border-bottom-color: var(--neon); box-shadow: 0 0 24px rgba(var(--neon-rgb), .45);
+  animation: whirl 1s cubic-bezier(.6,.2,.4,.8) infinite; }
+@keyframes whirl { to { transform: rotate(360deg); } }
+.ploading > span:not(.spin) { animation: pulse 1.2s ease-in-out infinite alternate; }
+.ploading::after { content: ""; width: 220px; height: 6px; border-radius: 9px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent) 0 0 / 50% 100% no-repeat, rgba(var(--neon-rgb), .15);
+  animation: slide 1.1s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .45; } }
+@keyframes slide { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .stage > .window:not([hidden]), .player:not([hidden]), .ploading .spin, .ploading > span, .ploading::after { animation: none; } }
