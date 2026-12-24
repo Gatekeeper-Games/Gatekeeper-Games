@@ -531,3 +531,23 @@ html.no-anim .ripple-box { display: none; }
 .pill, .tab, .theme-btn { border-radius: 999px; background-color: rgba(255,255,255,.04); }
 .pill:active, .tab:active, .theme-btn:active { transform: scale(1.12, .86); }
 .card:active { transform: scale(1.03, .95); }
+
+/* ---------- Glider, dock and droplet ---------- */
+.nav { position: relative; }
+.nav a { position: relative; z-index: 1; }
+.nav a[aria-current="page"] { background: transparent; }
+.glider { position: absolute; left: 0; top: 0; border-radius: 999px; pointer-events: none; background: rgba(var(--neon-rgb), .16);
+  box-shadow: inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.55), inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.3);
+  transition: transform .45s cubic-bezier(.3,1.5,.5,1), width .3s; }
+.dock { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 45; display: flex; gap: 8px; padding: 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 30%, transparent); -webkit-backdrop-filter: blur(10px) saturate(180%); backdrop-filter: blur(10px) saturate(180%);
+  box-shadow: inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.55), inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.3), 0 10px 26px rgba(0,0,0,.35); }
+.dock .pill[aria-pressed="true"] { background: rgba(var(--neon-rgb), .25); }
+.droplet { position: fixed; left: 60%; top: 40%; width: 150px; height: 150px; border-radius: 50%; z-index: 46; cursor: grab; touch-action: none;
+  box-shadow: inset 3px 3px 4px -1px rgba(255,255,255,.7), inset -3px -3px 4px -1px rgba(255,255,255,.4), inset 0 0 26px rgba(255,255,255,.18), 0 16px 36px rgba(0,0,0,.4); }
+.droplet:active { cursor: grabbing; }
+.stage { padding-bottom: 90px; }
+.to-top { bottom: 80px; }
+body.playing .dock, body.playing .droplet { display: none; }
+
+.daily.clock { justify-content: space-between; animation: none; }
