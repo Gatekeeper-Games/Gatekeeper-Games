@@ -1,6 +1,6 @@
 (function(){
   var btn=document.getElementById('theme-btn'),menu=document.getElementById('theme-menu');
-  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF',crimson:'#FF4D63',light:'#157a37'};
+  var opts=menu.querySelectorAll('.theme-opt'),meta={terminal:'#2CFF6B',amber:'#FFB02E',arctic:'#38D6FF',violet:'#B66BFF',crimson:'#FF4D63',light:'#157a37',sunset:'#FF8A5C',ocean:'#4DF0C8',rose:'#FF77C8'};
   function apply(t){
     if(!meta[t]) t='terminal';
     document.documentElement.setAttribute('data-theme',t);
