@@ -518,3 +518,16 @@ body::after { inset: -30vmax; z-index: -1;
 html.no-anim *, html.no-anim *::before, html.no-anim *::after { animation: none !important; transition: none !important; }
 html.no-anim .ripple-box { display: none; }
 @media (prefers-reduced-motion: reduce) { body::after, .mark, .fav { animation: none !important; } .card .art img { transition: none; } }
+
+/* ---------- Clear liquid glass ---------- */
+.top { position: sticky; top: 8px; z-index: 40; width: min(1220px, calc(100% - 24px)); margin: 8px auto 0; border: 0; border-radius: 40px;
+  background: color-mix(in srgb, var(--panel) calc(var(--glass-fill, 45%) * .6), transparent);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur, 18px) * .2)) saturate(180%);
+  backdrop-filter: blur(calc(var(--glass-blur, 18px) * .2)) saturate(180%); }
+.top.bend { backdrop-filter: url(#lg-bend) blur(calc(var(--glass-blur, 18px) * .12)) saturate(180%); }
+.top, .card, .pill, .tab, .theme-btn, .daily, .glass-box {
+  box-shadow: inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.55), inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.3),
+    inset 0 0 14px rgba(255,255,255,.08), 0 10px 26px rgba(0,0,0,.3); }
+.pill, .tab, .theme-btn { border-radius: 999px; background-color: rgba(255,255,255,.04); }
+.pill:active, .tab:active, .theme-btn:active { transform: scale(1.12, .86); }
+.card:active { transform: scale(1.03, .95); }
