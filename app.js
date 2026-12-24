@@ -26,7 +26,7 @@
      Item fields: id, title, category, url, icon, thumb, tags[], newtab, added ("YYYY-MM-DD"), isolate. */
   var SITE = { name: "Gatekeeper Games" };
   var NEW_DAYS = 30;
-  var RESERVED = ["eagler", "play", "settings", "vocalremover"];
+  var RESERVED = ["eagler", "play", "settings"];
   var $ = function (id) { return document.getElementById(id); };
 
   var player = $("player"), frame = $("frame"), ptitle = $("ptitle");
@@ -34,7 +34,6 @@
   var active = null;
   var games, eagler;
   var settings = { view: $("settings-view") };
-  var vocalremover = { view: $("vocalremover-view") };
 
   /* ---------- Small helpers ---------- */
   function el(tag, cls, text) {
@@ -262,7 +261,6 @@
   function parse() {
     var h = location.hash, m, id;
     if ((m = h.match(/^#\/eagler\/(.+)$/))) { id = decode(m[1]); return { sec: eagler, item: id === null ? null : eagler.find(id) }; }
-    if (/^#\/vocalremover\/?$/.test(h)) return { sec: vocalremover, item: null };
     if (/^#\/settings\/?$/.test(h)) return { sec: settings, item: null };
     if (/^#\/eagler\/?$/.test(h)) return { sec: eagler, item: null };
     if ((m = h.match(/^#\/play\/(.+)$/))) { id = decode(m[1]); return { sec: games, item: id === null ? null : games.find(id) }; }
@@ -271,21 +269,16 @@
   }
 
   function showView(sec) {
-    var vr = vocalremover.view.querySelector("iframe");
-    if (sec === vocalremover && !vr.getAttribute("src")) vr.src = vr.dataset.src;
     games.view.hidden = sec !== games;
     eagler.view.hidden = sec !== eagler;
-    vocalremover.view.hidden = sec !== vocalremover;
     settings.view.hidden = sec !== settings;
     $("nav-settings").setAttribute("aria-current", sec === settings ? "page" : "false");
-    $("nav-vocalremover").setAttribute("aria-current", sec === vocalremover ? "page" : "false");
     if (sec === settings && window.GK && GK.renderSettings) GK.renderSettings();
     $("nav-games").setAttribute("aria-current", sec === games ? "page" : "false");
     $("nav-eagler").setAttribute("aria-current", sec === eagler ? "page" : "false");
     if (player.hidden) {
       if (sec === eagler) document.title = "Eagler Hub | " + SITE.name;
       else if (sec === settings) document.title = "Settings | " + SITE.name;
-      else if (sec === vocalremover) document.title = "Vocal Remover | " + SITE.name;
       else document.title = SITE.name;
     }
   }
