@@ -317,3 +317,29 @@ document.addEventListener("gk:ready", function () {
   tick();
   setInterval(tick, 1000);
 });
+
+/* Stars burst out when you favourite a game */
+document.addEventListener("click", function (e) {
+  var f = e.target.closest && e.target.closest(".fav");
+  if (!f || document.documentElement.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (f.getAttribute("aria-pressed") === "true") return;
+  var r = f.getBoundingClientRect();
+  for (var i = 0; i < 8; i++) {
+    var s = document.createElement("span"), a = i * Math.PI / 4;
+    s.className = "burst";
+    s.textContent = "\u2605";
+    s.style.left = r.left + r.width / 2 - 8 + "px";
+    s.style.top = r.top + r.height / 2 - 10 + "px";
+    document.body.appendChild(s);
+    if (s.animate) s.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + Math.cos(a) * 46 + "px," + Math.sin(a) * 46 + "px) scale(.3)", opacity: 0 }], { duration: 600, easing: "ease-out", fill: "forwards" });
+    setTimeout(s.remove.bind(s), 620);
+  }
+}, true);
+
+/* Press R on the Games page to open a random game */
+document.addEventListener("keydown", function (e) {
+  var t = e.target, button = document.getElementById("g-random"), view = document.getElementById("games-view");
+  if (e.key.toLowerCase() !== "r" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || !button || !view || view.hidden || document.body.classList.contains("playing")) return;
+  button.click();
+});
