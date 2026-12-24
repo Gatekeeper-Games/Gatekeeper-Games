@@ -67,3 +67,67 @@ document.addEventListener("pointermove", function (e) {
   c.style.setProperty("--mx", e.clientX - r.left + "px");
   c.style.setProperty("--my", e.clientY - r.top + "px");
 });
+
+/* Liquid glass slider, saved in this browser */
+(function () {
+  "use strict";
+  var box = document.createElement("label"), input = document.createElement("input");
+  box.className = "glass-box";
+  box.appendChild(document.createTextNode("Glass"));
+  input.type = "range"; input.min = 0; input.max = 100;
+  var saved = null;
+  try { saved = localStorage.getItem("gk-glass"); } catch (e) {}
+  input.value = saved === null ? 60 : saved;
+  function apply() {
+    var v = +input.value, s = document.documentElement.style;
+    s.setProperty("--glass-blur", Math.round(v * .3) + "px");
+    s.setProperty("--glass-fill", Math.round(100 - v * .9) + "%");
+  }
+  input.addEventListener("input", function () {
+    apply();
+    try { localStorage.setItem("gk-glass", input.value); } catch (e) {}
+  });
+  box.appendChild(input);
+  apply();
+
+  /* Put the glass slider and cursor panel inside Settings > Appearance.
+     Settings rebuilds itself, so add them again whenever that happens. */
+  var body = document.getElementById("settings-body");
+  function place() {
+    var row = document.getElementById("set-themes");
+    if (!row) return;
+    var group = row.parentNode, menu = window.GK_CURSOR_MENU;
+    var old = document.getElementById("set-cursor");
+    if (old) old.parentNode.remove();
+    if (!group.contains(box)) group.appendChild(box);
+    if (menu && !group.contains(menu)) { menu.classList.add("inline"); group.appendChild(menu); }
+  }
+  if (body) {
+    new MutationObserver(place).observe(body, { childList: true, subtree: true });
+    window.addEventListener("load", place);
+  }
+
+  var top = document.createElement("button");
+  top.type = "button"; top.className = "pill to-top"; top.textContent = "\u2191 Top"; top.hidden = true;
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.body.appendChild(top);
+  window.addEventListener("scroll", function () { top.hidden = window.scrollY < 400; }, { passive: true });
+})();
+
+/* Ripple where a button is pressed */
+document.addEventListener("pointerdown", function (e) {
+  var b = e.target.closest && e.target.closest(".pill, .tab, .theme-btn, .card");
+  if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var r = b.getBoundingClientRect(), d = document.createElement("i"), size = Math.max(r.width, r.height) * 2;
+  d.className = "ripple";
+  d.style.cssText = "width:" + size + "px;height:" + size + "px;left:" + (e.clientX - size / 2) + "px;top:" + (e.clientY - size / 2) + "px";
+  document.body.appendChild(d);
+  var box = document.createElement("span");
+  box.className = "ripple-box";
+  box.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:" + getComputedStyle(b).borderRadius;
+  d.style.left = e.clientX - r.left - size / 2 + "px";
+  d.style.top = e.clientY - r.top - size / 2 + "px";
+  box.appendChild(d);
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 600);
+});
