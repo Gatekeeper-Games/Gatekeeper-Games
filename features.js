@@ -131,3 +131,45 @@ document.addEventListener("pointerdown", function (e) {
   document.body.appendChild(box);
   setTimeout(function () { box.remove(); }, 600);
 });
+
+/* Opening a game: its picture grows to fill the screen, then fades away */
+document.addEventListener("click", function (e) {
+  var card = e.target.closest && e.target.closest("button.card");
+  var root = document.documentElement;
+  if (!card || root.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var art = card.querySelector(".art"), r = art.getBoundingClientRect(), fly = document.createElement("div");
+  if (!fly.animate) return;
+  fly.className = "launch";
+  fly.innerHTML = art.innerHTML;
+  document.body.appendChild(fly);
+  var from = { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "14px", opacity: 1 };
+  var full = { left: "0px", top: "0px", width: "100vw", height: "100vh", borderRadius: "0px", opacity: 1 };
+  var gone = Object.assign({}, full, { opacity: 0 });
+  fly.animate([from, Object.assign({ offset: .55 }, full), Object.assign({ offset: .75 }, full), gone],
+    { duration: 850, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
+  setTimeout(function () { fly.remove(); }, 870);
+}, true);
+
+/* Settings > Appearance: switch animations off */
+(function () {
+  "use strict";
+  var root = document.documentElement, off = false;
+  try { off = localStorage.getItem("gk-noanim") === "1"; } catch (e) {}
+  root.classList.toggle("no-anim", off);
+  var label = document.createElement("label"), check = document.createElement("input");
+  label.style.cssText = "display:flex;gap:8px;margin-top:12px";
+  check.type = "checkbox";
+  check.checked = !off;
+  check.addEventListener("change", function () {
+    root.classList.toggle("no-anim", !check.checked);
+    try { localStorage.setItem("gk-noanim", check.checked ? "0" : "1"); } catch (e) {}
+  });
+  label.appendChild(check);
+  label.appendChild(document.createTextNode("Animations"));
+  var body = document.getElementById("settings-body");
+  if (!body) return;
+  new MutationObserver(function () {
+    var row = document.getElementById("set-themes");
+    if (row && !row.parentNode.contains(label)) row.parentNode.appendChild(label);
+  }).observe(body, { childList: true, subtree: true });
+})();
