@@ -39,3 +39,31 @@
     render();
   });
 })();
+
+/* Game of the day: same pick for the whole day */
+document.addEventListener("gk:ready", function (e) {
+  "use strict";
+  var games = e.detail.games;
+  if (!games.length) return;
+  var now = new Date();
+  var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+  var g = games[day % games.length];
+  var grid = document.getElementById("g-grid");
+  var a = document.createElement("a"), label = document.createElement("span"), name = document.createElement("b");
+  a.className = "daily";
+  a.href = "#/play/" + encodeURIComponent(g.id);
+  label.textContent = "Game of the day";
+  name.textContent = g.title;
+  a.appendChild(label);
+  a.appendChild(name);
+  grid.parentNode.insertBefore(a, grid.parentNode.firstChild);
+});
+
+/* Glass shine that follows the mouse across a card */
+document.addEventListener("pointermove", function (e) {
+  var c = e.target.closest && e.target.closest(".card");
+  if (!c) return;
+  var r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", e.clientX - r.left + "px");
+  c.style.setProperty("--my", e.clientY - r.top + "px");
+});
