@@ -173,3 +173,41 @@ document.addEventListener("click", function (e) {
     if (row && !row.parentNode.contains(label)) row.parentNode.appendChild(label);
   }).observe(body, { childList: true, subtree: true });
 })();
+
+/* Liquid glass: bend whatever is behind the edges of the header (Chrome and Edge) */
+(function () {
+  "use strict";
+  var top = document.querySelector(".top");
+  if (!top || !navigator.userAgentData || !window.ResizeObserver) return;
+  var holder = document.createElement("div");
+  holder.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
+    '<filter id="lg-bend" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+    '<feImage result="map" preserveAspectRatio="none" x="0" y="0"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="map" scale="60" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+  document.body.appendChild(holder);
+  var img = holder.querySelector("feImage");
+  function draw() {
+    var w = top.offsetWidth, h = top.offsetHeight;
+    if (!w || !h) return;
+    var c = document.createElement("canvas"), rad = Math.min(40, h / 2), bezel = 22;
+    c.width = w; c.height = h;
+    var ctx = c.getContext("2d"), data = ctx.createImageData(w, h), p = data.data;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        /* distance and direction to the nearest rounded edge */
+        var dx = x - Math.max(rad, Math.min(w - rad, x)), dy = y - Math.max(rad, Math.min(h - rad, y));
+        var len = Math.sqrt(dx * dx + dy * dy), depth = rad - len;
+        var push = Math.pow(Math.max(0, 1 - depth / bezel), 2), i = (y * w + x) * 4;
+        p[i] = 128 - (len ? dx / len : 0) * push * 127;
+        p[i + 1] = 128 - (len ? dy / len : 0) * push * 127;
+        p[i + 2] = 128; p[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(data, 0, 0);
+    img.setAttribute("width", w);
+    img.setAttribute("height", h);
+    img.setAttribute("href", c.toDataURL());
+    top.classList.add("bend");
+  }
+  new ResizeObserver(draw).observe(top);
+})();
