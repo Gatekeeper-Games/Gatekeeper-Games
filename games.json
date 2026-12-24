@@ -8,7 +8,7 @@
    "id": "vex8",
    "title": "Vex 8",
    "category": "Platformer",
-   "url": "games/vex-8.htm",
+   "url": "games/vex-8.html",
    "icon": "🏃",
    "thumb": "thumbs/vex-8.jpg",
    "desc": "Fast parkour platformer full of spikes, saws and tight jumps.",
@@ -181,20 +181,6 @@
    ],
    "desc": "Drive over hills without dropping the egg.",
    "controls": "Right or D to accelerate, Left or A to brake."
-  },
-  {
-   "id": "drive-mad",
-   "title": "Drive Mad",
-   "category": "Racing",
-   "url": "games/drive-mad.html",
-   "icon": "🚗",
-   "thumb": "thumbs/drivemad.jpg",
-   "tags": [
-    "driving",
-    "physics"
-   ],
-   "desc": "Physics driving through obstacle-filled levels.",
-   "controls": "Arrow keys to drive and tilt the car."
   },
   {
    "id": "cookie-clicker",
