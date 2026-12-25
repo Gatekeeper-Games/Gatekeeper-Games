@@ -132,22 +132,12 @@ document.addEventListener("pointerdown", function (e) {
   setTimeout(function () { box.remove(); }, 600);
 });
 
-/* Opening a game: its picture grows to fill the screen, then fades away */
+/* Opening a game: it opens in a circle from where you clicked */
 document.addEventListener("click", function (e) {
-  var card = e.target.closest && e.target.closest("button.card");
-  var root = document.documentElement;
-  if (!card || root.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var art = card.querySelector(".art"), r = art.getBoundingClientRect(), fly = document.createElement("div");
-  if (!fly.animate) return;
-  fly.className = "launch";
-  fly.innerHTML = art.innerHTML;
-  document.body.appendChild(fly);
-  var from = { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: "14px", opacity: 1 };
-  var full = { left: "0px", top: "0px", width: "100vw", height: "100vh", borderRadius: "0px", opacity: 1 };
-  var gone = Object.assign({}, full, { opacity: 0 });
-  fly.animate([from, Object.assign({ offset: .55 }, full), Object.assign({ offset: .75 }, full), gone],
-    { duration: 850, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
-  setTimeout(function () { fly.remove(); }, 870);
+  var s = document.documentElement.style;
+  if (!e.detail) { s.removeProperty("--cx"); s.removeProperty("--cy"); return; }
+  s.setProperty("--cx", e.clientX + "px");
+  s.setProperty("--cy", e.clientY + "px");
 }, true);
 
 /* Settings > Appearance: switch animations off */
@@ -373,4 +363,123 @@ document.addEventListener("keydown", function (e) {
   }
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   sync();
+})();
+
+/* Living background: soft lights that drift and lean toward the mouse */
+(function () {
+  "use strict";
+  var c = document.createElement("canvas"), ctx = c.getContext("2d"), root = document.documentElement;
+  if (!ctx) return;
+  c.className = "sky";
+  c.setAttribute("aria-hidden", "true");
+  document.body.appendChild(c);
+  var mx = 0, my = 0, dots = [], i;
+  for (i = 0; i < 26; i++) dots.push({ x: Math.random(), y: Math.random(), r: i < 5 ? 160 + Math.random() * 120 : 3 + Math.random() * 14,
+    v: 0.004 + Math.random() * 0.012, p: Math.random() * 6.28 });
+  window.addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  var still = matchMedia("(prefers-reduced-motion: reduce)"), last = 0, colour = "", checked = -1000;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (now - last < 33 || document.body.classList.contains("playing")) return;
+    last = now;
+    if (now - checked > 500) { checked = now; colour = getComputedStyle(root).getPropertyValue("--neon-rgb").trim(); }
+    var w = innerWidth, h = innerHeight, t = still.matches || root.classList.contains("no-anim") ? 0 : now / 1000;
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    ctx.clearRect(0, 0, w, h);
+    dots.forEach(function (d, n) {
+      var big = d.r > 100;
+      var x = d.x * w + Math.sin(t * d.v * 12 + d.p) * (big ? 220 : 50) + mx * (big ? 80 : 30);
+      var y = big ? d.y * h + Math.cos(t * d.v * 10 + d.p) * 160 + my * 80 : (((d.y - t * d.v) % 1 + 1) % 1) * (h + 60) - 30 + my * 30;
+      var g = ctx.createRadialGradient(x, y, 0, x, y, d.r);
+      g.addColorStop(0, "rgba(" + colour + "," + (big ? .2 : .45) + ")");
+      g.addColorStop(1, "rgba(" + colour + ",0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, d.r, 0, 6.29); ctx.fill();
+    });
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* Cards tilt toward the mouse */
+document.addEventListener("pointermove", function (e) {
+  var c = e.target.closest && e.target.closest(".card");
+  if (!c || e.pointerType !== "mouse" || document.documentElement.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  c.style.transform = "perspective(700px) translateY(-5px) rotateX(" + (-y * 9) + "deg) rotateY(" + (x * 9) + "deg)";
+  if (!c.dataset.tilt) {
+    c.dataset.tilt = "1";
+    c.addEventListener("pointerleave", function () { c.style.transform = ""; });
+  }
+});
+
+/* Soft glass clicks, off unless switched on in Settings */
+(function () {
+  "use strict";
+  var on = false, audio = null, body = document.getElementById("settings-body");
+  try { on = localStorage.getItem("gk-sound") === "1"; } catch (e) {}
+  document.addEventListener("pointerdown", function (e) {
+    if (!on || !e.target.closest || !e.target.closest("button, a")) return;
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return;
+    audio = audio || new A();
+    var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.setValueAtTime(1500, t);
+    o.frequency.exponentialRampToValueAtTime(700, t + .08);
+    g.gain.setValueAtTime(.06, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    o.connect(g); g.connect(audio.destination);
+    o.start(t); o.stop(t + .13);
+  });
+  if (!body) return;
+  var label = document.createElement("label"), check = document.createElement("input");
+  label.style.cssText = "display:flex;gap:8px;margin-top:12px";
+  check.type = "checkbox"; check.checked = on;
+  check.addEventListener("change", function () {
+    on = check.checked;
+    try { localStorage.setItem("gk-sound", on ? "1" : "0"); } catch (e) {}
+  });
+  label.appendChild(check);
+  label.appendChild(document.createTextNode("Click sounds"));
+  new MutationObserver(function () {
+    var row = document.getElementById("set-themes");
+    if (row && !row.parentNode.contains(label)) row.parentNode.appendChild(label);
+  }).observe(body, { childList: true, subtree: true });
+})();
+
+/* Settings layout: a side menu that shows one panel at a time.
+   It only hides and shows things, so the existing controls keep working. */
+(function () {
+  "use strict";
+  var body = document.getElementById("settings-body");
+  if (!body) return;
+  var views = [["themes", "Themes"], ["effects", "Effects"], ["cursor", "Cursor"], ["panic", "Panic key"],
+    ["disguise", "Tab disguise"], ["saves", "Saves"], ["time", "Play time"]];
+  var current = "themes";
+  var menu = document.createElement("nav");
+  menu.className = "set-menu";
+  menu.setAttribute("aria-label", "Settings sections");
+  function show(key) {
+    current = key;
+    body.setAttribute("data-view", key);
+    [].forEach.call(menu.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.key === key)); });
+  }
+  views.forEach(function (v) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pill"; b.dataset.key = v[0]; b.textContent = v[1];
+    b.addEventListener("click", function () { show(v[0]); });
+    menu.appendChild(b);
+  });
+  function build() {
+    var groups = body.querySelectorAll(".set-group");
+    if (!groups.length) return;
+    if (!body.contains(menu)) body.insertBefore(menu, groups[0]);
+    ["look", "panic", "disguise", "saves", "time"].forEach(function (name, i) { if (groups[i]) groups[i].dataset.group = name; });
+    [].forEach.call(document.querySelectorAll("#set-themes button"), function (b) {
+      var option = [].filter.call(document.querySelectorAll(".theme-opt"), function (o) { return o.querySelector("b").textContent === b.textContent; })[0];
+      if (option) b.style.setProperty("--sw", option.style.getPropertyValue("--c"));
+    });
+    show(current);
+  }
+  new MutationObserver(build).observe(body, { childList: true, subtree: true });
+  window.addEventListener("load", build);
 })();
