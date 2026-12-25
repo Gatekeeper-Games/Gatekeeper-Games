@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap"></noscript>
 <script>try{var t=localStorage.getItem('gk-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=9">
 <style>
 body{height:100vh;height:100dvh}
 .stage{min-height:0}
@@ -34,7 +34,9 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
     </a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Games</a>
+      <a href="index.html#/eagler">Eagler Hub</a>
       <a href="viewer.html" aria-current="page">HTML Viewer</a>
+      <a href="index.html#/settings">Settings</a>
     </nav>
     <div class="tools">
       <button class="theme-btn" id="theme-btn" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span>Theme</span></button>
@@ -52,7 +54,15 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
     <div class="view">
       <!-- No allow-same-origin: visitors' code must not reach your site's saved data -->
       <iframe id="frame" title="Preview" sandbox="allow-scripts allow-pointer-lock allow-modals" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
-      <p id="hint">Open an HTML file or drop one anywhere on this page.</p>
+      <div id="hint">
+        <span class="drop-icon" aria-hidden="true">&lt;/&gt;</span>
+        <h2>Drop your HTML file here</h2>
+        <p>It runs in this window and isn’t uploaded anywhere by this page.</p>
+        <div class="drop-row">
+          <button type="button" class="pill" id="pick">Choose a file</button>
+          <button type="button" class="pill" id="demo">Try an example</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -89,6 +99,8 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
   }
   function open(f){ if(f) f.text().then(show); }
   $("file").onchange=function(e){open(e.target.files[0]);e.target.value=""};
+  $("pick").onclick=function(){$("file").click()};
+  $("demo").onclick=function(){show('<body style="margin:0;height:100vh;display:grid;place-content:center;font:32px sans-serif;background:#111;color:#fff;text-align:center"><p>Hello from your HTML!</p><button style="font:20px sans-serif;padding:10px" onclick="this.textContent=++window.n||(window.n=1)">Click me</button></body>')};
   $("restart").onclick=function(){show(last)};
   $("full").onclick=function(){if(frame.requestFullscreen) frame.requestFullscreen()};
   document.addEventListener("dragover",function(e){e.preventDefault();document.body.classList.add("drag")});
@@ -100,7 +112,7 @@ iframe{width:100%;height:100%;border:0;display:block;background:#fff}
   });
 })();
 </script>
-<script src="features.js"></script>
-<script src="cursor.js"></script>
+<script src="features.js?v=9"></script>
+<script src="cursor.js?v=9"></script>
 </body>
 </html>
