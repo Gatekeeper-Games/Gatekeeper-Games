@@ -101,8 +101,7 @@ document.addEventListener("pointerdown", function (e) {
   if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var r = b.getBoundingClientRect(), d = document.createElement("i"), size = Math.max(r.width, r.height) * 2;
   d.className = "ripple";
-  d.style.cssText = "width:" + size + "px;height:" + size + "px;left:" + (e.clientX - size / 2) + "px;top:" + (e.clientY - size / 2) + "px";
-  document.body.appendChild(d);
+  d.style.cssText = "width:" + size + "px;height:" + size + "px";
   var box = document.createElement("span");
   box.className = "ripple-box";
   box.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:" + getComputedStyle(b).borderRadius;
@@ -333,15 +332,60 @@ document.addEventListener("keydown", function (e) {
   button.click();
 });
 
-/* In a game, the site header and the game bar become one glass bar */
+/* In a game, the site header and the game bar become one glass bar.
+   Every button remembers where it was and slides to where it is going. */
 (function () {
   "use strict";
   var top = document.querySelector(".top"), bar = document.querySelector(".pbar");
   if (!top || !bar) return;
-  var parts = [".brand", ".nav", ".tools"].map(function (s) { return top.querySelector(s); });
-  if (parts.some(function (p) { return !p; })) return;
-  var brand = parts[0], nav = parts[1], tools = parts[2], home = brand.parentNode;
-  var joined = false;
+  var brand = top.querySelector(".brand"), nav = top.querySelector(".nav"), tools = top.querySelector(".tools");
+  if (!brand || !nav || !tools) return;
+  var home = brand.parentNode, joined = false, before = null, timer = 0;
+  var TIME = 650, EASE = "cubic-bezier(.45,0,.15,1)";
+  function items() {
+    var shared = [brand].concat([].slice.call(nav.querySelectorAll("a")), [tools]);
+    var own = ["#back", "#ptitle", "#info-btn", "#share-btn", "#reload", "#newtab", "#fs"].map(function (s) { return bar.querySelector(s); });
+    return { shared: shared, own: own.filter(Boolean) };
+  }
+  function box(el) { return el.getBoundingClientRect(); }
+  /* note where everything is just before the page changes */
+  function remember() {
+    var shell = joined ? bar : top, all = items();
+    if (!box(shell).width) return;
+    before = { shell: box(shell), at: all.shared.map(box) };
+    clearTimeout(timer);
+    timer = setTimeout(function () { before = null; }, 1500);
+  }
+  window.addEventListener("hashchange", remember);
+  function still() {
+    return document.documentElement.classList.contains("no-anim") || matchMedia("(prefers-reduced-motion: reduce)").matches || !bar.animate;
+  }
+  /* a glass capsule that stretches from the old bar shape to the new one */
+  function morph(from, to) {
+    var g = document.createElement("div");
+    g.className = "morph";
+    document.body.appendChild(g);
+    function frame(r) { return { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" }; }
+    g.animate([frame(from), frame(to)], { duration: TIME, easing: EASE, fill: "forwards" });
+    return g;
+  }
+  function slide(playing) {
+    if (!before || still()) return;
+    var shell = playing ? bar : top, all = items(), to = box(shell), g = morph(before.shell, to);
+    shell.classList.add("morphing");
+    all.shared.forEach(function (el, i) {
+      var now = box(el), old = before.at[i];
+      if (!old || !old.width || !now.width) return;
+      el.animate([{ transform: "translate(" + (old.left - now.left) + "px," + (old.top + old.height / 2 - now.top - now.height / 2) + "px)" }, { transform: "none" }],
+        { duration: TIME, delay: i * 18, easing: EASE, fill: "backwards" });
+    });
+    if (playing) all.own.forEach(function (el, i) {
+      var r = box(el), dir = r.left + r.width / 2 < innerWidth / 2 ? -1 : 1;
+      el.animate([{ transform: "translateX(" + dir * 90 + "px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: 500, delay: 180 + i * 45, easing: EASE, fill: "backwards" });
+    });
+    setTimeout(function () { g.remove(); shell.classList.remove("morphing"); }, TIME + 140);
+  }
   function sync() {
     var playing = document.body.classList.contains("playing");
     if (playing === joined) return;
@@ -351,14 +395,15 @@ document.addEventListener("keydown", function (e) {
       bar.insertBefore(brand, bar.firstChild);
       bar.insertBefore(nav, title.nextSibling);
       bar.appendChild(tools);
-      top.classList.remove("shrink");
     } else {
       home.appendChild(brand);
       home.appendChild(nav);
       home.appendChild(tools);
-      top.classList.add("shrink");
+      window.scrollTo(0, 0);
     }
     window.dispatchEvent(new Event("resize"));
+    slide(playing);
+    before = null;
   }
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   sync();
@@ -568,3 +613,42 @@ document.addEventListener("click", function (e) {
   document.body.appendChild(t);
   setTimeout(function () { t.remove(); }, 2200);
 }, true);
+
+/* Game details when you point at or tab to a card */
+(function () {
+  "use strict";
+  var games = {}, tip = document.createElement("div"), timer = 0;
+  tip.className = "tip"; tip.hidden = true; tip.setAttribute("role", "tooltip");
+  document.body.appendChild(tip);
+  document.addEventListener("gk:ready", function (e) {
+    e.detail.games.concat(e.detail.eagler || []).forEach(function (g) { games[g.title] = g; });
+  });
+  function hide() { clearTimeout(timer); tip.hidden = true; }
+  function add(tag, text) { var n = document.createElement(tag); n.textContent = text; tip.appendChild(n); }
+  function show(card) {
+    var name = card.querySelector(".name"), g = name && games[name.textContent];
+    if (!g) return;
+    tip.textContent = "";
+    add("b", g.title);
+    add("p", g.description || g.desc || "A " + (g.category || "browser").toLowerCase() + " game.");
+    add("small", g.controls ? "Controls: " + g.controls : "Controls aren\u2019t listed for this game.");
+    tip.hidden = false;
+    var r = card.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(innerWidth - t.width - 8, r.left + r.width / 2 - t.width / 2)) + "px";
+    tip.style.top = (r.top > t.height + 100 ? r.top - t.height - 10 : r.bottom + 10) + "px";
+  }
+  function enter(e) {
+    var card = e.target.closest && e.target.closest("button.card");
+    if (!card || card.contains(e.relatedTarget)) return;
+    hide();
+    timer = setTimeout(function () { show(card); }, 350);
+  }
+  document.addEventListener("pointerover", enter);
+  document.addEventListener("focusin", enter);
+  document.addEventListener("pointerout", function (e) {
+    var card = e.target.closest && e.target.closest("button.card");
+    if (card && !card.contains(e.relatedTarget)) hide();
+  });
+  ["focusout", "click", "scroll", "keydown"].forEach(function (n) { document.addEventListener(n, hide, true); });
+  window.addEventListener("hashchange", hide);
+})();
