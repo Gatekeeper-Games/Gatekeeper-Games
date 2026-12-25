@@ -40,25 +40,6 @@
   });
 })();
 
-/* Game of the day: same pick for the whole day */
-document.addEventListener("gk:ready", function (e) {
-  "use strict";
-  var games = e.detail.games;
-  if (!games.length) return;
-  var now = new Date();
-  var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
-  var g = games[day % games.length];
-  var grid = document.getElementById("g-grid");
-  var a = document.createElement("a"), label = document.createElement("span"), name = document.createElement("b");
-  a.className = "daily";
-  a.href = "#/play/" + encodeURIComponent(g.id);
-  label.textContent = "Game of the day";
-  name.textContent = g.title;
-  a.appendChild(label);
-  a.appendChild(name);
-  grid.parentNode.insertBefore(a, grid.parentNode.firstChild);
-});
-
 /* Glass shine that follows the mouse across a card */
 document.addEventListener("pointermove", function (e) {
   var c = e.target.closest && e.target.closest(".card");
@@ -290,19 +271,37 @@ document.addEventListener("click", function (e) {
   drop.addEventListener("pointercancel", release);
 })();
 
-/* Glass clock and greeting above the grid */
+/* Glass clock: analog face, digital time, date and a day-progress bar */
 document.addEventListener("gk:ready", function () {
   "use strict";
   var grid = document.getElementById("g-grid");
-  var box = document.createElement("div"), hello = document.createElement("span"), time = document.createElement("b");
-  box.className = "daily clock";
-  box.appendChild(hello);
-  box.appendChild(time);
+  if (document.querySelector(".gclock")) return;
+  var box = document.createElement("div");
+  box.className = "gclock";
+  var ticks = "";
+  for (var i = 0; i < 12; i++) ticks += '<line x1="50" y1="7" x2="50" y2="' + (i % 3 ? 11 : 15) + '" transform="rotate(' + i * 30 + ' 50 50)"/>';
+  box.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/>' + ticks +
+    '<line class="hh" x1="50" y1="50" x2="50" y2="27"/><line class="mh" x1="50" y1="50" x2="50" y2="17"/>' +
+    '<line class="sh" x1="50" y1="58" x2="50" y2="13"/><circle class="pin" cx="50" cy="50" r="3"/></svg>' +
+    '<div class="gc-main"><div class="gc-hello"></div><div class="gc-time"><b></b><span></span></div></div>' +
+    '<div class="gc-side"><div class="gc-day"></div><div class="gc-date"></div><div class="gc-bar"><i></i></div><small></small></div>';
   grid.parentNode.insertBefore(box, grid.parentNode.firstChild);
+  function q(s) { return box.querySelector(s); }
+  function turn(s, deg) { q(s).setAttribute("transform", "rotate(" + deg + " 50 50)"); }
   function tick() {
-    var d = new Date(), h = d.getHours();
-    hello.textContent = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-    time.textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+    turn(".hh", (h % 12) * 30 + m / 2);
+    turn(".mh", m * 6 + s / 10);
+    turn(".sh", s * 6);
+    q(".gc-hello").textContent = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+    var parts = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).split(/\s/);
+    q(".gc-time b").textContent = parts[0];
+    q(".gc-time span").textContent = (s < 10 ? "0" : "") + s + " " + (parts[1] || "");
+    q(".gc-day").textContent = d.toLocaleDateString("en-US", { weekday: "long" });
+    q(".gc-date").textContent = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    var done = (h * 3600 + m * 60 + s) / 864;
+    q(".gc-bar i").style.width = done + "%";
+    q(".gc-side small").textContent = Math.floor(done) + "% of today gone";
   }
   tick();
   setInterval(tick, 1000);
@@ -373,10 +372,7 @@ document.addEventListener("keydown", function (e) {
   c.className = "sky";
   c.setAttribute("aria-hidden", "true");
   document.body.appendChild(c);
-  var mx = 0, my = 0, dots = [], i;
-  for (i = 0; i < 26; i++) dots.push({ x: Math.random(), y: Math.random(), r: i < 5 ? 160 + Math.random() * 120 : 3 + Math.random() * 14,
-    v: 0.004 + Math.random() * 0.012, p: Math.random() * 6.28 });
-  window.addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  var mx = 0, my = 0;
   var still = matchMedia("(prefers-reduced-motion: reduce)"), last = 0, colour = "", checked = -1000;
   function frame(now) {
     requestAnimationFrame(frame);
@@ -386,16 +382,46 @@ document.addEventListener("keydown", function (e) {
     var w = innerWidth, h = innerHeight, t = still.matches || root.classList.contains("no-anim") ? 0 : now / 1000;
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     ctx.clearRect(0, 0, w, h);
-    dots.forEach(function (d, n) {
-      var big = d.r > 100;
-      var x = d.x * w + Math.sin(t * d.v * 12 + d.p) * (big ? 220 : 50) + mx * (big ? 80 : 30);
-      var y = big ? d.y * h + Math.cos(t * d.v * 10 + d.p) * 160 + my * 80 : (((d.y - t * d.v) % 1 + 1) % 1) * (h + 60) - 30 + my * 30;
-      var g = ctx.createRadialGradient(x, y, 0, x, y, d.r);
-      g.addColorStop(0, "rgba(" + colour + "," + (big ? .2 : .45) + ")");
-      g.addColorStop(1, "rgba(" + colour + ",0)");
+    /* twinkling stars */
+    for (var s = 0; s < 90; s++) {
+      var sx = (s * 137.5 % 101) / 101 * w + mx * (s % 3) * 14, sy = (s * 61.8 % 97) / 97 * h + my * (s % 3) * 14;
+      ctx.fillStyle = "rgba(" + colour + "," + (.18 + .35 * Math.abs(Math.sin(t * .8 + s))) + ")";
+      ctx.fillRect(sx, sy, s % 9 ? 1.5 : 3, s % 9 ? 1.5 : 3);
+    }
+    /* glass bubbles and game shapes rising across the whole page */
+    var icons = ["\u25B3", "\u25CB", "\u2715", "\u25A1"];
+    for (var k = 0; k < 40; k++) {
+      var size = 14 + (k * 29 % 46), speed = .008 + (k % 5) * .004;
+      var bx = (k * 0.618034 % 1) * w + Math.sin(t * .4 + k) * 26;
+      var by = (((k * .754877 - t * speed) % 1) + 1) % 1 * (h + 140) - 70;
+      if (k % 3 === 0) {
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(t * .15 + k);
+        ctx.font = (size + 8) + "px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(" + colour + ",.3)"; ctx.fillText(icons[k % 4], 0, 0); ctx.restore();
+        continue;
+      }
+      var b = ctx.createRadialGradient(bx - size * .35, by - size * .35, 1, bx, by, size);
+      b.addColorStop(0, "rgba(255,255,255,.22)"); b.addColorStop(.4, "rgba(" + colour + ",.06)"); b.addColorStop(1, "rgba(" + colour + ",.24)");
+      ctx.fillStyle = b; ctx.beginPath(); ctx.arc(bx, by, size, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.22)"; ctx.stroke();
+    }
+    /* layered glass waves along the bottom */
+    for (var n = 0; n < 4; n++) {
+      var base = h * (.56 + n * .11) + my * 30 * (n + 1);
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (var x = 0; x <= w + 20; x += 20) {
+        ctx.lineTo(x, base + Math.sin(x / (260 - n * 30) + t * (.25 + n * .1) + n * 2 + mx) * (48 - n * 6) + Math.sin(x / 90 - t * .2) * 10);
+      }
+      ctx.lineTo(w, h);
+      var g = ctx.createLinearGradient(0, base - 60, 0, h);
+      g.addColorStop(0, "rgba(" + colour + ",.17)");
+      g.addColorStop(1, "rgba(" + colour + ",.02)");
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, d.r, 0, 6.29); ctx.fill();
-    });
+      ctx.fill();
+      ctx.strokeStyle = "rgba(" + colour + ",.35)";
+      ctx.stroke();
+    }
   }
   requestAnimationFrame(frame);
 })();
@@ -483,3 +509,62 @@ document.addEventListener("pointermove", function (e) {
   new MutationObserver(build).observe(body, { childList: true, subtree: true });
   window.addEventListener("load", build);
 })();
+
+/* Quick search: Ctrl+K (or Cmd+K) jumps to any game or page */
+(function () {
+  "use strict";
+  var games = [];
+  var wrap = document.createElement("div"), panel = document.createElement("div"), input = document.createElement("input"), list = document.createElement("div");
+  wrap.className = "palette"; wrap.hidden = true;
+  panel.className = "palette-box";
+  panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Quick search");
+  input.type = "search"; input.placeholder = "Jump to a game or page..."; input.setAttribute("aria-label", "Jump to a game or page");
+  panel.appendChild(input); panel.appendChild(list); wrap.appendChild(panel); document.body.appendChild(wrap);
+  var pages = [["Games", "#/"], ["Eagler Hub", "#/eagler"], ["Settings", "#/settings"], ["HTML Viewer", "viewer.html"]];
+  function fill() {
+    var q = input.value.trim().toLowerCase();
+    var all = games.map(function (g) { return [g.title, "#/play/" + encodeURIComponent(g.id)]; }).concat(pages);
+    list.textContent = "";
+    all.filter(function (x) { return x[0].toLowerCase().indexOf(q) > -1; }).slice(0, 7).forEach(function (x) {
+      var a = document.createElement("a");
+      a.className = "pill"; a.href = x[1]; a.textContent = x[0];
+      a.addEventListener("click", close);
+      list.appendChild(a);
+    });
+    if (!list.children.length) list.textContent = "Nothing found.";
+  }
+  input.addEventListener("input", fill);
+  function open() { wrap.hidden = false; input.value = ""; fill(); input.focus(); }
+  function close() { wrap.hidden = true; }
+  document.addEventListener("gk:ready", function (e) { games = e.detail.games; });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (wrap.hidden) open(); else close(); return; }
+    if (wrap.hidden) return;
+    /* keep typing in the box from reaching the site's other shortcuts */
+    e.stopPropagation();
+    if (e.key === "Escape") close();
+    if (e.key === "Enter" && e.target === input && list.firstElementChild && list.firstElementChild.click) list.firstElementChild.click();
+  }, true);
+  wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
+  var dock = document.querySelector(".dock");
+  if (dock) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pill"; b.textContent = "Search"; b.title = "Ctrl+K";
+    b.addEventListener("click", open);
+    dock.insertBefore(b, dock.firstChild);
+  }
+})();
+
+/* Small glass pop-up when a favourite changes */
+document.addEventListener("click", function (e) {
+  var f = e.target.closest && e.target.closest(".fav");
+  if (!f) return;
+  var adding = f.getAttribute("aria-pressed") !== "true";
+  var old = document.querySelector(".toast");
+  if (old) old.remove();
+  var t = document.createElement("div");
+  t.className = "toast"; t.setAttribute("role", "status");
+  t.textContent = adding ? "\u2605 Added to favorites" : "Removed from favorites";
+  document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, 2200);
+}, true);
