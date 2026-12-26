@@ -26,3 +26,24 @@ body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .pill, .tab { border: 1px solid rgba(255,255,255,.14); box-shadow: inset 1px 1px 0 rgba(255,255,255,.2); }
 .tab[aria-selected="true"], .tab[aria-pressed="true"] { background: rgba(var(--neon-rgb), .22); }
 #games-view .search, #games-view input[type="search"] { border-color: rgba(255,255,255,.16); }
+
+/* ---------- Polish and matching pages ---------- */
+.top { background: rgba(255,255,255,.05); box-shadow: inset 1px 1px 0 rgba(255,255,255,.28), inset -1px -1px 0 rgba(255,255,255,.08), 0 16px 40px rgba(0,0,0,.3); }
+.gclock { position: relative; overflow: hidden; }
+.gclock::before { content: ""; position: absolute; width: 420px; height: 420px; right: -80px; top: -230px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(var(--neon-rgb), .35), transparent 68%); }
+.gc-hello { background: linear-gradient(100deg, var(--text), var(--neon)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.card .art { background: radial-gradient(circle at 30% 20%, rgba(var(--neon-rgb), .28), rgba(0,0,0,.35) 75%); }
+.card:hover, .card:focus-visible { box-shadow: inset 1px 1px 0 rgba(255,255,255,.4), 0 22px 50px rgba(var(--neon-rgb), .28); }
+#games-view .tabs { border-bottom: 0; }
+#settings-view.window, #eagler-view.window, main .window[aria-label="HTML viewer"] { border: 0; border-radius: 34px; background: rgba(255,255,255,.035);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.25), inset -1px -1px 0 rgba(255,255,255,.08), 0 20px 50px rgba(0,0,0,.3); }
+#settings-body > .set-group { border: 0; background: rgba(255,255,255,.055); box-shadow: inset 1px 1px 0 rgba(255,255,255,.22); }
+#set-themes .pill { border-radius: 24px; }
+.bar { background: transparent !important; border: 0 !important; padding: 16px !important; }
+div#hint { border-width: 1px; background: rgba(255,255,255,.025); }
+.player { background: var(--bg); }
+.player .pbar { background: rgba(255,255,255,.06); }
+.player iframe { border-radius: 22px; margin: 0 8px 8px; width: calc(100% - 16px); }
+.player iframe:fullscreen { border-radius: 0; margin: 0; width: 100%; }
+.ploading { border-radius: 22px; }
