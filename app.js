@@ -313,6 +313,8 @@
     setFrame("about:blank");
     document.body.classList.remove("playing");
     active = null;
+    /* put the tab name back to the page now showing */
+    document.title = (!eagler.view.hidden ? "Eagler Hub | " : !settings.view.hidden ? "Settings | " : "") + SITE.name;
     document.dispatchEvent(new CustomEvent("gk:close"));
     if (sec && sec.lastCard && document.body.contains(sec.lastCard)) sec.lastCard.focus();
   }
