@@ -408,7 +408,8 @@ document.addEventListener("keydown", function (e) {
   }
   /* matching names let the browser glide each piece from old spot to new */
   function name(el, n) { if (el) el.style.viewTransitionName = n; }
-  name(top, "gk-bar"); name(bar, "gk-bar"); name(brand, "gk-logo"); name(tools, "gk-theme");
+  name(top, "gk-bar"); name(bar, "gk-bar"); name(brand.querySelector(".mark"), "gk-logo"); name(tools, "gk-theme");
+  name(brand.querySelector("span:not(.mark)"), "gk-title");
   [].forEach.call(nav.querySelectorAll("a"), function (a, i) { name(a, "gk-nav" + i); });
   ["#back", "#ptitle", "#info-btn", "#share-btn", "#reload", "#fs"].forEach(function (s, i) { name(bar.querySelector(s), "gk-own" + i); });
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
