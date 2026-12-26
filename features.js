@@ -424,6 +424,7 @@ document.addEventListener("keydown", function (e) {
     if (now - last < 33 || document.body.classList.contains("playing")) return;
     last = now;
     if (now - checked > 500) { checked = now; colour = getComputedStyle(root).getPropertyValue("--neon-rgb").trim(); }
+    if (c.offsetParent === null && getComputedStyle(c).display === "none") return;
     var w = innerWidth, h = innerHeight, t = still.matches || root.classList.contains("no-anim") ? 0 : now / 1000;
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     ctx.clearRect(0, 0, w, h);

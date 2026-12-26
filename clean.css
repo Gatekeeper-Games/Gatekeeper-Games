@@ -1,0 +1,28 @@
+/* Clean glass redesign. To undo, remove the clean.css line from index.html. */
+.sky, .dock, .droplet, .banner, .morph ~ .sky { display: none !important; }
+body::after { background: radial-gradient(ellipse 60% 50% at 15% 0%, rgba(var(--neon-rgb), .2), transparent 100%),
+  radial-gradient(ellipse 55% 55% at 95% 90%, rgba(var(--neon-rgb), .13), transparent 100%),
+  linear-gradient(rgba(var(--neon-rgb), .045) 1px, transparent 1px) 0 0 / 56px 56px,
+  linear-gradient(90deg, rgba(var(--neon-rgb), .045) 1px, transparent 1px) 0 0 / 56px 56px; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.brand, .nav a, .tab, .pill { font-family: inherit; letter-spacing: 0; }
+.stage { padding-bottom: 40px; }
+#games-view.window { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#games-view .tabs, #games-view .toolbar { border: 0; padding: 0; margin: 14px 0; }
+#games-view .content { padding: 0; }
+#g-label, #games-view .dots { display: none; }
+.gclock { padding: 34px 38px; margin: 6px 0 22px; border-radius: 34px; border: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.025));
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.35), inset -1px -1px 0 rgba(255,255,255,.12), 0 20px 50px rgba(0,0,0,.3); }
+.gclock svg, .gc-bar, .gc-side small, .gc-time span { display: none; }
+.gc-hello { font-size: clamp(30px, 4vw, 44px); font-weight: 700; color: var(--text); }
+.gc-time b { font-size: 20px; font-weight: 500; color: var(--dim); text-shadow: none; }
+.gc-day { color: var(--text); font-size: 18px; }
+.grid { gap: 22px !important; }
+.card { border: 0; border-radius: 26px; padding: 10px 10px 16px; min-height: 0;
+  background: rgba(255,255,255,.055); box-shadow: inset 1px 1px 0 rgba(255,255,255,.25), inset -1px -1px 0 rgba(255,255,255,.08), 0 14px 34px rgba(0,0,0,.28); }
+.card .art { border: 0; border-radius: 18px; }
+.card .name { color: var(--text); font-weight: 600; }
+.pill, .tab { border: 1px solid rgba(255,255,255,.14); box-shadow: inset 1px 1px 0 rgba(255,255,255,.2); }
+.tab[aria-selected="true"], .tab[aria-pressed="true"] { background: rgba(var(--neon-rgb), .22); }
+#games-view .search, #games-view input[type="search"] { border-color: rgba(255,255,255,.16); }
