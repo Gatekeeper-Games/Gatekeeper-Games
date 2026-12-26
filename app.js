@@ -317,6 +317,20 @@
     if (sec && sec.lastCard && document.body.contains(sec.lastCard)) sec.lastCard.focus();
   }
 
+  /* Going into or out of a game animates the whole screen as one change */
+  function smoothRoute() {
+    var toGame = !!parse().item, inGame = document.body.classList.contains("playing");
+    var root = document.documentElement;
+    if (toGame === inGame || !document.startViewTransition || root.classList.contains("no-anim") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) { route(); return; }
+    root.classList.add("vt");
+    var change = document.startViewTransition(function () {
+      route();
+      /* give the header buttons a moment to move into the game bar */
+      return new Promise(function (done) { setTimeout(done, 0); });
+    });
+    change.finished.finally(function () { root.classList.remove("vt"); });
+  }
   function route() {
     var r = parse();
     showView(r.sec);
@@ -371,7 +385,7 @@
       emptyNoMatch: "No matches.",
       sandbox: SANDBOX, allow: BASE_ALLOW, showNewtab: true
     });
-    window.addEventListener("hashchange", route);
+    window.addEventListener("hashchange", smoothRoute);
     document.dispatchEvent(new CustomEvent("gk:ready", { detail: data }));
     route();
   }

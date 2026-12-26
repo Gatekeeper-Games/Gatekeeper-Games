@@ -370,7 +370,8 @@ document.addEventListener("keydown", function (e) {
     return g;
   }
   function slide(playing) {
-    if (!before || still()) return;
+    /* newer browsers animate this with a view transition instead */
+    if (document.documentElement.classList.contains("vt") || !before || still()) return;
     var shell = playing ? bar : top, all = items(), to = box(shell), g = morph(before.shell, to);
     shell.classList.add("morphing");
     all.shared.forEach(function (el, i) {
@@ -405,6 +406,11 @@ document.addEventListener("keydown", function (e) {
     slide(playing);
     before = null;
   }
+  /* matching names let the browser glide each piece from old spot to new */
+  function name(el, n) { if (el) el.style.viewTransitionName = n; }
+  name(top, "gk-bar"); name(bar, "gk-bar"); name(brand, "gk-logo"); name(tools, "gk-theme");
+  [].forEach.call(nav.querySelectorAll("a"), function (a, i) { name(a, "gk-nav" + i); });
+  ["#back", "#ptitle", "#info-btn", "#share-btn", "#reload", "#fs"].forEach(function (s, i) { name(bar.querySelector(s), "gk-own" + i); });
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   sync();
 })();
