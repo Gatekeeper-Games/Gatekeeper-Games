@@ -602,13 +602,13 @@ document.addEventListener("click", function (e) {
     [".avatar", "Your profile", "Pick a nickname and avatar, and see your play time."],
     [".avatar + button", "What\u2019s new", "Each version\u2019s changes are listed here."],
     ["#theme-btn", "Themes", "Change the colours of the whole site."],
-    ["#nav-settings", "Settings", "Seasons, glass, cursor, sounds, saves and reset."]
+    ["#nav-settings", "Settings", "Seasons, glass, potato graphics, cursor, sounds, saves and reset."]
   ];
   var i = 0, shade = null, box = null, spot = null;
   function end() {
     if (!shade) return;
     shade.remove(); shade = null;
-    try { localStorage.setItem("gk-tour-2", "1"); } catch (e) {}
+    try { localStorage.setItem("gk-tour-3", "1"); } catch (e) {}
   }
   function show() {
     var el = document.querySelector(steps[i][0]);
@@ -621,6 +621,7 @@ document.addEventListener("click", function (e) {
     box.querySelector("b").textContent = steps[i][1] + " (" + (i + 1) + " of " + steps.length + ")";
     box.querySelector("p").textContent = steps[i][2];
     box.querySelector(".next").textContent = i === steps.length - 1 ? "Done" : "Next";
+    box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
     /* below the item if it fits, otherwise above, and always on screen */
     var w = box.offsetWidth, h = box.offsetHeight;
     var top = r.bottom + 16;
@@ -648,7 +649,7 @@ document.addEventListener("click", function (e) {
   window.addEventListener("resize", function () { if (shade) show(); });
   document.addEventListener("gk:ready", function () {
     var seen = false;
-    try { seen = localStorage.getItem("gk-tour-2") === "1"; } catch (e) {}
+    try { seen = localStorage.getItem("gk-tour-3") === "1"; } catch (e) {}
     if (!seen && (location.hash === "" || location.hash === "#/")) setTimeout(start, 700);
   });
   var body = document.getElementById("settings-body");
@@ -764,7 +765,7 @@ document.addEventListener("click", function (e) {
   }
 
   /* What's new */
-  var news = [["v2.0.0", "Clean glass redesign, combined game bar, profile, quick search, grid and list views, theater mode, card info, right-click menu, New badges, seasons, shortcuts, pause and auto-pause, daily streak, offline and 404 pages, and more."]];
+  var news = [["v2.1.1", "Daylight theme fixed, seasons keep your colours, more fireworks, one Continue playing row, profile photos, potato graphics and a smoother tour."], ["v2.0.0", "Clean glass redesign, combined game bar, profile, quick search, grid and list views, theater mode, card info, right-click menu, New badges, seasons, shortcuts, pause and auto-pause, daily streak, offline and 404 pages, and more."]];
   function showNews() {
     open("What\u2019s new");
     news.forEach(function (n) { box.appendChild(el("h3", "", n[0])); box.appendChild(el("p", "", n[1])); });

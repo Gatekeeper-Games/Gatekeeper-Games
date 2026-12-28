@@ -545,3 +545,16 @@ html.potato :is(.top, .gclock, .resume, .card, .findbar) { background-image: non
 .tour-box, html[data-theme="light"] .tour-box { box-sizing: border-box; width: min(320px, calc(100vw - 24px)); background: var(--panel) !important; border: 2px solid var(--neon); opacity: 1; transition: none; }
 .tour-box p { color: var(--text); }
 .tour-spot { transition: none; }
+/* v2.1.1 */
+#games-view .findbar .tabs, #games-view .findbar .toolbar, #games-view .recent, #games-view .content { border: 0 !important; box-shadow: none !important; }
+#games-view .findbar .tabs::before, #games-view .findbar .tabs::after, #games-view .recent::after { display: none !important; }
+.avatar { display: inline-grid !important; place-items: center; width: 44px; height: 44px; padding: 0 !important; line-height: 1; flex: none; }
+.avatar .photo { display: block; width: 30px; height: 30px; margin: 0; }
+.tour { animation: tourfade .3s ease both; }
+.tour-spot { transition: left .45s cubic-bezier(.3,1.2,.4,1), top .45s cubic-bezier(.3,1.2,.4,1), width .45s, height .45s !important; }
+.tour-box, html[data-theme="light"] .tour-box { transition: left .45s cubic-bezier(.3,1.2,.4,1), top .45s cubic-bezier(.3,1.2,.4,1) !important; }
+.tour-box.pop { animation: tourpop .4s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes tourfade { from { opacity: 0; } }
+@keyframes tourpop { from { transform: scale(.88); opacity: .3; } }
+html.no-anim .tour-spot, html.no-anim .tour-box, html.potato .tour-spot, html.potato .tour-box { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .tour, .tour-box.pop { animation: none; } .tour-spot, .tour-box { transition: none !important; } }
