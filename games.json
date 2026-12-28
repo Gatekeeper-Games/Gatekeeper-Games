@@ -194,7 +194,8 @@
         "physics"
       ],
       "desc": "Physics driving through obstacle-filled levels.",
-      "controls": "Arrow keys to drive and tilt the car."
+      "controls": "Arrow keys to drive and tilt the car.",
+      "added": "2026-12-27"
     },
     {
       "id": "cookie-clicker",
