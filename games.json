@@ -1,7 +1,7 @@
 {
   "announcement": {
-    "id": "2026-12-update",
-    "text": "Site update: favorites, sorting, Random, new themes (Crimson Alert and Daylight), game info, play time, save backup and a Settings page. Press P to jump to Google Classroom (change it in Settings). Chat has been removed."
+    "id": "v2.0.0",
+    "text": "Version 2.0.0 is here: a new glass look, profiles, quick search, card info, seasons, game pause, daily streaks and more. See What’s new for the full list."
   },
   "games": [
     {

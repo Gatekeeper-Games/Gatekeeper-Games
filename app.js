@@ -387,7 +387,7 @@
       emptyNoMatch: "No matches.",
       sandbox: SANDBOX, allow: BASE_ALLOW, showNewtab: true
     });
-    window.addEventListener("hashchange", smoothRoute);
+    window.addEventListener("hashchange", route);
     document.dispatchEvent(new CustomEvent("gk:ready", { detail: data }));
     route();
   }

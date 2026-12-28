@@ -581,7 +581,7 @@ document.addEventListener("click", function (e) {
     text.className = "resume-text"; text.appendChild(small); text.appendChild(name);
     go.className = "pill"; go.textContent = "\u25B6 Play";
     card.appendChild(art); card.appendChild(text); card.appendChild(go);
-    grid.parentNode.insertBefore(card, grid);
+    grid.parentNode.insertBefore(card, grid.parentNode.querySelector(".findbar") || grid);
   }
   document.addEventListener("gk:ready", function (e) { games = e.detail.games; setTimeout(render, 0); });
   window.addEventListener("hashchange", function () { setTimeout(render, 0); });
@@ -591,20 +591,25 @@ document.addEventListener("click", function (e) {
 (function () {
   "use strict";
   var steps = [
-    ["#games-view input[type=search]", "Search", "Type to find a game. Or press Ctrl+K for quick search."],
-    ["#games-view .tabs", "Favorites", "Press the star on a game card, then find it under Favorites."],
-    ["#theme-btn", "Themes", "Change the colours of the whole site here."],
-    ["#nav-settings", "Settings", "Adjust the glass, cursor, animations and sounds."]
+    ["#games-view input[type=search]", "Search", "Type to find a game, or press Ctrl+K for quick search."],
+    ["#games-view .tabs", "Favorites", "Star a game to keep it here. Right-click a card for more options."],
+    [".info", "Game info", "The i button flips a card to show details and a Play button. In a game you can pause or use theater mode."],
+    ["#g-random + .pill", "Surprise me", "Spin for a random game, or switch between grid and list beside it."],
+    [".avatar", "Your profile", "Pick a nickname and avatar, and see your play time."],
+    [".avatar + button", "What\u2019s new", "Each version\u2019s changes are listed here."],
+    ["#theme-btn", "Themes", "Change the colours of the whole site."],
+    ["#nav-settings", "Settings", "Seasons, glass, cursor, sounds, saves and reset."]
   ];
   var i = 0, shade = null, box = null, spot = null;
   function end() {
     if (!shade) return;
     shade.remove(); shade = null;
-    try { localStorage.setItem("gk-tour", "1"); } catch (e) {}
+    try { localStorage.setItem("gk-tour-2", "1"); } catch (e) {}
   }
   function show() {
     var el = document.querySelector(steps[i][0]);
     if (!el) return end();
+    el.scrollIntoView({ block: "nearest" });
     var r = el.getBoundingClientRect();
     spot.style.cssText = "left:" + (r.left - 6) + "px;top:" + (r.top - 6) + "px;width:" + (r.width + 12) + "px;height:" + (r.height + 12) + "px";
     box.querySelector("b").textContent = steps[i][1] + " (" + (i + 1) + " of " + steps.length + ")";
@@ -633,7 +638,7 @@ document.addEventListener("click", function (e) {
   window.addEventListener("resize", function () { if (shade) show(); });
   document.addEventListener("gk:ready", function () {
     var seen = false;
-    try { seen = localStorage.getItem("gk-tour") === "1"; } catch (e) {}
+    try { seen = localStorage.getItem("gk-tour-2") === "1"; } catch (e) {}
     if (!seen && (location.hash === "" || location.hash === "#/")) setTimeout(start, 700);
   });
   var body = document.getElementById("settings-body");
@@ -675,9 +680,14 @@ document.addEventListener("click", function (e) {
   function profile() { try { return JSON.parse(get("gk-profile", "{}")) || {}; } catch (e) { return {}; } }
   var avatar = btn("", showProfile, "pill avatar");
   avatar.setAttribute("aria-label", "Your profile");
+  function show(node, p) {
+    node.textContent = "";
+    if (p.photo && p.photo.indexOf("data:image/") === 0) { var im = el("img", "photo"); im.alt = ""; im.src = p.photo; node.appendChild(im); }
+    else node.textContent = p.face || faces[0];
+  }
   function paint() {
     var p = profile(), hello = $(".gc-hello");
-    avatar.textContent = p.face || faces[0];
+    show(avatar, p);
     if (hello) hello.setAttribute("data-name", p.name ? ", " + p.name : "");
   }
   function mins(s) { return s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " hr"; }
@@ -686,7 +696,7 @@ document.addEventListener("click", function (e) {
     try { time = JSON.parse(get("gk-time", "{}")) || {}; } catch (e) {}
     games.forEach(function (g) { var s = time["g:" + g.id] || 0; total += s; if (s && (!best || s > best.s)) best = { t: g.title, s: s }; });
     open(p.name || "Your profile");
-    box.appendChild(el("div", "big-face", p.face || faces[0]));
+    var big = el("div", "big-face"); show(big, p); box.appendChild(big);
     box.appendChild(el("p", "", "Favorite game: " + (p.game || "not chosen")));
     var count = el("p"); box.appendChild(count);
     var t0 = performance.now();
@@ -706,10 +716,26 @@ document.addEventListener("click", function (e) {
       var b = btn(f, function () { face = f; [].forEach.call(picks.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); }); });
       b.setAttribute("aria-pressed", String(f === face)); return b;
     }));
+    var photo = p.photo || "", up = el("label", "pill", "Upload a photo"), file = el("input", "file-in"), preview = el("div", "big-face");
+    file.type = "file"; file.accept = "image/*"; up.appendChild(file);
+    function look() { show(preview, { photo: photo, face: face }); }
+    file.addEventListener("change", function () {
+      if (!file.files[0]) return;
+      var url = URL.createObjectURL(file.files[0]), im = new Image();
+      im.onload = function () {
+        var c = el("canvas"), side = Math.min(im.width, im.height); c.width = c.height = 160;
+        c.getContext("2d").drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, 160, 160);
+        photo = c.toDataURL("image/jpeg", .85); URL.revokeObjectURL(url); look();
+      };
+      im.src = url;
+    });
+    box.insertBefore(preview, name); look();
+    row(up, btn("Remove photo", function () { photo = ""; look(); }));
+    picks.addEventListener("click", function () { photo = ""; look(); });
     var pick = el("select", "sel"); pick.setAttribute("aria-label", "Favorite game");
     [""].concat(games.map(function (g) { return g.title; })).forEach(function (t) { var o = el("option", "", t || "Favorite game\u2026"); o.value = t; pick.appendChild(o); });
     pick.value = p.game || ""; box.appendChild(pick);
-    row(btn("Save", function () { set("gk-profile", JSON.stringify({ name: name.value.trim(), face: face, game: pick.value })); paint(); showProfile(); }), btn("Cancel", showProfile));
+    row(btn("Save", function () { set("gk-profile", JSON.stringify({ name: name.value.trim(), face: face, photo: photo, game: pick.value })); paint(); showProfile(); }), btn("Cancel", showProfile));
     name.focus();
   }
 
@@ -728,7 +754,7 @@ document.addEventListener("click", function (e) {
   }
 
   /* What's new */
-  var news = [["v2.0.0", "Clean glass redesign, combined game bar, profile, quick search, grid and list views, theater mode, card info, seasons, pause and more."]];
+  var news = [["v2.0.0", "Clean glass redesign, combined game bar, profile, quick search, grid and list views, theater mode, card info, right-click menu, New badges, seasons, shortcuts, pause and auto-pause, daily streak, offline and 404 pages, and more."]];
   function showNews() {
     open("What\u2019s new");
     news.forEach(function (n) { box.appendChild(el("h3", "", n[0])); box.appendChild(el("p", "", n[1])); });
@@ -742,14 +768,11 @@ document.addEventListener("click", function (e) {
   var grid = $("#g-grid"), random = $("#g-random");
   if (grid && random) {
     var view = btn("", function () { set("gk-view", get("gk-view", "grid") === "grid" ? "list" : "grid"); layout(); });
-    var size = el("input"); size.type = "range"; size.min = 140; size.max = 320; size.value = get("gk-size", 210); size.setAttribute("aria-label", "Card size"); size.className = "size";
-    var layout = function () {
+        var layout = function () {
       var list = get("gk-view", "grid") === "list";
-      grid.classList.toggle("list", list); size.hidden = list; view.textContent = list ? "Grid view" : "List view";
-      grid.style.setProperty("--card", size.value + "px");
-    };
-    size.addEventListener("input", function () { set("gk-size", size.value); layout(); });
-    random.parentNode.appendChild(btn("Surprise me", spin)); random.parentNode.appendChild(view); random.parentNode.appendChild(size);
+      grid.classList.toggle("list", list); view.textContent = list ? "Grid view" : "List view";
+          };
+        random.parentNode.appendChild(btn("Surprise me", spin)); random.parentNode.appendChild(view); 
     layout();
   }
 
@@ -1009,3 +1032,13 @@ document.addEventListener("click", function (e) {
   window.addEventListener("online", function () { note.hidden = true; });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
+
+/* Put the tabs and search under the clock and Continue playing */
+document.addEventListener("gk:ready", function () {
+  var grid = document.getElementById("g-grid"), view = document.getElementById("games-view");
+  if (!grid || !view || view.querySelector(".findbar")) return;
+  var wrap = document.createElement("div");
+  wrap.className = "findbar";
+  [".tabs", ".toolbar"].forEach(function (s) { var n = view.querySelector(s); if (n) wrap.appendChild(n); });
+  grid.parentNode.insertBefore(wrap, grid);
+});
