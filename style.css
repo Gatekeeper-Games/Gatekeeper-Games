@@ -558,3 +558,7 @@ html.potato :is(.top, .gclock, .resume, .card, .findbar) { background-image: non
 @keyframes tourpop { from { transform: scale(.88); opacity: .3; } }
 html.no-anim .tour-spot, html.no-anim .tour-box, html.potato .tour-spot, html.potato .tour-box { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .tour, .tour-box.pop { animation: none; } .tour-spot, .tour-box { transition: none !important; } }
+#share-btn { display: none !important; }
+.pad { width: 1.2em; height: 1.2em; display: block; fill: var(--neon); fill-rule: evenodd; }
+.avatar, .big-face { line-height: 1; }
+.big-face .pad { margin: 0 auto; }

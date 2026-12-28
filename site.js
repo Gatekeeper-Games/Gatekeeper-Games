@@ -331,11 +331,9 @@ document.addEventListener("keydown", function (e) {
     if (playing) {
       var title = document.getElementById("ptitle");
       bar.insertBefore(brand, bar.firstChild);
-      bar.insertBefore(nav, title.nextSibling);
       bar.appendChild(tools);
     } else {
-      home.appendChild(brand);
-      home.appendChild(nav);
+      home.insertBefore(brand, nav);
       home.appendChild(tools);
       window.scrollTo(0, 0);
     }
@@ -597,7 +595,7 @@ document.addEventListener("click", function (e) {
   var steps = [
     ["#games-view input[type=search]", "Search", "Type to find a game, or press Ctrl+K for quick search."],
     ["#games-view .tabs", "Favorites", "Star a game to keep it here. Right-click a card for more options."],
-    [".info", "Game info", "The i button flips a card to show details and a Play button. In a game you can pause or use theater mode."],
+    [".info", "Game info", "The i button flips a card to show details and a Play button. In a game you can pause or go fullscreen."],
     ["#g-random + .pill", "Surprise me", "Spin for a random game, or switch between grid and list beside it."],
     [".avatar", "Your profile", "Pick a nickname and avatar, and see your play time."],
     [".avatar + button", "What\u2019s new", "Each version\u2019s changes are listed here."],
@@ -612,10 +610,11 @@ document.addEventListener("click", function (e) {
   }
   function show() {
     var el = document.querySelector(steps[i][0]);
+    if (el && el.tagName === "INPUT") el = el.parentNode;
     if (!el) return end();
     /* bring the item to the middle of the screen, straight away */
     var first = el.getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + first.top - (innerHeight - first.height) / 2, behavior: "instant" });
+    if (!el.closest(".top")) window.scrollTo({ top: window.scrollY + first.top - (innerHeight - first.height) / 2, behavior: "instant" });
     var r = el.getBoundingClientRect();
     spot.style.cssText = "left:" + (r.left - 6) + "px;top:" + (r.top - 6) + "px;width:" + (r.width + 12) + "px;height:" + (r.height + 12) + "px";
     box.querySelector("b").textContent = steps[i][1] + " (" + (i + 1) + " of " + steps.length + ")";
@@ -640,6 +639,7 @@ document.addEventListener("click", function (e) {
       '<div class="drop-row"><button type="button" class="pill next"></button><button type="button" class="pill skip">Skip</button></div></div>';
     document.body.appendChild(shade);
     spot = shade.firstChild; box = shade.lastChild;
+    spot.style.cssText = "left:50%;top:50%;width:0;height:0";
     box.querySelector(".skip").addEventListener("click", end);
     box.querySelector(".next").addEventListener("click", function () { if (++i < steps.length) show(); else end(); });
     show();
@@ -664,7 +664,7 @@ document.addEventListener("click", function (e) {
   }).observe(body, { childList: true, subtree: true });
 })();
 
-/* Profile, Surprise me, view options, arrow keys, theater mode, What's new */
+/* Profile, Surprise me, view options, arrow keys, What's new */
 (function () {
   "use strict";
   var games = [];
@@ -694,7 +694,8 @@ document.addEventListener("click", function (e) {
   function show(node, p) {
     node.textContent = "";
     if (p.photo && p.photo.indexOf("data:image/") === 0) { var im = el("img", "photo"); im.alt = ""; im.src = p.photo; node.appendChild(im); }
-    else node.textContent = p.face || faces[0];
+    else if (p.face && p.face !== faces[0]) node.textContent = p.face;
+    else node.innerHTML = '<svg class="pad" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v2a3.5 3.5 0 0 1-6.200 2.200L14.500 15h-5l-1.300 1.200A3.500 3.500 0 0 1 2 14v-2a5 5 0 0 1 5-5zM7 9.500v1.500H5.500v1.500H7V14h1.500v-1.500H10V11H8.500V9.500zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2 2.500a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>';
   }
   function paint() {
     var p = profile(), hello = $(".gc-hello");
@@ -765,7 +766,7 @@ document.addEventListener("click", function (e) {
   }
 
   /* What's new */
-  var news = [["v2.1.1", "Daylight theme fixed, seasons keep your colours, more fireworks, one Continue playing row, profile photos, potato graphics and a smoother tour."], ["v2.0.0", "Clean glass redesign, combined game bar, profile, quick search, grid and list views, theater mode, card info, right-click menu, New badges, seasons, shortcuts, pause and auto-pause, daily streak, offline and 404 pages, and more."]];
+  var news = [["v2.1.2", "Fixed the tour highlight and default profile picture, and tidied the game bar."], ["v2.1.1", "Daylight theme fixed, seasons keep your colours, more fireworks, one Continue playing row, profile photos, potato graphics and a smoother tour."], ["v2.0.0", "Clean glass redesign, combined game bar, profile, quick search, grid and list views, card info, right-click menu, New badges, seasons, shortcuts, pause and auto-pause, daily streak, offline and 404 pages, and more."]];
   function showNews() {
     open("What\u2019s new");
     news.forEach(function (n) { box.appendChild(el("h3", "", n[0])); box.appendChild(el("p", "", n[1])); });
@@ -797,17 +798,6 @@ document.addEventListener("click", function (e) {
     e.preventDefault();
     if (next) next.focus();
   });
-
-  /* theater mode: the bar hides until you move to the very top */
-  var player = $(".player"), fs = $("#fs");
-  if (player && fs) {
-    var strip = el("div", "peek"); player.appendChild(strip);
-    var theater = btn("Theater", function () { var on = player.classList.toggle("theater"); theater.textContent = on ? "Exit theater" : "Theater"; player.classList.remove("show"); theater.blur(); });
-    fs.parentNode.insertBefore(theater, fs);
-    strip.addEventListener("pointerenter", function () { player.classList.add("show"); });
-    $(".pbar").addEventListener("pointerleave", function () { player.classList.remove("show"); });
-    window.addEventListener("hashchange", function () { player.classList.remove("theater", "show"); theater.textContent = "Theater"; });
-  }
 
   document.addEventListener("gk:ready", function (e) { games = e.detail.games; setTimeout(paint, 0); });
   paint();
