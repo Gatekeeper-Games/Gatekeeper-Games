@@ -613,14 +613,20 @@ document.addEventListener("click", function (e) {
   function show() {
     var el = document.querySelector(steps[i][0]);
     if (!el) return end();
-    el.scrollIntoView({ block: "nearest" });
+    /* bring the item to the middle of the screen, straight away */
+    var first = el.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + first.top - (innerHeight - first.height) / 2, behavior: "instant" });
     var r = el.getBoundingClientRect();
     spot.style.cssText = "left:" + (r.left - 6) + "px;top:" + (r.top - 6) + "px;width:" + (r.width + 12) + "px;height:" + (r.height + 12) + "px";
     box.querySelector("b").textContent = steps[i][1] + " (" + (i + 1) + " of " + steps.length + ")";
     box.querySelector("p").textContent = steps[i][2];
     box.querySelector(".next").textContent = i === steps.length - 1 ? "Done" : "Next";
-    box.style.left = Math.max(12, Math.min(innerWidth - 312, r.left)) + "px";
-    box.style.top = Math.min(innerHeight - 180, r.bottom + 16) + "px";
+    /* below the item if it fits, otherwise above, and always on screen */
+    var w = box.offsetWidth, h = box.offsetHeight;
+    var top = r.bottom + 16;
+    if (top + h > innerHeight - 12) top = r.top - h - 16;
+    box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+    box.style.top = Math.max(12, Math.min(innerHeight - h - 12, top)) + "px";
     box.querySelector(".next").focus();
   }
   function start() {

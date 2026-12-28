@@ -541,3 +541,7 @@ html[data-theme="light"] .card::before { display: none; }
 html.potato *, html.potato *::before, html.potato *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; filter: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.potato body::after, html.potato .season, html.potato .card::before, html.potato .gclock::before { display: none !important; }
 html.potato :is(.top, .gclock, .resume, .card, .findbar) { background-image: none; background-color: var(--panel); border: 1px solid var(--line); }
+.card::before, .card::after { display: none !important; }
+.tour-box, html[data-theme="light"] .tour-box { box-sizing: border-box; width: min(320px, calc(100vw - 24px)); background: var(--panel) !important; border: 2px solid var(--neon); opacity: 1; transition: none; }
+.tour-box p { color: var(--text); }
+.tour-spot { transition: none; }
