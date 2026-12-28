@@ -581,7 +581,11 @@ document.addEventListener("click", function (e) {
     text.className = "resume-text"; text.appendChild(small); text.appendChild(name);
     go.className = "pill"; go.textContent = "\u25B6 Play";
     card.appendChild(art); card.appendChild(text); card.appendChild(go);
-    grid.parentNode.insertBefore(card, grid.parentNode.querySelector(".findbar") || grid);
+    var row = grid.parentNode.querySelector(".recent");
+    if (row) {
+      row.insertBefore(card, row.firstChild);
+      [].forEach.call(row.querySelectorAll("a.pill"), function (a) { if (a.textContent === g.title) a.hidden = true; });
+    } else grid.parentNode.insertBefore(card, grid);
   }
   document.addEventListener("gk:ready", function (e) { games = e.detail.games; setTimeout(render, 0); });
   window.addEventListener("hashchange", function () { setTimeout(render, 0); });
@@ -884,15 +888,16 @@ document.addEventListener("click", function (e) {
     if (sky.width !== innerWidth || sky.height !== innerHeight) { sky.width = innerWidth; sky.height = innerHeight; }
     ctx.clearRect(0, 0, sky.width, sky.height);
     var fire = season === "newyear", up = season === "summer" || season === "valentine";
-    if (fire && Math.random() < .025) {
-      var x = Math.random() * sky.width, y = 60 + Math.random() * sky.height * .5, hue = Math.random() * 360;
-      for (var k = 0; k < 28; k++) { var a = k / 28 * 6.283, s = 2 + Math.random() * 2; bits.push({ x: x, y: y, dx: Math.cos(a) * s, dy: Math.sin(a) * s, life: 1, c: "hsl(" + hue + ",90%,65%)" }); }
+    if (fire && bits.length < 420 && Math.random() < .09) {
+      var x = Math.random() * sky.width, y = 60 + Math.random() * sky.height * .7, hue = Math.random() * 360;
+      var light = root.getAttribute("data-theme") === "light" ? 42 : 66;
+      for (var k = 0; k < 46; k++) { var a = k / 46 * 6.283, s = 1.5 + Math.random() * 3.5; bits.push({ x: x, y: y, dx: Math.cos(a) * s, dy: Math.sin(a) * s, life: 1, c: "hsl(" + hue + ",90%," + light + "%)" }); }
     }
     if (!fire && bits.length < 34) bits.push({ x: Math.random() * sky.width, y: up ? sky.height + 20 : -20, dx: Math.random() - .5, dy: (up ? -1 : 1) * (.6 + Math.random()), life: 1, size: 10 + Math.random() * 14 });
     ctx.font = "16px sans-serif";
     bits = bits.filter(function (b) {
       b.x += b.dx; b.y += b.dy;
-      if (fire) { b.dy += .05; b.life -= .018; ctx.globalAlpha = Math.max(0, b.life); ctx.fillStyle = b.c; ctx.fillRect(b.x, b.y, 3, 3); return b.life > 0; }
+      if (fire) { b.dy += .045; b.dx *= .985; b.life -= .014; ctx.globalAlpha = Math.max(0, b.life); ctx.strokeStyle = b.c; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.dx * 4, b.y - b.dy * 4); ctx.stroke(); return b.life > 0; }
       ctx.globalAlpha = .6; ctx.font = b.size + "px sans-serif"; ctx.fillStyle = getComputedStyle(root).getPropertyValue("--neon"); ctx.fillText(seasons[season][1], b.x, b.y);
       return b.y > -30 && b.y < sky.height + 30;
     });
@@ -1042,3 +1047,30 @@ document.addEventListener("gk:ready", function () {
   [".tabs", ".toolbar"].forEach(function (s) { var n = view.querySelector(s); if (n) wrap.appendChild(n); });
   grid.parentNode.insertBefore(wrap, grid);
 });
+
+/* Potato graphics: switch off the heavy effects */
+(function () {
+  "use strict";
+  var root = document.documentElement, body = document.getElementById("settings-body");
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function apply(on) {
+    root.classList.toggle("potato", on);
+    root.classList.toggle("lite", on);
+    root.classList.toggle("no-anim", on || get("gk-noanim") === "1");
+  }
+  var on = get("gk-potato") === "1";
+  if (on) apply(true);
+  if (!body) return;
+  var label = document.createElement("label"), check = document.createElement("input");
+  check.type = "checkbox"; check.checked = on;
+  check.addEventListener("change", function () {
+    apply(check.checked);
+    try { localStorage.setItem("gk-potato", check.checked ? "1" : "0"); } catch (e) {}
+  });
+  label.appendChild(check);
+  label.appendChild(document.createTextNode("Potato graphics (less lag)"));
+  new MutationObserver(function () {
+    var row = document.getElementById("set-themes");
+    if (row && !row.parentNode.contains(label)) row.parentNode.appendChild(label);
+  }).observe(body, { childList: true, subtree: true });
+})();
