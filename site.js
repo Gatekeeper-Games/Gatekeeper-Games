@@ -1071,3 +1071,56 @@ document.addEventListener("gk:ready", function () {
     if (row && !row.parentNode.contains(label)) row.parentNode.appendChild(label);
   }).observe(body, { childList: true, subtree: true });
 })();
+
+/* Hyperglass: thicker glass that bends what is behind its edges */
+(function () {
+  "use strict";
+  var root = document.documentElement, on = true, count = 0;
+  try { on = localStorage.getItem("gk-hyper") !== "0"; } catch (e) {}
+  root.classList.toggle("hyper", on);
+  var NS = "http://www.w3.org/2000/svg";
+  /* bending needs Chrome or Edge; other browsers keep the frosted look */
+  function bend(el) {
+    if (!navigator.userAgentData || !window.ResizeObserver || el.gkGlass) return;
+    el.gkGlass = true;
+    var id = "hg-" + (++count), svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.style.position = "absolute";
+    svg.innerHTML = '<filter id="' + id + '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage result="m" x="0" y="0" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="90" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    document.body.appendChild(svg);
+    var img = svg.querySelector("feImage");
+    new ResizeObserver(function () {
+      var w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h) return;
+      var c = document.createElement("canvas"), rad = Math.min(34, h / 2, w / 2), edge = 30;
+      c.width = w; c.height = h;
+      var ctx = c.getContext("2d"), data = ctx.createImageData(w, h), p = data.data;
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var dx = x - Math.max(rad, Math.min(w - rad, x)), dy = y - Math.max(rad, Math.min(h - rad, y));
+        var len = Math.sqrt(dx * dx + dy * dy), k = Math.pow(Math.max(0, 1 - (rad - len) / edge), 2), i = (y * w + x) * 4;
+        p[i] = 128 - (len ? dx / len : 0) * k * 127; p[i + 1] = 128 - (len ? dy / len : 0) * k * 127; p[i + 2] = 128; p[i + 3] = 255;
+      }
+      ctx.putImageData(data, 0, 0);
+      img.setAttribute("width", w); img.setAttribute("height", h); img.setAttribute("href", c.toDataURL());
+      el.style.setProperty("--bend", "url(#" + id + ")");
+      el.classList.add("hbend");
+    }).observe(el);
+  }
+  function apply() { [].forEach.call(document.querySelectorAll(".gclock, .findbar, .modal-box"), bend); }
+  document.addEventListener("gk:ready", function () { setTimeout(apply, 0); });
+  apply();
+  var body = document.getElementById("settings-body");
+  if (!body) return;
+  var label = document.createElement("label"), check = document.createElement("input");
+  check.type = "checkbox"; check.checked = on;
+  check.addEventListener("change", function () {
+    root.classList.toggle("hyper", check.checked);
+    try { localStorage.setItem("gk-hyper", check.checked ? "1" : "0"); } catch (e) {}
+  });
+  label.appendChild(check);
+  label.appendChild(document.createTextNode("Hyperglass"));
+  new MutationObserver(function () {
+    var row = document.getElementById("set-themes");
+    if (row && !row.parentNode.contains(label)) row.parentNode.appendChild(label);
+  }).observe(body, { childList: true, subtree: true });
+})();
