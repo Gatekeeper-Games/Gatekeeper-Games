@@ -349,7 +349,8 @@
       "url": "games/Tuff-Client.html",
       "icon": "⛏️",
       "desc": "Eaglercraft client: browser Minecraft with extra features. Join servers from the multiplayer menu.",
-      "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu."
+      "controls": "WASD to move, Space to jump, mouse to look, E for inventory, Esc for the menu.",
+      "thumb": "thumbs/Tuff.jpg"
     },
     {
       "id": "resent-client",

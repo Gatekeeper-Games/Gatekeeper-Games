@@ -574,7 +574,7 @@ html.hyper:not(.potato):not(.lite) .modal-box { background-color: color-mix(in s
 html.hyper[data-theme="light"]:not(.potato):not(.lite) :is(.top, .gclock, .findbar, .card, .resume) { background-color: rgba(255,255,255,.5);
   box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 rgba(255,255,255,.8), inset 7px 7px 14px -8px rgba(var(--neon-rgb), .7), inset 0 0 0 1px rgba(var(--neon-rgb), .3), 0 14px 30px rgba(20,60,30,.16); }
 /* v2.1.2: whole thumbnails, clean card corners, one New badge */
-.card .art img { object-fit: contain !important; object-position: center; }
+.card .art img { object-fit: cover !important; object-position: center; }
 .card:hover .art img { transform: scale(1.04); }
 .badge { display: none; }
 #g-grid:not(.list) .card .art { aspect-ratio: 16 / 10; height: auto; overflow: hidden; border-radius: 14px; }
